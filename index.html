@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+html_content = r"""<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
@@ -6,21 +6,18 @@
   <meta name="theme-color" content="#FAF7F2" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-title" content="文案出图" />
   <title>健身文案一键出图</title>
-  <!-- 跨设备衬线兜底字体（异步加载：国内网络访问 Google Fonts 失败时不阻塞页面打开） -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <style>
-    /* 如果后续你把 OneSerif.ttf 上传到同目录，取消下面注释即可在电脑/所有浏览器强制锁定同款字体
+    /* 内嵌仓库同目录下的 OneSerif.ttf 字体（默认字体）
+       提示：如果你的 OneSerif.ttf 是多字重可变字体（Variable Font），
+       可以把下面的 font-weight: normal; 改为 font-weight: 100 900; 以获得更细腻的原生粗细。 */
     @font-face {
       font-family: 'One Serif Custom';
       src: url('./OneSerif.ttf') format('truetype');
-      font-weight: 100 900;
+      font-weight: normal;
+      font-style: normal;
       font-display: swap;
     }
-    */
 
     :root {
       --bg: #F3EFE9;
@@ -31,6 +28,7 @@
       --accent: #C44321;
       --accent-dark: #A63618;
       --border: #E5DED4;
+      --card-font: 'One Serif Custom', 'One Serif', 'OneSerif', 'OPPO Serif', 'OPlusSerif', 'Noto Serif CJK SC', 'Songti SC', 'STSong', serif;
     }
 
     * {
@@ -177,6 +175,7 @@
       font-size: 12px;
       color: var(--muted);
       text-align: center;
+      line-height: 1.5;
     }
 
     /* 文本编辑与微调区 */
@@ -233,7 +232,7 @@
       background: #FCFBF9;
       resize: vertical;
       outline: none;
-      font-family: inherit;
+      font-family: var(--card-font);
     }
 
     textarea:focus {
@@ -320,7 +319,7 @@
     <!-- 高清实时预览图（支持直接长按保存） -->
     <section class="preview-wrap">
       <img id="previewImg" alt="生成的健身文案卡片" />
-      <div class="preview-meta" id="metaInfo">1080 × 1920 px · 点击保存或长按图片存相册</div>
+      <div class="preview-meta" id="metaInfo">正在加载默认字体 OneSerif.ttf ...</div>
     </section>
 
     <!-- 文案微调区 -->
@@ -355,7 +354,7 @@
 
   <script>
     const DEFAULT_TEXT = `12.17
-哪天都能练，但今天真不能练。
+哪天都能练，但**今天真不能练**。
 
 因为在 **1903年12月17日**，莱特兄弟完成了人类首次动力飞行。但在这12秒腾空前，他们**用了四年时间停机检修**，绝大部分日子都在棚里等待风向。
 
@@ -367,7 +366,7 @@
 
 ==今天，停飞一天。==`;
 
-    // 视觉规范（1:1 复刻原图配色与比例）
+    // 视觉规范（默认强制使用内嵌的 OneSerif.ttf）
     const THEME = {
       width: 1080,
       bg: '#FAF7F2',
@@ -376,8 +375,7 @@
       boldColor: '#26201C',
       redColor: '#C44321',
       dividerColor: '#DED6CC',
-      // 优先调用手机自带 One Serif，跨端自动兜底思源宋体
-      fontFamily: "'One Serif Custom', 'One Serif', 'OneSerif', 'OPPO Serif', 'OPlusSerif', 'Noto Serif SC', 'Songti SC', 'STSong', serif"
+      fontFamily: "'One Serif Custom', 'One Serif', 'OneSerif', 'OPPO Serif', 'OPlusSerif', 'Noto Serif CJK SC', 'Songti SC', 'STSong', serif"
     };
 
     const NO_LINE_START = /^[。，、；：？！》」』”’）】,.!?;:]$/;
@@ -393,6 +391,7 @@
 
     let currentRatio = '9:16';
     let baseFontSize = 46;
+    let fontStatus = 'loading'; // 'loading' | 'loaded' | 'fallback'
     let toastTimer = null;
 
     function showToast(msg) {
@@ -402,7 +401,6 @@
       toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2000);
     }
 
-    // 拆词：保持连续数字/英文及破折号不被拆断
     function tokenizeText(str) {
       const tokens = [];
       const re = /——|[A-Za-z0-9]+(?:[.,%:/-][A-Za-z0-9]+)*|[\s\S]/gu;
@@ -413,7 +411,6 @@
       return tokens;
     }
 
-    // 解析行内标记：**黑粗**、==红粗==、[[红细]]
     function parseInline(text) {
       const parts = text.split(/(\*\*[\s\S]+?\*\*|==[\s\S]+?==|\[\[[\s\S]+?\]\])/g);
       const tokens = [];
@@ -471,7 +468,6 @@
       return cx;
     }
 
-    // 排版断行（支持中文标点避头）
     function wrapParagraph(text, fontSize, letterSpacing, maxWidth) {
       const tokens = parseInline(text);
       const lines = [];
@@ -525,7 +521,6 @@
       };
     }
 
-    // 计算特定字号下的布局数据与总高度
     function computeLayout(doc, fontSize) {
       const padX = 86;
       const maxWidth = THEME.width - padX * 2;
@@ -590,7 +585,6 @@
 
       if (currentRatio === '9:16') {
         canvasHeight = 1920;
-        // 顶部留白避开状态栏，底部自然为抖音标题区留出空间；过长时自动微缩字号防裁切
         const minTop = 100;
         const minBottom = 110;
         while (layout.contentHeight > canvasHeight - minTop - minBottom && fontSize > 26) {
@@ -609,7 +603,6 @@
         }
         startY = Math.max(minTop, Math.round((canvasHeight - layout.contentHeight) / 2));
       } else {
-        // 自适应长图
         const padY = 96;
         canvasHeight = Math.max(600, layout.contentHeight + padY * 2);
         startY = padY;
@@ -618,7 +611,6 @@
       canvas.width = THEME.width;
       canvas.height = canvasHeight;
 
-      // 填充暖米色背景
       ctx.fillStyle = THEME.bg;
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
@@ -635,7 +627,7 @@
         y += layout.dateSize + layout.dateGap;
       }
 
-      // 2. 开头钩子句 + 淡米色虚线
+      // 2. 开头钩子句 + 虚线
       if (layout.hookLines.length > 0) {
         for (const line of layout.hookLines) {
           let x = layout.padX;
@@ -674,37 +666,33 @@
         }
       });
 
-      ensureWebFont(inputText.value);
-
-      // 同步到 <img>（支持直接长按保存）
       previewImg.src = canvas.toDataURL('image/png');
       const scaleNote = fontSize < baseFontSize ? `（已自动适配字号至 ${fontSize}px）` : '';
-      metaInfo.textContent = `${canvas.width} × ${canvas.height} px ${scaleNote}· 点击保存或长按存相册`;
+      let fontLabel = '正在加载 OneSerif.ttf...';
+      if (fontStatus === 'loaded') fontLabel = '字体：OneSerif.ttf ✓';
+      if (fontStatus === 'fallback') fontLabel = '未检测到 OneSerif.ttf（当前为系统衬线兜底）';
+      metaInfo.textContent = `${canvas.width} × ${canvas.height} px ${scaleNote}· ${fontLabel}`;
     }
 
-    // 画布文字不会自动触发网络字体（按字分片）下载：按当前文案主动加载缺失字形，加载完再重绘
-    let fontLoadPending = false;
-    const fontTried = new Set();
-    function ensureWebFont(text) {
-      if (!document.fonts || !document.fonts.load || fontLoadPending || !text) return;
-      const sample = Array.from(new Set(Array.from(text.replace(/\s/g, '')))).filter(c => !fontTried.has(c)).join('');
-      if (!sample) return;
-      Array.from(sample).forEach(c => fontTried.add(c));
+    async function loadCustomFont() {
+      if (!document.fonts || !document.fonts.load) {
+        fontStatus = 'fallback';
+        render();
+        return;
+      }
       try {
-        if (document.fonts.check(`400 46px 'Noto Serif SC'`, sample) &&
-            document.fonts.check(`700 46px 'Noto Serif SC'`, sample)) return;
-      } catch (e) { return; }
-      fontLoadPending = true;
-      Promise.all([
-        document.fonts.load(`400 46px 'Noto Serif SC'`, sample),
-        document.fonts.load(`700 46px 'Noto Serif SC'`, sample)
-      ]).then((res) => {
-        fontLoadPending = false;
-        if (res.some(list => list.length)) render();
-      }).catch(() => { fontLoadPending = false; });
+        const res = await Promise.all([
+          document.fonts.load("400 46px 'One Serif Custom'", '今天真不能练12.17'),
+          document.fonts.load("700 46px 'One Serif Custom'", '今天真不能练12.17')
+        ]);
+        const loadedCount = res.reduce((sum, list) => sum + (list ? list.length : 0), 0);
+        fontStatus = loadedCount > 0 ? 'loaded' : 'fallback';
+      } catch (err) {
+        fontStatus = 'fallback';
+      }
+      render();
     }
 
-    // 快捷包裹选中文本
     function wrapSelection(leftMark, rightMark) {
       const start = inputText.selectionStart;
       const end = inputText.selectionEnd;
@@ -713,11 +701,9 @@
       inputText.value = val.slice(0, start) + leftMark + selected + rightMark + val.slice(end);
       inputText.focus();
       inputText.setSelectionRange(start + leftMark.length, start + leftMark.length + selected.length);
-      localStorage.setItem('fitness_note_draft', inputText.value);
       render();
     }
 
-    // 事件绑定
     document.getElementById('ratioSwitch').addEventListener('click', (e) => {
       const btn = e.target.closest('.ratio-btn');
       if (!btn) return;
@@ -772,51 +758,38 @@
       }
     });
 
-    function downloadBlob(blob, filename) {
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-      showToast('已开始保存高清原图');
-    }
-
     document.getElementById('saveBtn').addEventListener('click', () => {
       const doc = parseDocument(inputText.value);
       const safeDate = (doc.date || 'card').replace(/[^\w.\-\u4e00-\u9fa5]/g, '');
       const filename = `健身文案_${safeDate}_${currentRatio.replace(':', 'x')}.png`;
 
-      canvas.toBlob(async (blob) => {
+      canvas.toBlob((blob) => {
         if (!blob) {
           showToast('导出失败，请直接长按预览图保存');
           return;
         }
-        // 手机上优先调起系统分享面板：可直接“保存图片”到相册，或直接分享到抖音
-        const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-        if (isMobile && navigator.canShare) {
-          const file = new File([blob], filename, { type: 'image/png' });
-          if (navigator.canShare({ files: [file] })) {
-            try {
-              await navigator.share({ files: [file] });
-              return;
-            } catch (err) {
-              if (err && err.name === 'AbortError') return;
-            }
-          }
-        }
-        downloadBlob(blob, filename);
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast('已开始保存高清原图');
       }, 'image/png');
     });
 
-    // 初始化
+    // 初始化：先渲染一版，同时主动拉取 OneSerif.ttf 并在完成后自动重绘
     inputText.value = localStorage.getItem('fitness_note_draft') || DEFAULT_TEXT;
     render();
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(() => render());
-    }
+    loadCustomFont();
   </script>
 </body>
 </html>
+"""
+
+with open("index.html", "w", encoding="utf-8") as f:
+    f.write(html_content)
+
+print("Saved index.html successfully, size:", len(html_content.encode("utf-8")), "bytes")
