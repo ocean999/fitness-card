@@ -1,4 +1,4 @@
-html_content = r"""<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
@@ -335,7 +335,7 @@ html_content = r"""<!DOCTYPE html>
         </div>
       </div>
 
-      <textarea id="inputText" spellcheck="false" placeholder="第1行写日期，第2行写开头，后面写正文..."></textarea>
+      <textarea id="inputText" spellcheck="false" placeholder="第1行写日期，第2行起直接写正文（固定开头“哪天都能练，但今天真不能练。”会自动渲染）..."></textarea>
 
       <div class="slider-row">
         <span>字号微调</span>
@@ -344,7 +344,7 @@ html_content = r"""<!DOCTYPE html>
       </div>
 
       <div class="syntax-tip">
-        规则：第 1 行为居中日期，第 2 行为开头（自动加虚线）。正文支持 <code>**黑字加粗**</code>、<code>==红字加粗==</code>（可选 <code>[[红字常规]]</code>）。
+        规则：第 1 行为居中日期，固定开头「哪天都能练，但<b>今天真不能练</b>。」与虚线已内置（若粘贴内容自带该句会自动去重）。正文支持 <code>**黑字加粗**</code>、<code>==红字加粗==</code>（可选 <code>[[红字常规]]</code>）。
       </div>
     </section>
   </main>
@@ -353,8 +353,9 @@ html_content = r"""<!DOCTYPE html>
   <div class="toast" id="toast"></div>
 
   <script>
+    const FIXED_HOOK = '哪天都能练，但**今天真不能练**。';
+
     const DEFAULT_TEXT = `12.17
-哪天都能练，但**今天真不能练**。
 
 因为在 **1903年12月17日**，莱特兄弟完成了人类首次动力飞行。但在这12秒腾空前，他们**用了四年时间停机检修**，绝大部分日子都在棚里等待风向。
 
@@ -506,18 +507,26 @@ html_content = r"""<!DOCTYPE html>
       return lines;
     }
 
+    function isFixedHookLine(line) {
+      const plain = line.replace(/\*\*|==|\[\[|\]\]|\s+/g, '');
+      return /^哪天都能练[，,]?但今天真不能练[。.]?$/.test(plain);
+    }
+
     function parseDocument(raw) {
       const lines = raw.replace(/\r\n/g, '\n').split('\n').map(l => l.trim()).filter(Boolean);
       if (lines.length === 0) {
         return { date: '', hook: '', paragraphs: [] };
       }
-      if (lines.length === 1) {
-        return { date: lines[0], hook: '', paragraphs: [] };
+      const date = lines[0];
+      let rest = lines.slice(1);
+      // 若粘贴内容里自带了固定开头句，自动跳过避免重复
+      if (rest.length > 0 && isFixedHookLine(rest[0])) {
+        rest = rest.slice(1);
       }
       return {
-        date: lines[0],
-        hook: lines[1],
-        paragraphs: lines.slice(2)
+        date,
+        hook: FIXED_HOOK,
+        paragraphs: rest
       };
     }
 
@@ -627,7 +636,7 @@ html_content = r"""<!DOCTYPE html>
         y += layout.dateSize + layout.dateGap;
       }
 
-      // 2. 开头钩子句 + 虚线
+      // 2. 固定开头句 + 虚线
       if (layout.hookLines.length > 0) {
         for (const line of layout.hookLines) {
           let x = layout.padX;
@@ -787,9 +796,3 @@ html_content = r"""<!DOCTYPE html>
   </script>
 </body>
 </html>
-"""
-
-with open("index.html", "w", encoding="utf-8") as f:
-    f.write(html_content)
-
-print("Saved index.html successfully, size:", len(html_content.encode("utf-8")), "bytes")
