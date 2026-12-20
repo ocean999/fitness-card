@@ -7,8 +7,8 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>健身文案一键出图</title>
-  <!-- 优先加载仓库同级目录下的 noto-serif-sc.css（分片 WOFF2 样式表），并保留 OneSerif.ttf 作为备选 -->
-  <link rel="stylesheet" href="./noto-serif-sc.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <style>
     @font-face {
       font-family: 'One Serif Custom';
@@ -27,7 +27,7 @@
       --accent: #C44321;
       --accent-dark: #A63618;
       --border: #E5DED4;
-      --card-font: 'Noto Serif SC', 'One Serif Custom', 'One Serif', 'OneSerif', 'OPPO Serif', 'OPlusSerif', 'Noto Serif CJK SC', 'Songti SC', 'STSong', serif;
+      --card-font: 'Noto Serif SC', 'One Serif Custom', 'One Serif', 'OneSerif', 'OPPO Serif', 'OPlusSerif', 'Noto Serif CJK SC', 'Source Han Serif SC', 'Songti SC', 'STSong', 'SimSun', 'NSimSun', serif;
     }
 
     * {
@@ -44,7 +44,6 @@
       min-height: 100vh;
     }
 
-    /* 顶部比例切换栏 */
     .topbar {
       position: sticky;
       top: 0;
@@ -107,7 +106,6 @@
       gap: 14px;
     }
 
-    /* 核心操作按钮区 */
     .action-bar {
       display: grid;
       grid-template-columns: 1fr 1.25fr;
@@ -148,7 +146,6 @@
       background: var(--accent-dark);
     }
 
-    /* 预览卡片区 */
     .preview-wrap {
       background: #E8E2D9;
       border-radius: 16px;
@@ -177,7 +174,6 @@
       line-height: 1.5;
     }
 
-    /* 文本编辑与微调区 */
     .editor-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -296,7 +292,6 @@
 </head>
 <body>
 
-  <!-- 顶部栏：一键切换比例 -->
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">文案出图</div>
@@ -309,19 +304,16 @@
   </header>
 
   <main class="container">
-    <!-- 核心两步操作：粘贴 -> 保存 -->
     <div class="action-bar">
       <button class="btn btn-secondary" id="pasteBtn">📋 一键粘贴</button>
       <button class="btn btn-primary" id="saveBtn">💾 保存高清图</button>
     </div>
 
-    <!-- 高清实时预览图（支持直接长按保存） -->
     <section class="preview-wrap">
       <img id="previewImg" alt="生成的健身文案卡片" />
-      <div class="preview-meta" id="metaInfo">正在加载默认字体 Noto Serif SC ...</div>
+      <div class="preview-meta" id="metaInfo">正在加载字体 ...</div>
     </section>
 
-    <!-- 文案微调区 -->
     <section class="editor-card">
       <div class="editor-header">
         <div class="tool-group">
@@ -353,6 +345,9 @@
 
   <script>
     const FIXED_HOOK = '哪天都能练，但**今天真不能练**。';
+    const GOOGLE_FONTS_URL = 'https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&display=swap';
+    const LOCAL_NOTO_CSS = './noto-serif-sc.css';
+    const FALLBACK_STACK = "'One Serif Custom', 'One Serif', 'OneSerif', 'OPPO Serif', 'OPlusSerif', 'Noto Serif CJK SC', 'Source Han Serif SC', 'Songti SC', 'STSong', 'SimSun', 'NSimSun', serif";
 
     const DEFAULT_TEXT = `12.17
 
@@ -366,7 +361,6 @@
 
 ==今天，停飞一天。==`;
 
-    // 视觉规范（默认优先使用 Noto Serif SC，保留 One Serif 作为备选）
     const THEME = {
       width: 1080,
       bg: '#FAF7F2',
@@ -375,7 +369,7 @@
       boldColor: '#26201C',
       redColor: '#C44321',
       dividerColor: '#DED6CC',
-      fontFamily: "'Noto Serif SC', 'One Serif Custom', 'One Serif', 'OneSerif', 'OPPO Serif', 'OPlusSerif', 'Noto Serif CJK SC', 'Songti SC', 'STSong', serif"
+      fontFamily: `'Noto Serif SC', ${FALLBACK_STACK}`
     };
 
     const NO_LINE_START = /^[。，、；：？！》」』”’）】,.!?;:]$/;
@@ -391,9 +385,13 @@
 
     let currentRatio = '9:16';
     let baseFontSize = 46;
-    let fontStatus = 'loading'; // 'loading' | 'loaded' | 'fallback'
-    let fontLabelText = '正在加载 Noto Serif SC...';
+    let fontLabelText = '正在加载字体...';
+    let activeSource = '';
+    let fontInitPromise = null;
     let toastTimer = null;
+    let textFontTimer = null;
+    let lastCheckedChars = '';
+    let loadingDoneTimer = null;
 
     function showToast(msg) {
       toastEl.textContent = msg;
@@ -529,6 +527,15 @@
       };
     }
 
+    function getUniqueCharsForCurrentDoc() {
+      const doc = parseDocument(inputText.value);
+      const combined = [doc.date, doc.hook, ...doc.paragraphs]
+        .join('')
+        .replace(/\*\*|==|\[\[|\]\]|\s+/g, '');
+      const fallback = '哪天都能练但今天真不能练12.17';
+      return Array.from(new Set(combined || fallback)).join('');
+    }
+
     function computeLayout(doc, fontSize) {
       const padX = 86;
       const maxWidth = THEME.width - padX * 2;
@@ -625,7 +632,6 @@
       ctx.textBaseline = 'top';
       let y = startY;
 
-      // 1. 顶部居中日期
       if (doc.date) {
         ctx.font = `700 ${layout.dateSize}px ${THEME.fontFamily}`;
         ctx.fillStyle = THEME.dateColor;
@@ -635,7 +641,6 @@
         y += layout.dateSize + layout.dateGap;
       }
 
-      // 2. 固定开头句 + 虚线
       if (layout.hookLines.length > 0) {
         for (const line of layout.hookLines) {
           let x = layout.padX;
@@ -660,7 +665,6 @@
         }
       }
 
-      // 3. 正文段落
       layout.bodyBlocks.forEach((lines, idx) => {
         for (const line of lines) {
           let x = layout.padX;
@@ -679,54 +683,151 @@
       metaInfo.textContent = `${canvas.width} × ${canvas.height} px ${scaleNote}· ${fontLabelText}`;
     }
 
-    async function loadFontsAndRender() {
-      if (!document.fonts || !document.fonts.load) {
-        fontStatus = 'fallback';
-        fontLabelText = '当前为系统衬线兜底';
+    function loadStylesheet(href, timeoutMs) {
+      return new Promise((resolve) => {
+        const link = document.createElement('link');
+        link.rel = 'stylesheet';
+        link.href = href;
+        let done = false;
+        const finish = (ok) => {
+          if (done) return;
+          done = true;
+          clearTimeout(timer);
+          resolve(ok);
+        };
+        const timer = setTimeout(() => finish(false), timeoutMs);
+        link.onload = () => finish(true);
+        link.onerror = () => finish(false);
+        document.head.appendChild(link);
+      });
+    }
+
+    async function loadFamilyForChars(familyName, chars) {
+      if (!document.fonts || !document.fonts.load) return 0;
+      const results = await Promise.allSettled([
+        document.fonts.load(`400 46px '${familyName}'`, chars),
+        document.fonts.load(`700 46px '${familyName}'`, chars)
+      ]);
+      let count = 0;
+      for (const r of results) {
+        if (r.status === 'fulfilled' && Array.isArray(r.value)) {
+          count += r.value.length;
+        }
+      }
+      return count;
+    }
+
+    function hasLoadedFamily(familyName) {
+      if (!document.fonts) return false;
+      for (const f of document.fonts) {
+        if (f.family.replace(/['"]/g, '') === familyName && f.status === 'loaded') {
+          return true;
+        }
+      }
+      return false;
+    }
+
+    async function initFontSource() {
+      const chars = getUniqueCharsForCurrentDoc();
+
+      if (location.protocol !== 'file:') {
+        const localOk = await loadStylesheet(LOCAL_NOTO_CSS, 3000);
+        if (localOk) {
+          const count = await loadFamilyForChars('Noto Serif SC', chars);
+          if (count > 0 || hasLoadedFamily('Noto Serif SC')) {
+            activeSource = 'local-noto';
+            THEME.fontFamily = `'Noto Serif SC', ${FALLBACK_STACK}`;
+            fontLabelText = '字体：Noto Serif SC（本地）✓';
+            lastCheckedChars = chars;
+            render();
+            return;
+          }
+        }
+      }
+
+      const googleOk = await loadStylesheet(GOOGLE_FONTS_URL, 5000);
+      if (googleOk) {
+        const count = await loadFamilyForChars('Noto Serif SC', chars);
+        if (count > 0 || hasLoadedFamily('Noto Serif SC')) {
+          activeSource = 'google-noto';
+          THEME.fontFamily = `'Noto Serif SC', ${FALLBACK_STACK}`;
+          fontLabelText = '字体：Noto Serif SC（在线）✓';
+          lastCheckedChars = chars;
+          render();
+          return;
+        }
+      }
+
+      const oneCount = await loadFamilyForChars('One Serif Custom', chars);
+      if (oneCount > 0 || hasLoadedFamily('One Serif Custom')) {
+        activeSource = 'local-one';
+        THEME.fontFamily = `'One Serif Custom', ${FALLBACK_STACK}`;
+        fontLabelText = '字体：OneSerif.ttf ✓';
+        lastCheckedChars = chars;
         render();
         return;
       }
 
-      const sample = '哪天都能练但今天真不能练12.17训练只是撕裂休息才是重塑';
-
-      try {
-        const notoRes = await Promise.all([
-          document.fonts.load(`400 46px 'Noto Serif SC'`, sample),
-          document.fonts.load(`700 46px 'Noto Serif SC'`, sample)
-        ]);
-        const notoLoaded = notoRes.reduce((sum, list) => sum + (list ? list.length : 0), 0);
-        if (notoLoaded > 0) {
-          fontStatus = 'loaded';
-          fontLabelText = '字体：Noto Serif SC ✓';
-          render();
-          return;
-        }
-      } catch (err) {
-        // 继续尝试备选字体
-      }
-
-      try {
-        const oneRes = await Promise.all([
-          document.fonts.load(`400 46px 'One Serif Custom'`, sample),
-          document.fonts.load(`700 46px 'One Serif Custom'`, sample)
-        ]);
-        const oneLoaded = oneRes.reduce((sum, list) => sum + (list ? list.length : 0), 0);
-        if (oneLoaded > 0) {
-          fontStatus = 'loaded';
-          fontLabelText = '字体：OneSerif.ttf ✓';
-          render();
-          return;
-        }
-      } catch (err) {
-        // 回退到系统兜底
-      }
-
-      if (document.fonts.ready) {
+      if (document.fonts && document.fonts.ready) {
         await document.fonts.ready;
       }
-      fontStatus = 'fallback';
-      fontLabelText = '未检测到 noto-serif-sc.css / OneSerif.ttf（系统衬线兜底）';
+      activeSource = 'fallback';
+      THEME.fontFamily = `'Noto Serif SC', ${FALLBACK_STACK}`;
+      fontLabelText = '未加载到 Noto Serif SC / OneSerif.ttf（当前为系统兜底）';
       render();
+    }
+
+    async function ensureFontsForCurrentText(force) {
+      if (!fontInitPromise) {
+        fontInitPromise = initFontSource();
+        await fontInitPromise;
+        return;
+      }
+      await fontInitPromise;
+      const chars = getUniqueCharsForCurrentDoc();
+      if (!force && chars === lastCheckedChars) return;
+
+      if (activeSource === 'local-noto' || activeSource === 'google-noto') {
+        fontLabelText = '正在补全当前文案字形...';
+        render();
+        await loadFamilyForChars('Noto Serif SC', chars);
+        fontLabelText = activeSource === 'local-noto'
+          ? '字体：Noto Serif SC（本地）✓'
+          : '字体：Noto Serif SC（在线）✓';
+        lastCheckedChars = chars;
+        render();
+      } else if (activeSource === 'local-one') {
+        await loadFamilyForChars('One Serif Custom', chars);
+        lastCheckedChars = chars;
+        render();
+      }
+    }
+
+    function scheduleTextFontSync(immediate) {
+      clearTimeout(textFontTimer);
+      if (immediate) {
+        ensureFontsForCurrentText(false);
+        return;
+      }
+      textFontTimer = setTimeout(() => ensureFontsForCurrentText(false), 180);
+    }
+
+    if (document.fonts && document.fonts.addEventListener) {
+      document.fonts.addEventListener('loadingdone', () => {
+        if (activeSource === 'fallback') {
+          if (hasLoadedFamily('Noto Serif SC')) {
+            activeSource = 'google-noto';
+            THEME.fontFamily = `'Noto Serif SC', ${FALLBACK_STACK}`;
+            fontLabelText = '字体：Noto Serif SC ✓';
+          } else if (hasLoadedFamily('One Serif Custom')) {
+            activeSource = 'local-one';
+            THEME.fontFamily = `'One Serif Custom', ${FALLBACK_STACK}`;
+            fontLabelText = '字体：OneSerif.ttf ✓';
+          }
+        }
+        clearTimeout(loadingDoneTimer);
+        loadingDoneTimer = setTimeout(() => render(), 60);
+      });
     }
 
     function wrapSelection(leftMark, rightMark) {
@@ -738,6 +839,7 @@
       inputText.focus();
       inputText.setSelectionRange(start + leftMark.length, start + leftMark.length + selected.length);
       render();
+      scheduleTextFontSync(true);
     }
 
     document.getElementById('ratioSwitch').addEventListener('click', (e) => {
@@ -747,11 +849,13 @@
       btn.classList.add('active');
       currentRatio = btn.dataset.ratio;
       render();
+      scheduleTextFontSync(true);
     });
 
     inputText.addEventListener('input', () => {
       localStorage.setItem('fitness_note_draft', inputText.value);
       render();
+      scheduleTextFontSync(false);
     });
 
     fontSizeRange.addEventListener('input', (e) => {
@@ -767,6 +871,7 @@
       inputText.value = DEFAULT_TEXT;
       localStorage.setItem('fitness_note_draft', DEFAULT_TEXT);
       render();
+      scheduleTextFontSync(true);
       showToast('已恢复 12.17 示例文案');
     });
 
@@ -787,6 +892,7 @@
         inputText.value = text.trim();
         localStorage.setItem('fitness_note_draft', inputText.value);
         render();
+        scheduleTextFontSync(true);
         showToast('已粘贴并生成卡片');
       } catch (err) {
         inputText.focus();
@@ -794,7 +900,8 @@
       }
     });
 
-    document.getElementById('saveBtn').addEventListener('click', () => {
+    document.getElementById('saveBtn').addEventListener('click', async () => {
+      await ensureFontsForCurrentText(false);
       const doc = parseDocument(inputText.value);
       const safeDate = (doc.date || 'card').replace(/[^\w.\-\u4e00-\u9fa5]/g, '');
       const filename = `健身文案_${safeDate}_${currentRatio.replace(':', 'x')}.png`;
@@ -816,10 +923,9 @@
       }, 'image/png');
     });
 
-    // 初始化：先渲染一版，再等字体加载完成自动重绘
     inputText.value = localStorage.getItem('fitness_note_draft') || DEFAULT_TEXT;
     render();
-    loadFontsAndRender();
+    ensureFontsForCurrentText(true);
   </script>
 </body>
 </html>
