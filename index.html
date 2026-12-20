@@ -349,17 +349,17 @@
     const LOCAL_NOTO_CSS = './noto-serif-sc.css';
     const FALLBACK_STACK = "'One Serif Custom', 'One Serif', 'OneSerif', 'OPPO Serif', 'OPlusSerif', 'Noto Serif CJK SC', 'Source Han Serif SC', 'Songti SC', 'STSong', 'SimSun', 'NSimSun', serif";
 
-    const DEFAULT_TEXT = `12.17
+    const DEFAULT_TEXT = `12.21
 
-因为在 **1903年12月17日**，莱特兄弟完成了人类首次动力飞行。但在这12秒腾空前，他们**用了四年时间停机检修**，绝大部分日子都在棚里等待风向。
+因为在 **1937年12月21日**，《白雪公主》正式首映，成为影史首部动画长片。但在银幕亮起前，团队**放慢节奏打磨了整整三年**，反复推翻重绘。
 
-健身路上亦是同理。很多时候我们被焦虑推着走，总怕歇一天就掉维度，可不懂停顿的蛮干，就像逆风强行起飞。敢于按下暂停键，和咬牙顶完最后一组需要同一种定力==——所谓自律，从来不是把自己练废，而是知道什么时候该留白。==
+健身亦是如此。我们总急着靠堆量换变化，怕歇一天就退步，却忘了好状态从不是赶出来的。懂得在紧绷时收手，和顶完最后一组一样考验定力==——真正的雕琢，从不靠透支证明，而在张弛有度的沉淀里。==
 
-不必靠硬熬换奇迹，一次充分的超量恢复，胜过三次疲惫的打卡。
+不必拿硬熬换心安，一次充分的超量恢复，胜过三次疲惫的打卡。
 
-==训练只是撕裂，休息才是重塑。==
+==急着赶工，出不了经典。==
 
-==今天，停飞一天。==`;
+==今天，停笔一天。==`;
 
     const THEME = {
       width: 1080,
@@ -532,7 +532,7 @@
       const combined = [doc.date, doc.hook, ...doc.paragraphs]
         .join('')
         .replace(/\*\*|==|\[\[|\]\]|\s+/g, '');
-      const fallback = '哪天都能练但今天真不能练12.17';
+      const fallback = '哪天都能练但今天真不能练12.21';
       return Array.from(new Set(combined || fallback)).join('');
     }
 
@@ -600,27 +600,29 @@
 
       if (currentRatio === '9:16') {
         canvasHeight = 1920;
-        const minTop = 100;
-        const minBottom = 110;
+        const minTop = 88;
+        const minBottom = 165;
         while (layout.contentHeight > canvasHeight - minTop - minBottom && fontSize > 26) {
           fontSize -= 1;
           layout = computeLayout(doc, fontSize);
         }
         const freeSpace = canvasHeight - layout.contentHeight;
-        startY = Math.max(minTop, Math.min(160, Math.round(freeSpace * 0.34)));
+        startY = Math.max(minTop, Math.min(130, Math.round(freeSpace * 0.24)));
       } else if (currentRatio === '3:4') {
         canvasHeight = 1440;
-        const minTop = 76;
-        const minBottom = 76;
+        const minTop = 64;
+        const minBottom = 120;
         while (layout.contentHeight > canvasHeight - minTop - minBottom && fontSize > 26) {
           fontSize -= 1;
           layout = computeLayout(doc, fontSize);
         }
-        startY = Math.max(minTop, Math.round((canvasHeight - layout.contentHeight) / 2));
+        const freeSpace = canvasHeight - layout.contentHeight;
+        startY = Math.max(minTop, Math.round(freeSpace * 0.36));
       } else {
-        const padY = 96;
-        canvasHeight = Math.max(600, layout.contentHeight + padY * 2);
-        startY = padY;
+        const topPad = 96;
+        const bottomPad = 240;
+        canvasHeight = Math.max(600, layout.contentHeight + topPad + bottomPad);
+        startY = topPad;
       }
 
       canvas.width = THEME.width;
@@ -673,7 +675,7 @@
           }
           y += layout.lineHeight;
         }
-        if (idx < layout.bodyBlocks.length - 1) {
+        if (idx < bodyBlocks.length - 1) {
           y += layout.paraGap;
         }
       });
@@ -872,7 +874,7 @@
       localStorage.setItem('fitness_note_draft', DEFAULT_TEXT);
       render();
       scheduleTextFontSync(true);
-      showToast('已恢复 12.17 示例文案');
+      showToast('已恢复 12.21 示例文案');
     });
 
     document.getElementById('clearBtn').addEventListener('click', () => {
