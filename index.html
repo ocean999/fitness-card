@@ -7,10 +7,9 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>健身文案一键出图</title>
+  <!-- 优先加载仓库同级目录下的 noto-serif-sc.css（分片 WOFF2 样式表），并保留 OneSerif.ttf 作为备选 -->
+  <link rel="stylesheet" href="./noto-serif-sc.css" />
   <style>
-    /* 内嵌仓库同目录下的 OneSerif.ttf 字体（默认字体）
-       提示：如果你的 OneSerif.ttf 是多字重可变字体（Variable Font），
-       可以把下面的 font-weight: normal; 改为 font-weight: 100 900; 以获得更细腻的原生粗细。 */
     @font-face {
       font-family: 'One Serif Custom';
       src: url('./OneSerif.ttf') format('truetype');
@@ -28,7 +27,7 @@
       --accent: #C44321;
       --accent-dark: #A63618;
       --border: #E5DED4;
-      --card-font: 'One Serif Custom', 'One Serif', 'OneSerif', 'OPPO Serif', 'OPlusSerif', 'Noto Serif CJK SC', 'Songti SC', 'STSong', serif;
+      --card-font: 'Noto Serif SC', 'One Serif Custom', 'One Serif', 'OneSerif', 'OPPO Serif', 'OPlusSerif', 'Noto Serif CJK SC', 'Songti SC', 'STSong', serif;
     }
 
     * {
@@ -319,7 +318,7 @@
     <!-- 高清实时预览图（支持直接长按保存） -->
     <section class="preview-wrap">
       <img id="previewImg" alt="生成的健身文案卡片" />
-      <div class="preview-meta" id="metaInfo">正在加载默认字体 OneSerif.ttf ...</div>
+      <div class="preview-meta" id="metaInfo">正在加载默认字体 Noto Serif SC ...</div>
     </section>
 
     <!-- 文案微调区 -->
@@ -367,7 +366,7 @@
 
 ==今天，停飞一天。==`;
 
-    // 视觉规范（默认强制使用内嵌的 OneSerif.ttf）
+    // 视觉规范（默认优先使用 Noto Serif SC，保留 One Serif 作为备选）
     const THEME = {
       width: 1080,
       bg: '#FAF7F2',
@@ -376,7 +375,7 @@
       boldColor: '#26201C',
       redColor: '#C44321',
       dividerColor: '#DED6CC',
-      fontFamily: "'One Serif Custom', 'One Serif', 'OneSerif', 'OPPO Serif', 'OPlusSerif', 'Noto Serif CJK SC', 'Songti SC', 'STSong', serif"
+      fontFamily: "'Noto Serif SC', 'One Serif Custom', 'One Serif', 'OneSerif', 'OPPO Serif', 'OPlusSerif', 'Noto Serif CJK SC', 'Songti SC', 'STSong', serif"
     };
 
     const NO_LINE_START = /^[。，、；：？！》」』”’）】,.!?;:]$/;
@@ -393,6 +392,7 @@
     let currentRatio = '9:16';
     let baseFontSize = 46;
     let fontStatus = 'loading'; // 'loading' | 'loaded' | 'fallback'
+    let fontLabelText = '正在加载 Noto Serif SC...';
     let toastTimer = null;
 
     function showToast(msg) {
@@ -519,7 +519,6 @@
       }
       const date = lines[0];
       let rest = lines.slice(1);
-      // 若粘贴内容里自带了固定开头句，自动跳过避免重复
       if (rest.length > 0 && isFixedHookLine(rest[0])) {
         rest = rest.slice(1);
       }
@@ -677,28 +676,56 @@
 
       previewImg.src = canvas.toDataURL('image/png');
       const scaleNote = fontSize < baseFontSize ? `（已自动适配字号至 ${fontSize}px）` : '';
-      let fontLabel = '正在加载 OneSerif.ttf...';
-      if (fontStatus === 'loaded') fontLabel = '字体：OneSerif.ttf ✓';
-      if (fontStatus === 'fallback') fontLabel = '未检测到 OneSerif.ttf（当前为系统衬线兜底）';
-      metaInfo.textContent = `${canvas.width} × ${canvas.height} px ${scaleNote}· ${fontLabel}`;
+      metaInfo.textContent = `${canvas.width} × ${canvas.height} px ${scaleNote}· ${fontLabelText}`;
     }
 
-    async function loadCustomFont() {
+    async function loadFontsAndRender() {
       if (!document.fonts || !document.fonts.load) {
         fontStatus = 'fallback';
+        fontLabelText = '当前为系统衬线兜底';
         render();
         return;
       }
+
+      const sample = '哪天都能练但今天真不能练12.17训练只是撕裂休息才是重塑';
+
       try {
-        const res = await Promise.all([
-          document.fonts.load("400 46px 'One Serif Custom'", '今天真不能练12.17'),
-          document.fonts.load("700 46px 'One Serif Custom'", '今天真不能练12.17')
+        const notoRes = await Promise.all([
+          document.fonts.load(`400 46px 'Noto Serif SC'`, sample),
+          document.fonts.load(`700 46px 'Noto Serif SC'`, sample)
         ]);
-        const loadedCount = res.reduce((sum, list) => sum + (list ? list.length : 0), 0);
-        fontStatus = loadedCount > 0 ? 'loaded' : 'fallback';
+        const notoLoaded = notoRes.reduce((sum, list) => sum + (list ? list.length : 0), 0);
+        if (notoLoaded > 0) {
+          fontStatus = 'loaded';
+          fontLabelText = '字体：Noto Serif SC ✓';
+          render();
+          return;
+        }
       } catch (err) {
-        fontStatus = 'fallback';
+        // 继续尝试备选字体
       }
+
+      try {
+        const oneRes = await Promise.all([
+          document.fonts.load(`400 46px 'One Serif Custom'`, sample),
+          document.fonts.load(`700 46px 'One Serif Custom'`, sample)
+        ]);
+        const oneLoaded = oneRes.reduce((sum, list) => sum + (list ? list.length : 0), 0);
+        if (oneLoaded > 0) {
+          fontStatus = 'loaded';
+          fontLabelText = '字体：OneSerif.ttf ✓';
+          render();
+          return;
+        }
+      } catch (err) {
+        // 回退到系统兜底
+      }
+
+      if (document.fonts.ready) {
+        await document.fonts.ready;
+      }
+      fontStatus = 'fallback';
+      fontLabelText = '未检测到 noto-serif-sc.css / OneSerif.ttf（系统衬线兜底）';
       render();
     }
 
@@ -789,10 +816,10 @@
       }, 'image/png');
     });
 
-    // 初始化：先渲染一版，同时主动拉取 OneSerif.ttf 并在完成后自动重绘
+    // 初始化：先渲染一版，再等字体加载完成自动重绘
     inputText.value = localStorage.getItem('fitness_note_draft') || DEFAULT_TEXT;
     render();
-    loadCustomFont();
+    loadFontsAndRender();
   </script>
 </body>
 </html>
