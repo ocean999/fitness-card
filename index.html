@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#FAF7F2" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <title>健身文案一键出图</title>
+  <title>健身文案一键出图 · 32天日更库</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <style>
@@ -44,11 +44,12 @@
       min-height: 100vh;
     }
 
+    /* 顶部栏 */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 20;
-      background: rgba(243, 239, 233, 0.92);
+      background: rgba(243, 239, 233, 0.94);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
@@ -56,7 +57,7 @@
     }
 
     .topbar-inner {
-      max-width: 520px;
+      max-width: 540px;
       margin: 0 auto;
       display: flex;
       align-items: center;
@@ -98,14 +99,107 @@
     }
 
     .container {
-      max-width: 520px;
+      max-width: 540px;
       margin: 0 auto;
-      padding: 14px 14px 36px;
+      padding: 14px 14px 40px;
       display: flex;
       flex-direction: column;
       gap: 14px;
     }
 
+    /* 日期选择器卡片 */
+    .calendar-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .calendar-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .calendar-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .calendar-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-btn {
+      border: 1px solid var(--border);
+      background: #FAF8F5;
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .nav-btn.today {
+      color: var(--accent);
+      border-color: rgba(196, 67, 33, 0.3);
+      background: rgba(196, 67, 33, 0.06);
+    }
+
+    .day-select {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #FCFBF9;
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 600;
+      outline: none;
+    }
+
+    .day-select:focus {
+      border-color: var(--accent);
+    }
+
+    .day-pills {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: thin;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .day-pill {
+      flex: 0 0 auto;
+      border: 1px solid var(--border);
+      background: #FAF8F5;
+      color: #6B6158;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .day-pill.active {
+      background: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
+      box-shadow: 0 2px 8px rgba(196, 67, 33, 0.22);
+    }
+
+    /* 核心操作按钮区 */
     .action-bar {
       display: grid;
       grid-template-columns: 1fr 1.25fr;
@@ -146,6 +240,7 @@
       background: var(--accent-dark);
     }
 
+    /* 预览卡片区 */
     .preview-wrap {
       background: #E8E2D9;
       border-radius: 16px;
@@ -174,6 +269,74 @@
       line-height: 1.5;
     }
 
+    /* 配套发布文案卡片 */
+    .caption-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .copy-caption-btn {
+      border: none;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 9px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 2px 8px rgba(196, 67, 33, 0.2);
+    }
+
+    .copy-caption-btn:active {
+      transform: scale(0.97);
+    }
+
+    #captionText {
+      width: 100%;
+      min-height: 118px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--ink);
+      background: #FCFBF9;
+      resize: vertical;
+      outline: none;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+
+    #captionText:focus {
+      border-color: var(--accent);
+      background: #FFFFFF;
+    }
+
+    /* 正文编辑区 */
     .editor-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -215,9 +378,9 @@
       background: rgba(196, 67, 33, 0.05);
     }
 
-    textarea {
+    #inputText {
       width: 100%;
-      min-height: 240px;
+      min-height: 220px;
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 12px;
@@ -230,7 +393,7 @@
       font-family: var(--card-font);
     }
 
-    textarea:focus {
+    #inputText:focus {
       border-color: var(--accent);
       background: #FFFFFF;
     }
@@ -272,7 +435,7 @@
       left: 50%;
       bottom: 28px;
       transform: translateX(-50%) translateY(20px);
-      background: rgba(38, 32, 28, 0.9);
+      background: rgba(38, 32, 28, 0.92);
       color: #FFFFFF;
       font-size: 13px;
       padding: 9px 16px;
@@ -294,7 +457,7 @@
 
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand">文案出图</div>
+      <div class="brand">健身文案出图</div>
       <div class="ratio-switch" id="ratioSwitch">
         <button class="ratio-btn active" data-ratio="9:16">9:16</button>
         <button class="ratio-btn" data-ratio="3:4">3:4</button>
@@ -304,16 +467,42 @@
   </header>
 
   <main class="container">
+    <!-- 32天预设文案日历选择器 -->
+    <section class="calendar-card">
+      <div class="calendar-top">
+        <div class="calendar-title" id="calendarCount">📅 预设日更库（12.21 – 1.21）</div>
+        <div class="calendar-nav">
+          <button class="nav-btn" id="prevDayBtn">上一天</button>
+          <button class="nav-btn today" id="todayBtn">今天</button>
+          <button class="nav-btn" id="nextDayBtn">下一天</button>
+        </div>
+      </div>
+      <select class="day-select" id="daySelect" aria-label="选择日期"></select>
+      <div class="day-pills" id="dayPills"></div>
+    </section>
+
+    <!-- 核心两步操作：保存图片 / 自定义粘贴 -->
     <div class="action-bar">
-      <button class="btn btn-secondary" id="pasteBtn">📋 一键粘贴</button>
+      <button class="btn btn-secondary" id="pasteBtn">📋 粘贴自定义文案</button>
       <button class="btn btn-primary" id="saveBtn">💾 保存高清图</button>
     </div>
 
+    <!-- 实时高清预览图 -->
     <section class="preview-wrap">
       <img id="previewImg" alt="生成的健身文案卡片" />
-      <div class="preview-meta" id="metaInfo">正在加载字体 ...</div>
+      <div class="preview-meta" id="metaInfo">正在渲染卡片 ...</div>
     </section>
 
+    <!-- 抖音配套发布文案区（每日联动 + 一键复制） -->
+    <section class="caption-card">
+      <div class="section-head">
+        <div class="section-title">📝 抖音配套发布文案</div>
+        <button class="copy-caption-btn" id="copyCaptionBtn">📋 一键复制发布文案</button>
+      </div>
+      <textarea id="captionText" spellcheck="false" placeholder="选择日期后自动生成配套发布文案..."></textarea>
+    </section>
+
+    <!-- 出图正文微调区 -->
     <section class="editor-card">
       <div class="editor-header">
         <div class="tool-group">
@@ -321,12 +510,12 @@
           <button class="mini-btn red" id="wrapRedBtn">==红粗==</button>
         </div>
         <div class="tool-group">
-          <button class="mini-btn" id="demoBtn">恢复示例</button>
+          <button class="mini-btn" id="resetDayBtn">重置当天文案</button>
           <button class="mini-btn" id="clearBtn">清空</button>
         </div>
       </div>
 
-      <textarea id="inputText" spellcheck="false" placeholder="第1行写日期，第2行起直接写正文（固定开头“哪天都能练，但今天真不能练。”会自动渲染）..."></textarea>
+      <textarea id="inputText" spellcheck="false" placeholder="第1行写日期，第2行起写正文（固定开头“哪天都能练，但今天真不能练。”已内置）..."></textarea>
 
       <div class="slider-row">
         <span>字号微调</span>
@@ -335,7 +524,7 @@
       </div>
 
       <div class="syntax-tip">
-        规则：第 1 行为居中日期，固定开头「哪天都能练，但<b>今天真不能练</b>。」与虚线已内置（若粘贴内容自带该句会自动去重）。正文支持 <code>**黑字加粗**</code>、<code>==红字加粗==</code>（可选 <code>[[红字常规]]</code>）。
+        规则：选好上方日期即可自动切换出图正文与抖音发布文案。正文支持 <code>**黑字加粗**</code>、<code>==红字加粗==</code>（可选 <code>[[红字常规]]</code>），可直接微调字句实时重绘。
       </div>
     </section>
   </main>
@@ -344,22 +533,207 @@
   <div class="toast" id="toast"></div>
 
   <script>
+    const PRESET_POSTS = [
+  {
+    "date": "12.21",
+    "title": "白雪公主首映",
+    "body": "12.21\n哪天都能练，但**今天真不能练**。\n\n因为在 **1937年12月21日**，《白雪公主》正式首映，成为影史首部动画长片。但在银幕亮起前，团队**放慢节奏打磨了整整三年**，反复推翻重绘。\n\n健身亦是如此。我们总急着靠堆量换变化，怕歇一天就退步，却忘了好状态从不是赶出来的。懂得在紧绷时收手，和顶完最后一组一样考验定力==——真正的雕琢，从不靠透支证明，而在张弛有度的沉淀里。==\n\n不必拿硬熬换心安，一次充分的超量恢复，胜过三次疲惫的打卡。\n\n==急着赶工，出不了经典。==\n\n==今天，停笔一天。==",
+    "caption": "哪天都可以练。今天真不能练。\n《白雪公主》都知道放慢节奏打磨三年，你这周减载了吗？今晚准备老实歇着的，点个赞报个道。\n\n#健身 #健身休息日 #历史上的今天 #今天真不能练 #减载"
+  },
+  {
+    "date": "12.22",
+    "title": "贝多芬第五交响曲首演",
+    "body": "12.22\n哪天都能练，但**今天真不能练**。\n\n因为在 **1808年12月22日**，贝多芬《第五交响曲》在维也纳首演。那记震撼乐坛的命运敲门声并非一气呵成，而是他**耗时四年反复搁置与重写**才定稿的。\n\n训练也一样。很多人把每天打卡当成唯一解，却忘了乐章里不可或缺的休止符。没有停顿的强音只会变成噪音，懂得适时留白==——力量从不在持续紧绷中生长，而在松弛回弹的间隙里成型。==\n\n别把疲惫误当成进步，给中枢神经一天彻底安静的时间，远比硬撑有用。\n\n==没有休止符，奏不出强音。==\n\n==今天，静音一天。==",
+    "caption": "哪天都可以练。今天真不能练。\n贝多芬写命运交响曲都知道留休止符，你这周减载了吗？今晚准备老实歇着的，点个赞报个道。\n\n#健身 #健身休息日 #历史上的今天 #今天真不能练 #减载"
+  },
+  {
+    "date": "12.23",
+    "title": "晶体管首次演示",
+    "body": "12.23\n哪天都能练，但**今天真不能练**。\n\n因为在 **1947年12月23日**，贝尔实验室成功演示了人类第一只晶体管。在电流顺利放大前，研究团队经历了**长达数年的停滞与反复拆解**，把错误线路逐一清零。\n\n铁馆里也是同理。重量卡死、关节发紧时继续盲目堆容量，只会把微小劳损放大成伤病。敢于在平台期按下暂停==——及时退半步排查损耗，比蒙着头往前硬冲更需要清醒。==\n\n肌肉和神经都需要重置信号，歇透这一天，下一次发力才更干脆。\n\n==清零损耗，才能放大输出。==\n\n==今天，断电一天。==",
+    "caption": "哪天都可以练。今天真不能练。\n贝尔实验室都知道停下来排查线路，你这周减载了吗？今晚准备老实歇着的，点个赞报个道。\n\n#健身 #健身休息日 #历史上的今天 #今天真不能练 #减载"
+  },
+  {
+    "date": "12.24",
+    "title": "阿波罗8号拍下地出",
+    "body": "12.24\n哪天都能练，但**今天真不能练**。\n\n因为在 **1968年12月24日**，阿波罗8号进入月球轨道并拍下著名的《地出》。离月面近在咫尺，任务却**克制地只绕飞不着陆**，只为替后续登月探明轨道。\n\n健身最难的从来不是冲刺，而是克制。状态刚起色就想立刻冲极限，离拉伤往往只差一步。把今天的欲望按下来，留给更稳妥的周期==——高手的节奏感，是明明还能硬顶，却选择留有余力。==\n\n不贪一朝一夕的孤勇，完整的训练计划，永远包含主动退守的窗口。\n\n==留足余量，才能稳稳登顶。==\n\n==今天，绕飞一天。==",
+    "caption": "哪天都可以练。今天真不能练。\n阿波罗8号到了月球门口都知道克制不硬降，你这周减载了吗？今晚准备老实歇着的，点个赞报个道。\n\n#健身 #健身休息日 #历史上的今天 #今天真不能练 #减载"
+  },
+  {
+    "date": "12.25",
+    "title": "韦布望远镜发射",
+    "body": "12.25\n哪天都能练，但**今天真不能练**。\n\n因为在 **2021年12月25日**，詹姆斯·韦布空间望远镜升空。为了在百万公里外零失误展开，它历经二十余年研发，**多次主动推迟发射反复检修**，把隐患留在地面。\n\n你的身体也是一台精密仪器。睡眠不足、肩肘隐隐作响时强行推进课表，不过是带着隐患强行点火。给自己一次完整的恢复日==——把微小不适消化在休息里，才是对长期主义最大的诚意。==\n\n真正的自律不怕慢一天，把底座修稳，视线才能投向更远的未来。\n\n==隐患归零，才配全速升空。==\n\n==今天，延期一天。==",
+    "caption": "哪天都可以练。今天真不能练。\n韦布望远镜为了零失误都知道反复延期检修，你这周减载了吗？今晚准备老实歇着的，点个赞报个道。\n\n#健身 #健身休息日 #历史上的今天 #今天真不能练 #减载"
+  },
+  {
+    "date": "12.26",
+    "title": "居里夫妇发现镭",
+    "body": "12.26\n哪天都能练，但**今天真不能练**。\n\n因为在 **1898年12月26日**，居里夫妇宣布发现放射性元素镭。在那抹幽蓝光芒现身前，他们在木棚里**耗费数月反复静置与沉淀矿渣**，一点点滤去杂质。\n\n塑形和提炼并无二致。汗水只是溶解的开始，真正让线条清晰、维度扎实的，是离开器械后漫长的合成与修复。别急着天天往身体里倒新刺激==——未经沉淀的训练量，留下的多半只是浮肿与疲态。==\n\n给肌纤维留出安静重组的时间，营养和睡眠会替你完成剩下的工作。\n\n==唯有静置，才能析出光芒。==\n\n==今天，沉淀一天。==",
+    "caption": "哪天都可以练。今天真不能练。\n居里夫妇提炼镭都知道需要静置沉淀，你这周减载了吗？今晚准备老实歇着的，点个赞报个道。\n\n#健身 #健身休息日 #历史上的今天 #今天真不能练 #减载"
+  },
+  {
+    "date": "12.27",
+    "title": "达尔文启航考察",
+    "body": "12.27\n哪天都能练，但**今天真不能练**。\n\n因为在 **1831年12月27日**，达尔文乘“小猎犬号”开启环球考察。五年航行归来后，他并未急着抢发结论，而是**闭门沉潜二十余年反复核验**，才写出《物种起源》。\n\n身体进化同样拒绝速成。铁馆里的每次推举，只是采集了适应的样本；真正重塑发生在后续漫长的恢复里==——急于求成的焦虑最易打断进化，耐得住空窗期的人才能走远。==\n\n把目光移向整年曲线，少练这一天，反而让向上的趋势更稳。\n\n==所有进化，都需要时间消化。==\n\n==今天，靠岸一天。==",
+    "caption": "哪天都可以练。今天真不能练。\n达尔文考察完都知道沉潜消化再出书，你这周减载了吗？今晚准备老实歇着的，点个赞报个道。\n\n#健身 #健身休息日 #历史上的今天 #今天真不能练 #减载"
+  },
+  {
+    "date": "12.28",
+    "title": "首次商业电影放映",
+    "body": "12.28\n哪天都能练，但**今天真不能练**。\n\n因为在 **1895年12月28日**，卢米埃尔兄弟在巴黎举行人类首次商业电影放映。银幕画面之所以流畅生动，靠的正是胶片转动时**每格之间短暂的停顿与遮光留白**。\n\n训练周期也是如此。每天都塞满力竭组，连绵的疲劳只会让动作走形、热情耗尽。正是休息日的暗场，托住了训练日的高光==——懂得在连贯中主动切出空隙，热爱才不会在透支里熄火。==\n\n把今晚还给散步、拉伸和早睡，下一帧画面自然更清晰有力。\n\n==有暗场留白，才连得出光影。==\n\n==今天，黑屏一天。==",
+    "caption": "哪天都可以练。今天真不能练。\n电影胶片都知道每格之间要停顿留白，你这周减载了吗？今晚准备老实歇着的，点个赞报个道。\n\n#健身 #健身休息日 #历史上的今天 #今天真不能练 #减载"
+  },
+  {
+    "date": "12.29",
+    "title": "费曼纳米先声演讲",
+    "body": "12.29\n哪天都能练，但**今天真不能练**。\n\n因为在 **1959年12月29日**，物理学家费曼发表演讲《底层还有很多空间》。他指出，真正的跃迁不在表面堆砌庞大体量，而在**微观尺度里静静重排结构**。\n\n健身也是同样的道理。镜子里看不见的深层肌纤维与结缔组织，正是在休息日悄悄完成修补和加固的。表面上今天没碰杠铃==——实际上身体正忙着在微观世界里，为你重排更结实的底盘。==\n\n不必用流汗多少衡量努力，看不见的修复，往往决定看得见的上限。\n\n==微观修补，托起宏观强壮。==\n\n==今天，内修一天。==",
+    "caption": "哪天都可以练。今天真不能练。\n费曼都说底层微观结构才决定上限，你这周减载了吗？今晚准备老实歇着的，点个赞报个道。\n\n#健身 #健身休息日 #历史上的今天 #今天真不能练 #减载"
+  },
+  {
+    "date": "12.30",
+    "title": "哈勃宣布河外星系",
+    "body": "12.30\n哪天都能练，但**今天真不能练**。\n\n因为在 **1924年12月30日**，天文学家哈勃宣布仙女座星云是银河系外的独立星系。此前他独守威尔逊山天文台寒夜，**耗时数月静候晴空慢速曝光**，才捕捉到远方微光。\n\n肌肉生长比星光成像更需耐心。很多时候不是练得不够苦，而是没给身体留足曝光时间，就急着开灯看结果==——频繁打断恢复周期，就像反复晃动镜头，只会让画面模糊。==\n\n安心歇下，让蛋白质和深睡稳稳显影，惊喜会在下次试重时出现。\n\n==稳住镜头，微光才能显影。==\n\n==今天，曝光一天。==",
+    "caption": "哪天都可以练。今天真不能练。\n哈勃守着天文台都知道慢速曝光等显影，你这周减载了吗？今晚准备老实歇着的，点个赞报个道。\n\n#健身 #健身休息日 #历史上的今天 #今天真不能练 #减载"
+  },
+  {
+    "date": "12.31",
+    "title": "爱迪生展示白炽灯",
+    "body": "12.31\n哪天都能练，但**今天真不能练**。\n\n因为在 **1879年12月31日**，爱迪生在门洛帕克首次公开点亮白炽灯系统。在这夜灯火通明前，实验室经历了**上千次烧断、停机与换材**，才找到最耐烧的灯丝。\n\n一年最后一天，别再拿疲惫身体硬凑“全年全勤”。真正能让灯亮得更久的，从不是过载通电，而是适时拉闸冷却==——懂得在旧岁收尾时主动歇火，来年才有更饱满的续航。==\n\n把今年所有酸痛和执念留在今晚，吃顿好饭，睡个整觉。\n\n==适时拉闸，才能长久发光。==\n\n==今天，熄灯一天。==",
+    "caption": "哪天都可以练。今天真不能练。\n爱迪生都知道不能让灯丝过载硬烧，年底最后一天你减载了吗？今晚准备老实歇着的，点个赞报个道。\n\n#健身 #健身休息日 #历史上的今天 #今天真不能练 #减载"
+  },
+  {
+    "date": "1.1",
+    "title": "现代互联网协议切换",
+    "body": "1.1\n哪天都能练，但**今天真不能练**。\n\n因为在 **1983年1月1日**，阿帕网正式全面切换至 TCP/IP 协议，迎来现代互联网的起点。为了平稳过渡，工程师**提前数年反复演练并留足缓冲**，避免系统瞬间过载崩溃。\n\n新年第一天，不必急着用一场猛练表决心。能陪你走完一整年的习惯，靠的不是元旦那股三分钟热血，而是可持续的节律==——把开局第一天留给重启与校准，新周期反而跑得更顺。==\n\n先梳理好今年的训练分化与作息，比盲目冲进铁馆更重要。\n\n==先校准协议，再全速联网。==\n\n==今天，重启一天。==",
+    "caption": "哪天都可以练。今天真不能练。\n互联网诞生前都知道留缓冲防过载，新年第一天你打算先歇着校准吗？今晚准备老实歇着的，点个赞报个道。\n\n#健身 #健身休息日 #历史上的今天 #今天真不能练 #减载"
+  },
+  {
+    "date": "1.2",
+    "title": "月球1号发射",
+    "body": "1.2\n哪天都能练，但**今天真不能练**。\n\n因为在 **1959年1月2日**，“月球1号”探测器升空，成为人类首个挣脱地球引力的航天器。但在冲破逃逸速度前，箭体必须经历**漫长的分级加注与静默倒计时**，把燃料推到满格。\n\n训练也是对抗地心引力的游戏。糖原见底、握力下滑时硬推大重量，不仅飞不出舒适区，还容易伤及腰肩。把今天当成加注窗口==——吃够优质碳水和蛋白，蓄满能量，才推得动更重的铁。==\n\n空仓强飞走不远，满电出发，每一次推举才更有质感。\n\n==加满燃料，才谈挣脱引力。==\n\n==今天，加注一天。==",
+    "caption": "哪天都可以练。今天真不能练。\n月球1号上天前都知道老老实实加满燃料，你这周减载补碳了吗？今晚准备老实歇着的，点个赞报个道。\n\n#健身 #健身休息日 #历史上的今天 #今天真不能练 #减载"
+  },
+  {
+    "date": "1.3",
+    "title": "嫦娥四号着陆月背",
+    "body": "1.3\n哪天都能练，但**今天真不能练**。\n\n因为在 **2019年1月3日**，嫦娥四号稳稳着陆月球背面，实现人类首次月背软着陆。在这历史性一刻前，团队**提前半年先送“鹊桥”中继星占位**，确保信号无死角。\n\n健身从来不是只靠蛮力硬着陆。热身、拉伸、睡眠和减载周，就是身体里的“中继站”；少了这些铺垫，再大的容量也会失联==——把看不见的支撑架牢，突破瓶颈不过是水到渠成。==\n\n别嫌休息日太安静，那是你在为下一次精准落地架设桥梁。\n\n==铺好中继，才能稳妥落月。==\n\n==今天，架桥一天。==",
+    "caption": "哪天都可以练。今天真不能练。\n嫦娥四号落月前都知道先架半年中继星，你这周减载铺垫了吗？今晚准备老实歇着的，点个赞报个道。\n\n#健身 #健身休息日 #历史上的今天 #今天真不能练 #减载"
+  },
+  {
+    "date": "1.4",
+    "title": "勇气号登陆火星",
+    "body": "1.4\n哪天都能练，但**今天真不能练**。\n\n因为在 **2004年1月4日**，“勇气号”火星车稳稳降落火星表面。在此之前，它在漆黑深空里**关闭多数仪器低功耗滑行近七个月**，把宝贵电力全留给抵达后的探索。\n\n顶着酸痛硬练不算勇气，敢在连练多天后关掉焦虑、老实低功耗滑行一天，才是成熟的训练者。把神经从高耗能状态切出来==——省下不必要的内耗，才能把火力留在真正有效组里。==\n\n让心率降下来，让身体安静巡航，下次踏上深蹲架会更稳。\n\n==学会低耗滑行，才能走得更远。==\n\n==今天，滑行一天。==",
+    "caption": "哪天都可以练。今天真不能练。\n勇气号飞向火星都知道低功耗滑行七个月，你这周减载了吗？今晚准备老实歇着的，点个赞报个道。\n\n#健身 #健身休息日 #历史上的今天 #今天真不能练 #减载"
+  },
+  {
+    "date": "1.5",
+    "title": "金门大桥正式动工",
+    "body": "1.5\n哪天都能练，但**今天真不能练**。\n\n因为在 **1933年1月5日**，旧金山金门大桥正式动工。在橘红色悬索凌空架起前，工程队**花了近两年时间沉在水下浇筑桥墩**，对抗海峡急流。\n\n人总容易迷恋显眼的泵感，却忽略了韧带、肌腱与关节这些水下工程。它们修复远慢于肌肉，每天连轴转只会掏空地基==——偶尔停掉显眼泵感，才是给深层结缔组织加固的时间。==\n\n水下基础足够扎实，上面才能放心叠加更大的重量。\n\n==桥墩够深，才扛得住大风。==\n\n==今天，筑基一天。==",
+    "caption": "哪天都可以练。今天真不能练。\n金门大桥都知道花两年慢慢打水下桥墩，你给关节和肌腱留修复期了吗？今晚准备老实歇着的，点个赞报个道。\n\n#健身 #健身休息日 #历史上的今天 #今天真不能练 #减载"
+  },
+  {
+    "date": "1.6",
+    "title": "魏格纳提出大陆漂移",
+    "body": "1.6\n哪天都能练，但**今天真不能练**。\n\n因为在 **1912年1月6日**，魏格纳首次公开提出“大陆漂移说”。我们脚下看似纹丝不动的陆地板块，正以**每年几厘米的极慢速度悄然重塑版图**，从不喧哗。\n\n身材改变也是场安静的漂移。一天不练不会立刻掉肉，一天猛练也不会瞬间脱胎换骨；真正改变体态的，是长久稳定的节律==——不因单日缺席而慌乱，才算握住了长期主义的节奏。==\n\n放下对镜自照的急切，身体正按自己的地质年代，稳稳向好移动。\n\n==慢到看不见，却足以重塑版图。==\n\n==今天，慢漂一天。==",
+    "caption": "哪天都可以练。今天真不能练。\n大陆板块每年挪几厘米都能重塑世界，少练一天真慌什么？今晚准备老实歇着的，点个赞报个道。\n\n#健身 #健身休息日 #历史上的今天 #今天真不能练 #减载"
+  },
+  {
+    "date": "1.7",
+    "title": "伽利略发现木星卫星",
+    "body": "1.7\n哪天都能练，但**今天真不能练**。\n\n因为在 **1610年1月7日**，伽利略透过自制望远镜首次看见木星身旁的卫星。但他没有立刻下断言，而是**连续多夜静静观测并校对光点轨迹**，直到规律清晰呈现。\n\n健身同样需要跳出来观察自己。一味埋头堆组数，很容易对动作代偿和疲劳积累视而不见。抽出一天的空白，复盘睡眠、饮食与训练记录==——停下来看清轨道，比盲目加速更能避开弯路。==\n\n好的训练计划不是死板执行，而是在冷静校准中越练越顺。\n\n==先看清轨道，再决定发力。==\n\n==今天，观星一天。==",
+    "caption": "哪天都可以练。今天真不能练。\n伽利略看见新星星都知道先冷静观察几天再下结论，你这周复盘减载了吗？今晚准备老实歇着的，点个赞报个道。\n\n#健身 #健身休息日 #历史上的今天 #今天真不能练 #减载"
+  },
+  {
+    "date": "1.8",
+    "title": "史蒂芬·霍金诞生",
+    "body": "1.8\n哪天都能练，但**今天真不能练**。\n\n因为在 **1942年1月8日**，物理学家史蒂芬·霍金诞生。后来他大半生被禁锢在静止的轮椅里，却恰恰在**躯体彻底停顿的安静中**，推演出最辽阔的黑洞图景。\n\n我们总以为只有大汗淋漓才算掌控身体，其实让身体安稳停下来，同样是一种力量。当你不再被必须打卡的焦虑绑架==——静下来感受呼吸与松弛，身心才算真正达成了和解。==\n\n肉体的强壮值得追求，但从容安放自己的松弛感，同样珍贵。\n\n==躯体静止时，思绪照样辽阔。==\n\n==今天，静坐一天。==",
+    "caption": "哪天都可以练。今天真不能练。\n霍金在静止里都能推演出整个宇宙，咱们今天歇着放空一下不过分吧？今晚准备老实歇着的，点个赞报个道。\n\n#健身 #健身休息日 #历史上的今天 #今天真不能练 #减载"
+  },
+  {
+    "date": "1.9",
+    "title": "初代iPhone发布",
+    "body": "1.9\n哪天都能练，但**今天真不能练**。\n\n因为在 **2007年1月9日**，初代 iPhone 正式发布。这款改写行业的产品，背后是团队**长达两年半的闭门做减法**，把密密麻麻的实体按键删到只剩一颗。\n\n很多训练者越练越累，不是不够努力，而是计划里塞了太多冗余动作。休息日是最好的减法练习：砍掉低效的垃圾容量，把精力留给核心复合动作==——高级训练不靠堆砌取胜，删繁就简才见真章。==\n\n少做无谓消耗，精简后的每一次训练，质量都会上一个台阶。\n\n==敢做减法，才能留住锋芒。==\n\n==今天，极简一天。==",
+    "caption": "哪天都可以练。今天真不能练。\n初代iPhone都知道靠做减法改写时代，你这周给训练量做减法了吗？今晚准备老实歇着的，点个赞报个道。\n\n#健身 #健身休息日 #历史上的今天 #今天真不能练 #减载"
+  },
+  {
+    "date": "1.10",
+    "title": "伦敦地铁正式通车",
+    "body": "1.10\n哪天都能练，但**今天真不能练**。\n\n因为在 **1863年1月10日**，伦敦大都会铁路通车，世界第一条地下铁路诞生。为了化解地面拥堵僵局，人们选择先**沉下身子向地下默默深挖三年**，开辟全新通道。\n\n遇到平台期时，一味在原地加量，就像在堵死的马路上猛踩油门。换个思路，彻底停练几天、补足睡眠和蛋白，把恢复这张底牌打透==——向看不见的深处蓄力，往往才是绕开拥堵的捷径。==\n\n暂时离开铁馆，是为了下一次回归时，畅通无阻地突破旧极限。\n\n==地面太堵时，不妨向深处走。==\n\n==今天，潜行一天。==",
+    "caption": "哪天都可以练。今天真不能练。\n伦敦修地铁都知道地面堵死就往地下蓄力，遇到平台期你减载了吗？今晚准备老实歇着的，点个赞报个道。\n\n#健身 #健身休息日 #历史上的今天 #今天真不能练 #减载"
+  },
+  {
+    "date": "1.11",
+    "title": "胰岛素首次临床注射",
+    "body": "1.11\n哪天都能练，但**今天真不能练**。\n\n因为在 **1922年1月11日**，胰岛素首次用于人体临床注射。首针效果未达预期后，团队没有贸然加量，而是**立刻暂停并花十余天重新提纯**，才迎来真正转机。\n\n训练强度就像药剂剂量，过犹不及。一旦身体给出失眠、心率偏高或关节发涩的反馈，最忌讳的就是赌气加练==——及时停下来提纯质量，远比硬扛着叠加杂质更安全有效。==\n\n尊重身体发出的每一次信号，适时收手，才是科学的健身方式。\n\n==找准剂量，远胜盲目猛灌。==\n\n==今天，提纯一天。==",
+    "caption": "哪天都可以练。今天真不能练。\n胰岛素首针反应不对都知道暂停十几天提纯，身体发疲劳信号你停了吗？今晚准备老实歇着的，点个赞报个道。\n\n#健身 #健身休息日 #历史上的今天 #今天真不能练 #减载"
+  },
+  {
+    "date": "1.12",
+    "title": "深度撞击号发射",
+    "body": "1.12\n哪天都能练，但**今天真不能练**。\n\n因为在 **2005年1月12日**，“深度撞击号”探测器升空奔赴彗星。为了那不到一秒的精准命中，它在深空里**耐心巡航微调了整整半年**，绝不提前偏航。\n\n把时间拉长看，铁馆里真正推动进步的，往往是那几组状态饱满的高质量突破。天天半死不活地打卡，反而错过峰值==——用几天的蓄力与校准，去换一次干净利落的突破，才最划算。==\n\n养精蓄锐不是偷懒，是在为下一次精准击穿瓶颈留出势能。\n\n==漫长巡航，只为一击即中。==\n\n==今天，校准一天。==",
+    "caption": "哪天都可以练。今天真不能练。\n深度撞击号为了精准一击都耐心巡航了半年，你这周减载蓄力了吗？今晚准备老实歇着的，点个赞报个道。\n\n#健身 #健身休息日 #历史上的今天 #今天真不能练 #减载"
+  },
+  {
+    "date": "1.13",
+    "title": "法尔曼完成闭合飞行",
+    "body": "1.13\n哪天都能练，但**今天真不能练**。\n\n因为在 **1908年1月13日**，亨利·法尔曼在巴黎完成欧洲首次一公里闭合航线飞行。比起一味向前冲，他反复演练了数月的，是**如何稳稳转弯并安全飞回起点**。\n\n只懂往前冲的训练者很多，懂得平安收尾、完整闭环的却很少。一次训练周期，既包括起飞时的激情拉满，也包括落地时的充分减载==——能收放自如地回到原点休整，才算真正驾驭节奏。==\n\n今晚安心降落，把身体状态完整带回满血起跑线。\n\n==飞得出去，更要收得回来。==\n\n==今天，返航一天。==",
+    "caption": "哪天都可以练。今天真不能练。\n法尔曼开飞机都知道会起飞还得会安全返航，你这周练完减载闭环了吗？今晚准备老实歇着的，点个赞报个道。\n\n#健身 #健身休息日 #历史上的今天 #今天真不能练 #减载"
+  },
+  {
+    "date": "1.14",
+    "title": "惠更斯号着陆土卫六",
+    "body": "1.14\n哪天都能练，但**今天真不能练**。\n\n因为在 **2005年1月14日**，“惠更斯号”探测器成功降落土卫六。在大放异彩前的七年多里，它一直依附在母船身侧，**全程保持静默休眠待机状态**，只定期自检。\n\n休眠从不是浪费时间，而是把能量封装起来，留给最值得奔赴的战场。偶尔让自己彻底待机，不去管卡路里和训练量==——耐得住沉寂的待机，才能在苏醒时交出惊艳表现。==\n\n关掉手环的久坐提醒，安心睡个好觉，也是在认真对待身体。\n\n==长久的待机，为了此刻的苏醒。==\n\n==今天，休眠一天。==",
+    "caption": "哪天都可以练。今天真不能练。\n惠更斯号为了登陆土卫六都静默休眠了七年多，你今晚敢安心待机吗？准备老实歇着的，点个赞报个道。\n\n#健身 #健身休息日 #历史上的今天 #今天真不能练 #减载"
+  },
+  {
+    "date": "1.15",
+    "title": "哈德逊河迫降奇迹",
+    "body": "1.15\n哪天都能练，但**今天真不能练**。\n\n因为在 **2009年1月15日**，全美航空1549号航班遭遇双发失效。机长萨利没有赌一把强行返航，而是**果断放弃蛮力，顺势迫降哈德逊河**，保住全机155条生命。\n\n状态跌到谷底、精力彻底透支时，硬顶原定课表就是拿身体去赌小概率。真正老手懂得看清当下剩余推力，果断改降休息==——顺应身体的客观极限，从来不是怯懦，而是顶级判断力。==\n\n保住不受伤的底线，你才有资格在接下来的日子里持续起飞。\n\n==顺势收力，才是最稳的奇迹。==\n\n==今天，顺降一天。==",
+    "caption": "哪天都可以练。今天真不能练。\n萨利机长状态不对都知道果断放弃硬返航，今天累了你还硬顶课表吗？今晚准备老实歇着的，点个赞报个道。\n\n#健身 #健身休息日 #历史上的今天 #今天真不能练 #减载"
+  },
+  {
+    "date": "1.16",
+    "title": "载人飞船首次太空对接",
+    "body": "1.16\n哪天都能练，但**今天真不能练**。\n\n因为在 **1969年1月16日**，联盟4号与联盟5号完成人类首次载人飞船太空对接。高速飞船想严丝合缝相拥，秘诀不在猛踩油门，而在**最后距离里极度克制地反复降速**。\n\n健身中，力量增长与身体恢复就是两艘需要精准对接的飞船。训练一直全速狂飙，恢复追不上只会剧烈碰撞==——主动放慢一天的速度，正是为了让状态与目标严丝合缝。==\n\n降速不是停滞，而是让身体稳稳接住前几天攒下的成果。\n\n==学会降速，才能精准对接。==\n\n==今天，减速一天。==",
+    "caption": "哪天都可以练。今天真不能练。\n飞船太空对接都知道最后关头得克制降速，你这周减载让恢复追上来了吗？今晚准备老实歇着的，点个赞报个道。\n\n#健身 #健身休息日 #历史上的今天 #今天真不能练 #减载"
+  },
+  {
+    "date": "1.17",
+    "title": "库克首次穿越南极圈",
+    "body": "1.17\n哪天都能练，但**今天真不能练**。\n\n因为在 **1773年1月17日**，库克船长率领“决心号”首次穿越南极圈。面对密不透风的厚重冰墙，他没有硬撞，而是**果断下令掉头休整，静候下一季风口**。\n\n身体遇到极度疲劳或低谷，就像航船撞上浮冰带。拿意志力死磕冰山，受损的只会是自己的船体。聪明水手懂得绕开逆风期==——保留完好船身与体力，等暖流回来再扬帆也不迟。==\n\n今天不必和冰冷铁块较劲，给自己泡杯热茶，好好暖一暖。\n\n==避开冰墙，才能驶向更南。==\n\n==今天，休整一天。==",
+    "caption": "哪天都可以练。今天真不能练。\n库克船长撞上南极冰墙都知道掉头休整等风口，你这周减载了吗？今晚准备老实歇着的，点个赞报个道。\n\n#健身 #健身休息日 #历史上的今天 #今天真不能练 #减载"
+  },
+  {
+    "date": "1.18",
+    "title": "人类首次舰载机降落",
+    "body": "1.18\n哪天都能练，但**今天真不能练**。\n\n因为在 **1911年1月18日**，飞行员尤金·伊利首次驾机稳稳降落在军舰甲板上。让这次着陆载入史册的，不仅是引擎推力，更是甲板上**拉住机身的沙袋阻拦索**。\n\n没有刹车的引擎，跑得越快越危险。日常训练负责提供向前的冲力，而计划里的休息日，就是刹住过劳惯性的阻拦索==——唯有能随时停下来的力量，才算真正受你掌控的力量。==\n\n主动给自己挂上一道阻拦索，安稳停靠，明天才有更从容的底气。\n\n==刹得住车，才配踩深油门。==\n\n==今天，刹车一天。==",
+    "caption": "哪天都可以练。今天真不能练。\n航母舰载机都知道靠阻拦索刹停才安全，你给自己的训练装刹车了吗？今晚准备老实歇着的，点个赞报个道。\n\n#健身 #健身休息日 #历史上的今天 #今天真不能练 #减载"
+  },
+  {
+    "date": "1.19",
+    "title": "新视野号发射升空",
+    "body": "1.19\n哪天都能练，但**今天真不能练**。\n\n因为在 **2006年1月19日**，“新视野号”升空开启奔赴冥王星的九年半孤旅。漫长航程里，它有**大半时间主动进入电子休眠**，只为把体力留给掠过的一瞬。\n\n把健身当成一辈子的长途旅行，就不该在每一步把电量耗干。懂得在平淡日常里周期性休眠，既护住零件也保住新鲜感==——走完九年半深空的秘诀，从来不是拼命燃烧，而是懂得节能。==\n\n别怕偶尔松开节奏，细水长流的健康，本就是一场漫长续航赛。\n\n==懂得节能，才走得到远方。==\n\n==今天，节能一天。==",
+    "caption": "哪天都可以练。今天真不能练。\n新视野号飞向冥王星大半时间都在休眠节能，你这周减载了吗？今晚准备老实歇着的，点个赞报个道。\n\n#健身 #健身休息日 #历史上的今天 #今天真不能练 #减载"
+  },
+  {
+    "date": "1.20",
+    "title": "罗塞塔号深空苏醒",
+    "body": "1.20\n哪天都能练，但**今天真不能练**。\n\n因为在 **2014年1月20日**，欧空局“罗塞塔号”探测器在深空成功唤醒。此前为跨越光照微弱的寒区，它**主动关机沉睡了整整三十一个月**，才换来追上彗星的底气。\n\n冬天本就昼短夜长，人体恢复节奏天然比夏天更慢。顺应季节多睡一小时、多歇一天，就像穿越寒区时的主动休眠==——沉得住气去深睡，醒来时的信号才会格外清脆响亮。==\n\n不用对抗冬日倦意，今晚早点钻进被窝，静静等待满电苏醒。\n\n==睡得够沉，醒来才够响亮。==\n\n==今天，深睡一天。==",
+    "caption": "哪天都可以练。今天真不能练。\n罗塞塔号都知道关机沉睡三十一个月再苏醒，冬日减载你安排上了吗？今晚准备老实歇着的，点个赞报个道。\n\n#健身 #健身休息日 #历史上的今天 #今天真不能练 #减载"
+  },
+  {
+    "date": "1.21",
+    "title": "协和超音速客机首航",
+    "body": "1.21\n哪天都能练，但**今天真不能练**。\n\n因为在 **1976年1月21日**，协和超音速客机正式投入商业运营。为了能以两倍音速平稳巡航，工程师交付前让它经历了**十余年、数千小时的严苛试飞与停飞检修**。\n\n你向往的超音速状态——轻盈、有力、状态拉满，背后一定站着同样严苛的维护纪律。跑得越快的机器越需按时保养==——把休息日当成最高规格检修，你才能一直飞在巡航高度。==\n\n今天把器械放一边，安心做一次全身心保养，下次起飞自会破风。\n\n==顶级巡航，离不开按时检修。==\n\n==今天，保养一天。==",
+    "caption": "哪天都可以练。今天真不能练。\n协和超音速客机都离不开严苛停飞检修，你这周进场保养了吗？今晚准备老实歇着的，点个赞报个道。\n\n#健身 #健身休息日 #历史上的今天 #今天真不能练 #减载"
+  }
+];
+
     const FIXED_HOOK = '哪天都能练，但**今天真不能练**。';
-    const GOOGLE_FONTS_URL = 'https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&display=swap';
     const LOCAL_NOTO_CSS = './noto-serif-sc.css';
+    const LOCAL_ONE_TTF = './OneSerif.ttf';
+    const GOOGLE_FONTS_URL = 'https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&display=swap';
+    const CN_MIRROR_FONTS_URL = 'https://fonts.loli.net/css2?family=Noto+Serif+SC:wght@400;700&display=swap';
     const FALLBACK_STACK = "'One Serif Custom', 'One Serif', 'OneSerif', 'OPPO Serif', 'OPlusSerif', 'Noto Serif CJK SC', 'Source Han Serif SC', 'Songti SC', 'STSong', 'SimSun', 'NSimSun', serif";
-
-    const DEFAULT_TEXT = `12.21
-
-因为在 **1937年12月21日**，《白雪公主》正式首映，成为影史首部动画长片。但在银幕亮起前，团队**放慢节奏打磨了整整三年**，反复推翻重绘。
-
-健身亦是如此。我们总急着靠堆量换变化，怕歇一天就退步，却忘了好状态从不是赶出来的。懂得在紧绷时收手，和顶完最后一组一样考验定力==——真正的雕琢，从不靠透支证明，而在张弛有度的沉淀里。==
-
-不必拿硬熬换心安，一次充分的超量恢复，胜过三次疲惫的打卡。
-
-==急着赶工，出不了经典。==
-
-==今天，停笔一天。==`;
 
     const THEME = {
       width: 1080,
@@ -378,14 +752,18 @@
     const ctx = canvas.getContext('2d');
     const previewImg = document.getElementById('previewImg');
     const inputText = document.getElementById('inputText');
+    const captionText = document.getElementById('captionText');
     const metaInfo = document.getElementById('metaInfo');
     const fontSizeRange = document.getElementById('fontSizeRange');
     const fontSizeVal = document.getElementById('fontSizeVal');
+    const daySelect = document.getElementById('daySelect');
+    const dayPills = document.getElementById('dayPills');
     const toastEl = document.getElementById('toast');
 
     let currentRatio = '9:16';
     let baseFontSize = 46;
-    let fontLabelText = '正在加载字体...';
+    let currentDayIndex = 0;
+    let fontLabelText = '正在加载衬线字体...';
     let activeSource = '';
     let fontInitPromise = null;
     let toastTimer = null;
@@ -591,98 +969,112 @@
     }
 
     function render() {
-      const doc = parseDocument(inputText.value);
-      let fontSize = baseFontSize;
-      let layout = computeLayout(doc, fontSize);
+      try {
+        const doc = parseDocument(inputText.value);
+        let fontSize = baseFontSize;
+        let layout = computeLayout(doc, fontSize);
 
-      let canvasHeight;
-      let startY;
+        let canvasHeight;
+        let startY;
 
-      if (currentRatio === '9:16') {
-        canvasHeight = 1920;
-        const minTop = 88;
-        const minBottom = 165;
-        while (layout.contentHeight > canvasHeight - minTop - minBottom && fontSize > 26) {
-          fontSize -= 1;
-          layout = computeLayout(doc, fontSize);
-        }
-        const freeSpace = canvasHeight - layout.contentHeight;
-        startY = Math.max(minTop, Math.min(130, Math.round(freeSpace * 0.24)));
-      } else if (currentRatio === '3:4') {
-        canvasHeight = 1440;
-        const minTop = 64;
-        const minBottom = 120;
-        while (layout.contentHeight > canvasHeight - minTop - minBottom && fontSize > 26) {
-          fontSize -= 1;
-          layout = computeLayout(doc, fontSize);
-        }
-        const freeSpace = canvasHeight - layout.contentHeight;
-        startY = Math.max(minTop, Math.round(freeSpace * 0.36));
-      } else {
-        const topPad = 96;
-        const bottomPad = 240;
-        canvasHeight = Math.max(600, layout.contentHeight + topPad + bottomPad);
-        startY = topPad;
-      }
-
-      canvas.width = THEME.width;
-      canvas.height = canvasHeight;
-
-      ctx.fillStyle = THEME.bg;
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-      ctx.textBaseline = 'top';
-      let y = startY;
-
-      if (doc.date) {
-        ctx.font = `700 ${layout.dateSize}px ${THEME.fontFamily}`;
-        ctx.fillStyle = THEME.dateColor;
-        ctx.textAlign = 'center';
-        ctx.fillText(doc.date, canvas.width / 2, y);
-        ctx.textAlign = 'left';
-        y += layout.dateSize + layout.dateGap;
-      }
-
-      if (layout.hookLines.length > 0) {
-        for (const line of layout.hookLines) {
-          let x = layout.padX;
-          for (const tok of line) {
-            x = drawToken(tok.text, tok.style, layout.hookSize, layout.letterSpacing, x, y);
+        if (currentRatio === '9:16') {
+          canvasHeight = 1920;
+          const minTop = 88;
+          const minBottom = 165;
+          while (layout.contentHeight > canvasHeight - minTop - minBottom && fontSize > 26) {
+            fontSize -= 1;
+            layout = computeLayout(doc, fontSize);
           }
-          y += layout.hookLineHeight;
-        }
-
-        if (layout.bodyBlocks.length > 0) {
-          y += layout.dividerGapTop;
-          ctx.save();
-          ctx.beginPath();
-          ctx.setLineDash([6, 8]);
-          ctx.strokeStyle = THEME.dividerColor;
-          ctx.lineWidth = 2;
-          ctx.moveTo(layout.padX, y);
-          ctx.lineTo(canvas.width - layout.padX, y);
-          ctx.stroke();
-          ctx.restore();
-          y += 2 + layout.dividerGapBottom;
-        }
-      }
-
-      layout.bodyBlocks.forEach((lines, idx) => {
-        for (const line of lines) {
-          let x = layout.padX;
-          for (const tok of line) {
-            x = drawToken(tok.text, tok.style, layout.fontSize, layout.letterSpacing, x, y);
+          const freeSpace = canvasHeight - layout.contentHeight;
+          startY = Math.max(minTop, Math.min(130, Math.round(freeSpace * 0.24)));
+        } else if (currentRatio === '3:4') {
+          canvasHeight = 1440;
+          const minTop = 64;
+          const minBottom = 120;
+          while (layout.contentHeight > canvasHeight - minTop - minBottom && fontSize > 26) {
+            fontSize -= 1;
+            layout = computeLayout(doc, fontSize);
           }
-          y += layout.lineHeight;
+          const freeSpace = canvasHeight - layout.contentHeight;
+          startY = Math.max(minTop, Math.round(freeSpace * 0.36));
+        } else {
+          const topPad = 96;
+          const bottomPad = 240;
+          canvasHeight = Math.max(600, layout.contentHeight + topPad + bottomPad);
+          startY = topPad;
         }
-        if (idx < bodyBlocks.length - 1) {
-          y += layout.paraGap;
-        }
-      });
 
-      previewImg.src = canvas.toDataURL('image/png');
-      const scaleNote = fontSize < baseFontSize ? `（已自动适配字号至 ${fontSize}px）` : '';
-      metaInfo.textContent = `${canvas.width} × ${canvas.height} px ${scaleNote}· ${fontLabelText}`;
+        canvas.width = THEME.width;
+        canvas.height = canvasHeight;
+
+        ctx.fillStyle = THEME.bg;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.textBaseline = 'top';
+        let y = startY;
+
+        if (doc.date) {
+          ctx.font = `700 ${layout.dateSize}px ${THEME.fontFamily}`;
+          ctx.fillStyle = THEME.dateColor;
+          ctx.textAlign = 'center';
+          ctx.fillText(doc.date, canvas.width / 2, y);
+          ctx.textAlign = 'left';
+          y += layout.dateSize + layout.dateGap;
+        }
+
+        if (layout.hookLines.length > 0) {
+          for (const line of layout.hookLines) {
+            let x = layout.padX;
+            for (const tok of line) {
+              x = drawToken(tok.text, tok.style, layout.hookSize, layout.letterSpacing, x, y);
+            }
+            y += layout.hookLineHeight;
+          }
+
+          if (layout.bodyBlocks.length > 0) {
+            y += layout.dividerGapTop;
+            ctx.save();
+            ctx.beginPath();
+            ctx.setLineDash([6, 8]);
+            ctx.strokeStyle = THEME.dividerColor;
+            ctx.lineWidth = 2;
+            ctx.moveTo(layout.padX, y);
+            ctx.lineTo(canvas.width - layout.padX, y);
+            ctx.stroke();
+            ctx.restore();
+            y += 2 + layout.dividerGapBottom;
+          }
+        }
+
+        layout.bodyBlocks.forEach((lines, idx) => {
+          for (const line of lines) {
+            let x = layout.padX;
+            for (const tok of line) {
+              x = drawToken(tok.text, tok.style, layout.fontSize, layout.letterSpacing, x, y);
+            }
+            y += layout.lineHeight;
+          }
+          if (idx < layout.bodyBlocks.length - 1) {
+            y += layout.paraGap;
+          }
+        });
+
+        previewImg.src = canvas.toDataURL('image/png');
+        const scaleNote = fontSize < baseFontSize ? `（已自动适配字号至 ${fontSize}px）` : '';
+        metaInfo.textContent = `${canvas.width} × ${canvas.height} px ${scaleNote}· ${fontLabelText}`;
+      } catch (err) {
+        metaInfo.textContent = `渲染异常：${err.message}`;
+      }
+    }
+
+    async function checkLocalAssetExists(url) {
+      if (location.protocol === 'file:') return false;
+      try {
+        const res = await fetch(url, { method: 'HEAD', cache: 'no-store' });
+        return res.ok;
+      } catch (e) {
+        return false;
+      }
     }
 
     function loadStylesheet(href, timeoutMs) {
@@ -732,7 +1124,8 @@
     async function initFontSource() {
       const chars = getUniqueCharsForCurrentDoc();
 
-      if (location.protocol !== 'file:') {
+      // 1. 若仓库根目录上传了 noto-serif-sc.css，优先使用本地
+      if (await checkLocalAssetExists(LOCAL_NOTO_CSS)) {
         const localOk = await loadStylesheet(LOCAL_NOTO_CSS, 3000);
         if (localOk) {
           const count = await loadFamilyForChars('Noto Serif SC', chars);
@@ -747,35 +1140,43 @@
         }
       }
 
-      const googleOk = await loadStylesheet(GOOGLE_FONTS_URL, 5000);
-      if (googleOk) {
-        const count = await loadFamilyForChars('Noto Serif SC', chars);
-        if (count > 0 || hasLoadedFamily('Noto Serif SC')) {
-          activeSource = 'google-noto';
-          THEME.fontFamily = `'Noto Serif SC', ${FALLBACK_STACK}`;
-          fontLabelText = '字体：Noto Serif SC（在线）✓';
+      // 2. 若仓库根目录上传了 OneSerif.ttf，优先使用本地
+      if (await checkLocalAssetExists(LOCAL_ONE_TTF)) {
+        const oneCount = await loadFamilyForChars('One Serif Custom', chars);
+        if (oneCount > 0 || hasLoadedFamily('One Serif Custom')) {
+          activeSource = 'local-one';
+          THEME.fontFamily = `'One Serif Custom', ${FALLBACK_STACK}`;
+          fontLabelText = '字体：OneSerif.ttf ✓';
           lastCheckedChars = chars;
           render();
           return;
         }
       }
 
-      const oneCount = await loadFamilyForChars('One Serif Custom', chars);
-      if (oneCount > 0 || hasLoadedFamily('One Serif Custom')) {
-        activeSource = 'local-one';
-        THEME.fontFamily = `'One Serif Custom', ${FALLBACK_STACK}`;
-        fontLabelText = '字体：OneSerif.ttf ✓';
-        lastCheckedChars = chars;
-        render();
-        return;
+      // 3. 在线加载 Noto Serif SC（先 Google Fonts，不通则自动切国内镜像）
+      const onlineCandidates = [
+        { url: GOOGLE_FONTS_URL, label: '字体：Noto Serif SC（在线）✓' },
+        { url: CN_MIRROR_FONTS_URL, label: '字体：Noto Serif SC（镜像）✓' }
+      ];
+      for (const cand of onlineCandidates) {
+        const ok = await loadStylesheet(cand.url, 4000);
+        if (ok) {
+          const count = await loadFamilyForChars('Noto Serif SC', chars);
+          if (count > 0 || hasLoadedFamily('Noto Serif SC')) {
+            activeSource = 'online-noto';
+            THEME.fontFamily = `'Noto Serif SC', ${FALLBACK_STACK}`;
+            fontLabelText = cand.label;
+            lastCheckedChars = chars;
+            render();
+            return;
+          }
+        }
       }
 
-      if (document.fonts && document.fonts.ready) {
-        await document.fonts.ready;
-      }
+      // 4. 全部不可达时回退系统衬线体
       activeSource = 'fallback';
       THEME.fontFamily = `'Noto Serif SC', ${FALLBACK_STACK}`;
-      fontLabelText = '未加载到 Noto Serif SC / OneSerif.ttf（当前为系统兜底）';
+      fontLabelText = '字体：系统衬线兜底';
       render();
     }
 
@@ -789,13 +1190,12 @@
       const chars = getUniqueCharsForCurrentDoc();
       if (!force && chars === lastCheckedChars) return;
 
-      if (activeSource === 'local-noto' || activeSource === 'google-noto') {
-        fontLabelText = '正在补全当前文案字形...';
+      if (activeSource === 'local-noto' || activeSource === 'online-noto') {
+        const prevLabel = fontLabelText;
+        fontLabelText = '正在补全字形...';
         render();
         await loadFamilyForChars('Noto Serif SC', chars);
-        fontLabelText = activeSource === 'local-noto'
-          ? '字体：Noto Serif SC（本地）✓'
-          : '字体：Noto Serif SC（在线）✓';
+        fontLabelText = prevLabel;
         lastCheckedChars = chars;
         render();
       } else if (activeSource === 'local-one') {
@@ -818,7 +1218,7 @@
       document.fonts.addEventListener('loadingdone', () => {
         if (activeSource === 'fallback') {
           if (hasLoadedFamily('Noto Serif SC')) {
-            activeSource = 'google-noto';
+            activeSource = 'online-noto';
             THEME.fontFamily = `'Noto Serif SC', ${FALLBACK_STACK}`;
             fontLabelText = '字体：Noto Serif SC ✓';
           } else if (hasLoadedFamily('One Serif Custom')) {
@@ -830,6 +1230,86 @@
         clearTimeout(loadingDoneTimer);
         loadingDoneTimer = setTimeout(() => render(), 60);
       });
+    }
+
+    /* 日历选择器逻辑 */
+    function buildCalendarUI() {
+      daySelect.innerHTML = '';
+      dayPills.innerHTML = '';
+
+      PRESET_POSTS.forEach((post, idx) => {
+        const opt = document.createElement('option');
+        opt.value = String(idx);
+        opt.textContent = `${post.date} · ${post.title}`;
+        daySelect.appendChild(opt);
+
+        const pill = document.createElement('button');
+        pill.type = 'button';
+        pill.className = 'day-pill';
+        pill.dataset.index = String(idx);
+        pill.textContent = post.date;
+        dayPills.appendChild(pill);
+      });
+    }
+
+    function getTodayPresetIndex() {
+      const now = new Date();
+      const todayKey = `${now.getMonth() + 1}.${now.getDate()}`;
+      const found = PRESET_POSTS.findIndex(p => p.date === todayKey);
+      return found >= 0 ? found : 0;
+    }
+
+    function selectDay(index, silent) {
+      const clamped = Math.max(0, Math.min(PRESET_POSTS.length - 1, index));
+      currentDayIndex = clamped;
+      const post = PRESET_POSTS[clamped];
+
+      daySelect.value = String(clamped);
+      const pills = dayPills.querySelectorAll('.day-pill');
+      pills.forEach((el, i) => {
+        const isActive = i === clamped;
+        el.classList.toggle('active', isActive);
+        if (isActive) {
+          el.scrollIntoView({ behavior: silent ? 'auto' : 'smooth', inline: 'center', block: 'nearest' });
+        }
+      });
+
+      inputText.value = post.body;
+      captionText.value = post.caption;
+      localStorage.setItem('fitness_selected_date', post.date);
+
+      render();
+      scheduleTextFontSync(true);
+      if (!silent) {
+        showToast(`已切换至 ${post.date} · ${post.title}`);
+      }
+    }
+
+    async function copyTextSafe(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch (e) {
+          // 回退到 execCommand
+        }
+      }
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      let ok = false;
+      try {
+        ok = document.execCommand('copy');
+      } catch (e) {
+        ok = false;
+      }
+      document.body.removeChild(ta);
+      return ok;
     }
 
     function wrapSelection(leftMark, rightMark) {
@@ -844,6 +1324,48 @@
       scheduleTextFontSync(true);
     }
 
+    /* 事件绑定 */
+    daySelect.addEventListener('change', (e) => {
+      selectDay(Number(e.target.value), false);
+    });
+
+    dayPills.addEventListener('click', (e) => {
+      const pill = e.target.closest('.day-pill');
+      if (!pill) return;
+      selectDay(Number(pill.dataset.index), false);
+    });
+
+    document.getElementById('prevDayBtn').addEventListener('click', () => {
+      if (currentDayIndex > 0) selectDay(currentDayIndex - 1, false);
+      else showToast('已经是第一天（12.21）');
+    });
+
+    document.getElementById('nextDayBtn').addEventListener('click', () => {
+      if (currentDayIndex < PRESET_POSTS.length - 1) selectDay(currentDayIndex + 1, false);
+      else showToast('已经是最后一天（1.21）');
+    });
+
+    document.getElementById('todayBtn').addEventListener('click', () => {
+      const idx = getTodayPresetIndex();
+      selectDay(idx, false);
+    });
+
+    document.getElementById('copyCaptionBtn').addEventListener('click', async () => {
+      const text = captionText.value.trim();
+      if (!text) {
+        showToast('发布文案为空');
+        return;
+      }
+      const ok = await copyTextSafe(text);
+      if (ok) {
+        showToast('已复制抖音配套发布文案 ✓');
+      } else {
+        captionText.focus();
+        captionText.select();
+        showToast('请手动点击复制已选中的文案');
+      }
+    });
+
     document.getElementById('ratioSwitch').addEventListener('click', (e) => {
       const btn = e.target.closest('.ratio-btn');
       if (!btn) return;
@@ -855,7 +1377,6 @@
     });
 
     inputText.addEventListener('input', () => {
-      localStorage.setItem('fitness_note_draft', inputText.value);
       render();
       scheduleTextFontSync(false);
     });
@@ -869,17 +1390,12 @@
     document.getElementById('wrapBoldBtn').addEventListener('click', () => wrapSelection('**', '**'));
     document.getElementById('wrapRedBtn').addEventListener('click', () => wrapSelection('==', '=='));
 
-    document.getElementById('demoBtn').addEventListener('click', () => {
-      inputText.value = DEFAULT_TEXT;
-      localStorage.setItem('fitness_note_draft', DEFAULT_TEXT);
-      render();
-      scheduleTextFontSync(true);
-      showToast('已恢复 12.21 示例文案');
+    document.getElementById('resetDayBtn').addEventListener('click', () => {
+      selectDay(currentDayIndex, false);
     });
 
     document.getElementById('clearBtn').addEventListener('click', () => {
       inputText.value = '';
-      localStorage.removeItem('fitness_note_draft');
       render();
       inputText.focus();
     });
@@ -892,13 +1408,12 @@
           return;
         }
         inputText.value = text.trim();
-        localStorage.setItem('fitness_note_draft', inputText.value);
         render();
         scheduleTextFontSync(true);
         showToast('已粘贴并生成卡片');
       } catch (err) {
         inputText.focus();
-        showToast('浏览器限制读取剪贴板，请长按下方输入框粘贴');
+        showToast('浏览器限制读取剪贴板，请长按下方正文框粘贴');
       }
     });
 
@@ -925,9 +1440,10 @@
       }, 'image/png');
     });
 
-    inputText.value = localStorage.getItem('fitness_note_draft') || DEFAULT_TEXT;
-    render();
-    ensureFontsForCurrentText(true);
+    // 初始化：构建 32 天日历，自动定位今天并立刻首帧渲染
+    buildCalendarUI();
+    const initialIdx = getTodayPresetIndex();
+    selectDay(initialIdx, true);
   </script>
 </body>
 </html>
