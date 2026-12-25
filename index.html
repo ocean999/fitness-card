@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#FAF7F2" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <title>健身文案一键出图 · 34天体育健身冷幽默库</title>
+  <title>健身文案一键出图 · 34天健身扎心标语库</title>
   <!-- 国内直连公益 CDN：思源宋体（Noto Serif CJK，7字重可变字体，免费商用 OFL-1.1） -->
   <link rel="stylesheet" href="https://fontsapi.zeoseven.com/285/main/result.css" />
   <style>
@@ -291,6 +291,101 @@
       cursor: pointer;
     }
 
+    /* 字号实时调节面板（紧贴预览图下方） */
+    .size-panel {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .size-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .size-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .size-badge {
+      background: rgba(196, 67, 33, 0.1);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .size-presets {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .size-preset-btn {
+      border: 1px solid var(--border);
+      background: #FAF8F5;
+      color: #6B6158;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .size-preset-btn.active {
+      background: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
+    }
+
+    .size-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .size-step-btn {
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 700;
+      min-width: 34px;
+      height: 30px;
+      padding: 0 8px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .size-step-btn:active {
+      transform: scale(0.95);
+    }
+
+    .size-controls input[type="range"] {
+      flex: 1;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
     .caption-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -517,6 +612,29 @@
     <section class="preview-wrap">
       <img id="previewImg" alt="生成的健身文案卡片" />
       <div class="preview-meta" id="metaInfo">字体：思源宋体（加载中...）</div>
+
+      <!-- 实时字号调节面板（边调边看预览） -->
+      <div class="size-panel">
+        <div class="size-head">
+          <div class="size-label">
+            <span>🔎 字号调节</span>
+            <span class="size-badge" id="fontSizeVal">39px</span>
+          </div>
+          <div class="size-presets" id="sizePresets">
+            <button type="button" class="size-preset-btn" data-size="35">小 35</button>
+            <button type="button" class="size-preset-btn active" data-size="39">标准 39</button>
+            <button type="button" class="size-preset-btn" data-size="43">大 43</button>
+            <button type="button" class="size-preset-btn" data-size="47">特大 47</button>
+          </div>
+        </div>
+        <div class="size-controls">
+          <button type="button" class="size-step-btn" id="fontDecBtn" aria-label="缩小字号">A-</button>
+          <input type="range" id="fontSizeRange" min="28" max="54" step="1" value="39" />
+          <button type="button" class="size-step-btn" id="fontIncBtn" aria-label="放大字号">A+</button>
+          <button type="button" class="size-step-btn" id="fontResetBtn" style="font-size:12px;font-weight:600;">重置</button>
+        </div>
+      </div>
+
       <div class="font-bar">
         <button type="button" class="font-chip" id="uploadFontBtn">🔤 手动导入其他字体</button>
         <button type="button" class="font-chip" id="clearFontBtn" style="display:none;">切回思源宋体</button>
@@ -548,12 +666,6 @@
 
       <textarea id="inputText" spellcheck="false" placeholder="第1行写日期，第2行起写正文（固定开头“哪天都能练，但今天真不能练。”已内置）..."></textarea>
 
-      <div class="slider-row">
-        <span>字号微调</span>
-        <input type="range" id="fontSizeRange" min="32" max="48" step="1" value="39" />
-        <span id="fontSizeVal">39px</span>
-      </div>
-
       <div class="syntax-tip">
         排版：抖音全避让零遮挡版（顶部下移留白 262px / 左 100px / 右 165px / 底部留足安全区），支持标点视觉挤压与末尾红字收紧。正文支持 <code>**黑字加粗**</code>、<code>==红字加粗==</code>。
       </div>
@@ -569,895 +681,19 @@
   {"date": "12.22", "festival": "冬至日", "title": "冬至闭关休沐", "body": "12.22（冬至日）\n哪天都能练，但**今天真不能练**。\n\n因为今天是 **12月22日，冬至**，老祖宗早有明训“冬至大如年”。古代朝廷逢此日都要**闭关停市、放假休沐**，官府都带头歇业，你非要去铁馆加班，多少有点不尊重传统文化。\n\n再说了，今天黑夜全年最长，肌肉本就该在被窝里冬眠。与其顶着寒风硬凑组数，不如老实吃顿饺子或汤圆==——今晚这顿高碳水不叫破戒，叫“过冬战略储备”。==\n\n铁块明天还在，但冬至一年只有一回，没必要在最长的夜里和哑铃死磕。\n\n==天时都在劝退，就别硬扛了。==\n\n==今天，奉旨吃碳水。==", "caption": "哪天都可以练。今天真不能练。\n老祖宗冬至都带头闭关放假了，你不会还真打算去举铁吧？今晚老实吃饺子汤圆歇着的，点个赞报个道。\n\n#健身 #健身休息日 #历史上的今天 #今天真不能练 #减载"},
   {"date": "12.23", "title": "首例人体器官移植", "body": "12.23\n哪天都能练，但**今天真不能练**。\n\n因为在 **1954年12月23日**，医生在波士顿完成了人类首例成功的肾脏移植手术。医学进步再神，也改变不了一个残酷真相：**人体原装零件最贵，修起来全靠真金白银**。\n\n铁馆里很多人练到肩袖咔咔响、腰椎隐隐酸，还觉得自己是在燃烧青春。拜托，铁片磨坏了老板花两百就能换新的==——你的膝盖和半月板一旦报废，可没有免费售后给你换原厂件。==\n\n今天老实歇着保养原装硬件，比明天排队挂康复科帅多了。\n\n==原厂零件最贵，别当耗材造。==\n\n==今天，原地保养。==", "caption": "哪天都可以练。今天真不能练。\n人体原装零件可没有免费售后，肩肘发紧了还硬往里冲吗？今晚准备老实保养硬件的，点个赞报个道。\n\n#健身 #健身休息日 #历史上的今天 #今天真不能练 #减载"},
   {"date": "12.24", "festival": "平安夜", "title": "平安夜保住腰椎", "body": "12.24（平安夜）\n哪天都能练，但**今天真不能练**。\n\n因为今天是 **12月24日，平安夜**，满大街都在送苹果求平安。你非要逆着人流冲进冷清的健身房，**扛起大重量和深蹲架硬碰硬**，连圣诞老人路过都要替你的腰椎捏把汗。\n\n健身人最顶级的仪式感，不是大过节在铁馆拍张凄凉的孤勇者自拍，而是顺应节气保住关节平安==——今晚老实吃个苹果、早点睡觉，就是给身体送出最靠谱的平安礼。==\n\n肌肉长得稳不稳，从来不靠平安夜这一晚硬冲。\n\n==平安夜第一KPI：腰膝平安。==\n\n==今天，啃果躺平。==", "caption": "哪天都可以练。今天真不能练。\n平安夜满大街都在求平安，你不会还打算去深蹲架上赌腰椎吧？今晚准备啃个苹果老实歇着的，点个赞报个道。\n\n#健身 #健身休息日 #历史上的今天 #今天真不能练 #减载"},
-  {"date": "12.25", "festival": "圣诞节", "title": "一战圣诞休战", "body": "12.25（圣诞节）\n哪天都能练，但**今天真不能练**。\n\n因为在 **1914年12月25日**，一战西线战壕里发生著名的“圣诞休战”。打得不可开交的双方士兵**自发放下枪支走出掩体**，在无人区交换食物、顺带踢了场球。\n\n连真枪实弹的前线都知道逢节停火，你和铁块又没有血海深仇，大圣诞节的非要上去拼个你死我活干嘛。今晚就跟杠铃签份临时停战协议==——你不去折磨它，它也不来拉伤你，皆大欢喜。==\n\n真自律的人不差这一天战绩，吃顿热乎饭比硬扛组数体面多了。\n\n==战壕都休战了，铁馆更该放假。==\n\n==今天，停火过节。==", "caption": "哪天都可以练。今天真不能练。\n连一战前线圣诞节都知道自发停火歇一天，你和杠铃还有啥深仇大恨？今晚和铁块签停战协议的，点个赞报个道。\n\n#健身 #健身休息日 #历史上的今天 #今天真不能练 #减载"},
-  {"date": "12.26", "title": "世界首场俱乐部足球赛", "body": "12.26\n哪天都能练，但**今天真不能练**。\n\n因为在 **1860年12月26日**，谢菲尔德队和哈勒姆队踢出世界首场足球俱乐部正式比赛。连百年前最早那批硬汉，都知道**赛程必须留出中场和轮休间隙**。\n\n反观铁馆里的某些卷王，周一胸、周二背、周三腿，恨不得全年无休踢满加时赛。足球踢九十分钟都给中场歇十五分钟==——你给肌肉安排中场休息了吗，还是打算直接踢抽筋？==\n\n高水平运动员靠周期出成绩，只有新手才迷信天天硬干。\n\n==踢球都懂中场休息，撸铁更得懂。==\n\n==今天，中场哨响。==", "caption": "哪天都可以练。今天真不能练。\n踢场球都知道给十五分钟中场休息，你连轴转撸铁不给肌肉喘口气吗？今晚准备吹响中场哨歇着的，点个赞报个道。\n\n#健身 #健身休息日 #历史上的今天 #今天真不能练 #减载"},
-  {"date": "12.27", "title": "巴斯德诞生与补蛋白", "body": "12.27\n哪天都能练，但**今天真不能练**。\n\n因为在 **1822年12月27日**，微生物学家路易·巴斯德诞生。多亏老先生发明的**巴氏杀菌法**，咱们健身人才得以每天安心炫鲜奶、冲蛋白粉，把蛋白质预算拉满。\n\n可你每天吭哧吭哧喝那么多牛奶蛋白粉，如果天天熬夜加练不肯歇，那些优质氨基酸根本没空修肌肉==——全被疲惫的身体拿去当高价柴火烧了，巴斯德看了都替你心疼钱包。==\n\n想让每一克蛋白质都长成真肉，今晚唯一的正事就是早点睡。\n\n==不睡觉恢复，蛋白粉都白炫了。==\n\n==今天，安心合蛋白。==", "caption": "哪天都可以练。今天真不能练。\n天天炫牛奶蛋白粉却不肯睡觉休息，巴斯德看了都替你心疼钱包吧？今晚老实躺平合成肌肉的，点个赞报个道。\n\n#健身 #健身休息日 #历史上的今天 #今天真不能练 #减载"},
-  {"date": "12.28", "title": "UFC双冠王51秒KO", "body": "12.28\n哪天都能练，但**今天真不能练**。\n\n因为在 **2018年12月28日**，UFC名将阿曼达·努涅斯首回合**仅用51秒KO对手**，成为首位女子双级别冠军。真正顶级高手，从不靠拖满五回合感动自己。\n\n很多人去健身房一泡两小时，一半刷手机、一半硬凑垃圾组，累得半死还自我感动。训练看单位时间质量，不是打卡时长==——状态不对时硬磨洋工，不如干脆放假蓄满爆发力。==\n\n下次满血练四十分钟，胜过今晚疲惫磨蹭两小时。\n\n==高手51秒收工，别在铁馆磨洋工。==\n\n==今天，提前收工。==", "caption": "哪天都可以练。今天真不能练。\nUFC双冠王51秒KO就能打卡下班，你在铁馆状态不对还硬磨两小时吗？今晚准备果断收工歇着的，点个赞报个道。\n\n#健身 #健身休息日 #历史上的今天 #今天真不能练 #减载"},
-  {"date": "12.29", "title": "张伯伦球衣三度退役", "body": "12.29\n哪天都能练，但**今天真不能练**。\n\n因为在 **1999年12月29日**，勇士队退役了张伯伦的13号球衣，他成为NBA首位被三队退役球衣的传奇。这位单场砍过100分的体能怪，最终也是**把战袍高高挂起永久休假**。\n\n连人类体能天花板张大帅，球衣都能体面挂上球馆顶棚，你衣柜里那件洗到发白的速干衣，这周却一天假没放过==——今晚就给战袍颁个临时退役奖，让它安静挂在阳台上。==\n\n衣服需要晾干，肌纤维和神经系统更需要放空。\n\n==大帅战袍都退役了，速干衣也歇歇。==\n\n==今天，挂袍休战。==", "caption": "哪天都可以练。今天真不能练。\n连体能怪张伯伦的13号战袍都能三度退役，你那件速干衣今晚也该放天假了吧？准备挂袍休战的，点个赞报个道。\n\n#健身 #健身休息日 #历史上的今天 #今天真不能练 #减载"},
-  {"date": "12.30", "title": "詹姆斯诞生与顶级恢复", "body": "12.30\n哪天都能练，但**今天真不能练**。\n\n因为在 **1984年12月30日**，NBA常青树勒布朗·詹姆斯诞生。这位打到四十多岁还能在赛场暴扣的体能怪，圈内最出名的不是练得多狠，而是**每年把巨额精力与预算全砸在睡眠和恢复上**。\n\n普通打工人没条件在家里建高压氧舱和冷冻舱，但咱们有一项和老詹完全同款的顶级恢复神器：白嫖八小时深度睡眠==——顶级球星都在疯狂卷恢复，你千万别只顾着卷训练量。==\n\n今晚向四万分先生看齐，把睡觉当成最核心的训练科目。\n\n==老詹都在卷睡觉，你卷啥加练。==\n\n==今天，顶配深睡。==", "caption": "哪天都可以练。今天真不能练。\n詹姆斯打到四十多岁靠的是疯狂卷睡眠和恢复，咱免费同款八小时深睡还不安排上？今晚老实睡觉的，点个赞报个道。\n\n#健身 #健身休息日 #历史上的今天 #今天真不能练 #减载"},
-  {"date": "12.31", "festival": "跨年夜", "title": "跨年夜告别全勤执念", "body": "12.31（跨年夜）\n哪天都能练，但**今天真不能练**。\n\n因为今天是 **12月31日，跨年夜**，全年进度条彻底走完。总有人想在最后一天冲进铁馆凑个“年度全勤”，可实话实说：**健身房既不给你发年终奖，肌肉也不认你的考勤表**。\n\n辛苦举了一整年铁，你的肩袖、膝盖和腰椎早就该领份年终休假了。把今年所有的迟发性酸痛和训练焦虑全留在旧年==——今晚放开吃顿热乎饭、早点躺平，明年才能满血开机。==\n\n能陪你跨过一个又一个新年的好身材，从不差今晚这几组。\n\n==年底了，准许肌肉提前下班。==\n\n==今天，满血跨年。==", "caption": "哪天都可以练。今天真不能练。\n健身房又不给你发年度全勤奖，跨年夜真没必要硬去凑考勤吧？今晚准备吃顿热乎饭躺平跨年的，点个赞报个道。\n\n#健身 #健身休息日 #历史上的今天 #今天真不能练 #减载"},
-  {"date": "1.1", "festival": "元旦", "title": "元旦避开铁馆春运", "body": "1.1（元旦）\n哪天都能练，但**今天真不能练**。\n\n因为今天是 **1月1日，元旦**，也是各大健身房一年一度最魔幻的“春运日”。放眼望去全是刚立完新年Flag、**准备用三天练成彭于晏的热血办卡新人**，卧推凳排队排到门口。\n\n与其去和陌生人抢一对十公斤哑铃、顺便吸一肚子人肉二氧化碳，不如老手风范拉满，优雅在家躺平排好新一年分化课表==——真正拼的是年底谁还在铁馆，不是元旦谁抢到器械。==\n\n让热血新人先冲两天，咱们挑个人少清净的日子稳稳进场。\n\n==避开元旦春运，方显老手从容。==\n\n==今天，居家排表。==", "caption": "哪天都可以练。今天真不能练。\n元旦健身房堪比春运抢票现场，老手今天都选择在家优雅避峰了吧？准备先躺着排新年课表的，点个赞报个道。\n\n#健身 #健身休息日 #历史上的今天 #今天真不能练 #减载"},
-  {"date": "1.2", "title": "拳王15回合激战", "body": "1.2\n哪天都能练，但**今天真不能练**。\n\n因为在 **1957年1月2日**，拳击手吉恩·富尔默苦战15回合，击败传奇拳王罗宾逊夺得中量级金腰带。可哪怕是铁打的职业拳王，打完高强度硬仗，也得**老实休养几个月再登台**。\n\n反观咱们普通上班族，白天敲八小时键盘，晚上还想天天在铁馆打满15回合力竭组==——职业选手都知道打完硬仗要休整，拿业余恢复力硬顶职业强度，不伤才怪。==\n\n昨晚刚练完大肌群，今晚就乖乖坐回台下敷冰袋吧。\n\n==拳王打完都得歇，别天天硬刚。==\n\n==今天，台下歇脚。==", "caption": "哪天都可以练。今天真不能练。\n职业拳王打完15回合硬仗都得老实休养，咱打工人别天天硬顶力竭组了吧？今晚准备台下歇脚的，点个赞报个道。\n\n#健身 #健身休息日 #历史上的今天 #今天真不能练 #减载"},
-  {"date": "1.3", "title": "车王舒马赫诞生", "body": "1.3\n哪天都能练，但**今天真不能练**。\n\n因为在 **1969年1月3日**，七届F1世界冠军迈克尔·舒马赫诞生。F1车手颈部和核心体能堪比铁人，但赛场上最决定夺冠的战术，往往是**毫不犹豫进维修站换胎补给**。\n\n没人会因为车王进站停了那几秒，就嘲笑他不够自律。健身也是同一套道理，你的肌肉、肌腱和神经就是四条高速磨损的轮胎==——死撑着不肯进站减载，迟早在半路爆胎退赛。==\n\n今天主动开进维修站换胎加油，下一圈刷出的圈速才更惊人。\n\n==不进站换胎，迟早半路爆胎。==\n\n==今天，进站换胎。==", "caption": "哪天都可以练。今天真不能练。\n车王舒马赫跑F1都知道按节奏进站换胎，你这周给肌肉安排进站减载了吗？今晚乖乖进维修站的，点个赞报个道。\n\n#健身 #健身休息日 #历史上的今天 #今天真不能练 #减载"},
-  {"date": "1.4", "title": "牛顿诞生与重力休战", "body": "1.4\n哪天都能练，但**今天真不能练**。\n\n因为在 **1643年1月4日**，物理大师艾萨克·牛顿诞生。仔细想想，咱们健身人花几千块办卡买蛋白粉，说白了就是每天去铁馆里，跟牛顿发现的**万有引力死磕到底**。\n\n天天把铁块往天上推、跟地心引力对着干，老先生都快被你整出工伤了。今天正逢引力祖师爷大寿，咱讲点江湖规矩==——主动宣布和万有引力休战一天，顺着重力老老实实躺平在床上。==\n\n给牛顿一个面子，也给被地心引力压了一周的脊柱放天假。\n\n==祖师爷过生日，别跟重力对着干。==\n\n==今天，顺应引力。==", "caption": "哪天都可以练。今天真不能练。\n天天在铁馆跟牛顿的万有引力死磕，今天老先生过生日，咱顺应重力躺平一天给个面子吧？准备躺平的，点个赞报个道。\n\n#健身 #健身休息日 #历史上的今天 #今天真不能练 #减载"},
-  {"date": "1.5", "festival": "小寒", "title": "小寒三九宜冬藏", "body": "1.5（小寒）\n哪天都能练，但**今天真不能练**。\n\n因为今天是 **1月5日，小寒**，民谚说“小寒胜大寒”，一年里最冻手的时段正式开张。天冷时肌肉黏滞性飙升，**热身半小时刚出微汗，凉风一吹立马打回原形**。\n\n老祖宗讲究“三九补一冬”，核心精神就是少折腾、多藏精。大冷天关节像没上润滑油的生锈门轴，硬去掰扯风险极高==——听气象台一句劝，把力气省下来捂热被窝，比硬扛靠谱得多。==\n\n暖气和热汤才是小寒的正经装备，冷冰冰的杠铃杆明天再说。\n\n==天太冷，铁块摸着都冻手。==\n\n==今天，顺应冬藏。==", "caption": "哪天都可以练。今天真不能练。\n小寒天冷得杠铃杆都冻手，老祖宗都劝你三九冬藏了，你还硬往铁馆冲吗？今晚老实暖身歇着的，点个赞报个道。\n\n#健身 #健身休息日 #历史上的今天 #今天真不能练 #减载"},
-  {"date": "1.6", "title": "NBA最长六加时大战", "body": "1.6\n哪天都能练，但**今天真不能练**。\n\n因为在 **1951年1月6日**，NBA打出了历史上耗时最长的**六加时大战**，印第安纳波利斯队耗时78分钟才75比73险胜。打到最后全员体力透支，连运球过半场都慢得像老大爷散步。\n\n很多健身人明明已经加班到晚上九点、体力槽彻底见底，还非要咬牙冲进铁馆给自己强行加练==——疲惫状态下动作全是代偿，练出来的不是维度，是一场毫无质量的垃圾六加时。==\n\n常规时间体能用完了，最体面的做法就是直接收工睡觉。\n\n==体力见底还硬练，纯属垃圾加时。==\n\n==今天，拒绝加时。==", "caption": "哪天都可以练。今天真不能练。\nNBA六加时打到最后全员都在原地喘气，你加班累瘫了还给自己硬加练吗？今晚拒绝垃圾加时的，点个赞报个道。\n\n#健身 #健身休息日 #历史上的今天 #今天真不能练 #减载"},
-  {"date": "1.7", "title": "汉密尔顿诞生与体能周期", "body": "1.7\n哪天都能练，但**今天真不能练**。\n\n因为在 **1985年1月7日**，七届F1世界冠军刘易斯·汉密尔顿诞生。开着时速三百多公里的赛车抗住几倍G值，他对体能的要求极高，却最讲究**严格按休赛期和训练周期切换节奏**。\n\n健身新手最容易犯的错，就是把油门一脚焊死在地板上，练胸练背练腿恨不得天天拉满转速==——不懂松油门让引擎降温的车手，跑不了几圈就得冒黑烟退赛。==\n\n今天松开油门，做做拉伸散散步，让心率和中枢神经彻底降温。\n\n==把油门焊死，迟早拉缸冒烟。==\n\n==今天，松脚降温。==", "caption": "哪天都可以练。今天真不能练。\nF1冠军汉密尔顿都知道按周期松油门休赛降温，你这周给训练降速了吗？今晚准备松脚降温的，点个赞报个道。\n\n#健身 #健身休息日 #历史上的今天 #今天真不能练 #减载"},
-  {"date": "1.8", "title": "百米飞人史密斯诞生", "body": "1.8\n哪天都能练，但**今天真不能练**。\n\n因为在 **1961年1月8日**，美国短跑名将卡尔文·史密斯诞生，他曾以9秒93打破男子百米世界纪录。但哪怕是地球上跑得最快的人，**全速冲刺十秒后也得停下来大口喘气很久**。\n\n短跑讲究高强度输出配超长间歇，力量训练其实完全一样。昨天的大重量深蹲和硬拉就是你的百米冲刺==——组间休息都知道喘两分钟，练完大肌群却不肯给肌肉歇一整天，这逻辑说不通。==\n\n今晚就是你的超大号组间休息，歇透了下一组才够炸。\n\n==冲刺十秒，都得喘上半天。==\n\n==今天，超长组间歇。==", "caption": "哪天都可以练。今天真不能练。\n百米世界纪录保持者冲刺十秒都得喘半天，你练完大重量不配歇一整天吗？今晚享受超长组间歇的，点个赞报个道。\n\n#健身 #健身休息日 #历史上的今天 #今天真不能练 #减载"},
-  {"date": "1.9", "title": "湖人33连胜纪录终结", "body": "1.9\n哪天都能练，但**今天真不能练**。\n\n因为在 **1972年1月9日**，洛杉矶湖人队创纪录的**NBA 33连胜**终于被终结。可卸下保连胜的心理包袱后，湖人反而越打越松弛，那年照样稳稳捧回了总冠军奖杯。\n\n咱们健身人最容易中一种叫“打卡连胜焦虑”的毒，总觉得只要断练一天，前面一个月的汗就全白流了==——连33连胜的王朝球队都得断一回喘口气，你断一天打卡怎么就天塌了？==\n\n主动断掉毫无意义的连胜执念，是为了拿下整年的好状态。\n\n==断掉连胜执念，才能拿总冠军。==\n\n==今天，主动断连胜。==", "caption": "哪天都可以练。今天真不能练。\n湖人33连胜断了照样拿总冠军，你断一天健身打卡真不会掉维度吧？今晚主动断掉打卡焦虑的，点个赞报个道。\n\n#健身 #健身休息日 #历史上的今天 #今天真不能练 #减载"},
-  {"date": "1.10", "title": "福尔曼歇十年重夺拳王", "body": "1.10\n哪天都能练，但**今天真不能练**。\n\n因为在 **1949年1月10日**，重量级拳王乔治·福尔曼诞生。他人生最离谱的战绩，是巅峰退役后**远离拳台整整休整了十年**，复出后照样在45岁高龄重夺世界重量级金腰带。\n\n记住这个硬核案例：人家连着歇十年没打比赛，回来照样把年轻拳王KO拿金腰带==——你才歇了一晚上没摸杠铃，就在镜子前怀疑自己肌肉萎缩，格局是不是有点太小了？==\n\n肌肉记忆比你想象的靠谱得多，安心歇一天，维度跑不了。\n\n==拳王歇十年都能夺冠，你慌啥。==\n\n==今天，放心歇一晚。==", "caption": "哪天都可以练。今天真不能练。\n拳王福尔曼歇了整整十年回来照样45岁夺金腰带，你歇一晚还怕掉肌肉吗？今晚格局打开安心歇着的，点个赞报个道。\n\n#健身 #健身休息日 #历史上的今天 #今天真不能练 #减载"},
-  {"date": "1.11", "title": "胰岛素临床与肌糖原补碳", "body": "1.11\n哪天都能练，但**今天真不能练**。\n\n因为在 **1922年1月11日**，胰岛素首次用于人体临床注射。首针纯度不够出现反应后，医生没赌气猛加剂量，而是**立刻叫停并重新提纯了十几天**，才迎来真正奇迹。\n\n健身圈聊增肌恢复，绕不开的就是碳水、胰岛素与肌糖原补充。训练强度和热量缺口就像药剂剂量，一旦给猛了导致失眠心慌==——立刻停训加餐、把肌糖原补满，远比死扛刷有氧高明得多。==\n\n连救命药都讲究精准剂量，减脂增肌就别拿命瞎猛灌了。\n\n==糖原空了，先吃饭别硬练。==\n\n==今天，补碳提纯。==", "caption": "哪天都可以练。今天真不能练。\n训练量和热量缺口给猛了只会起反作用，今天肌糖原见底的先好好吃饭吧？准备停训补碳的，点个赞报个道。\n\n#健身 #健身休息日 #历史上的今天 #今天真不能练 #减载"},
-  {"date": "1.12", "title": "200米蝶泳破世界纪录", "body": "1.12\n哪天都能练，但**今天真不能练**。\n\n因为在 **1991年1月12日**，美国泳将梅尔文·斯图尔特打破男子200米蝶泳世界纪录。游过蝶泳的人都懂，这项最燃脂的运动想游得快，秘诀绝不是闷头瞎扑腾，而是**每一下划水都卡准换气节奏**。\n\n不会换气的人下水十米就呛水，不会安排休息日的健身人练两周就熄火。你前几天已经连续闷头狂划了好几趟==——今天赶紧把头抬出水面，大口吸两口新鲜空气回回血。==\n\n节奏对了才游得远，憋着一口气死磕只会原地喝水。\n\n==只闷头划水不换气，迟早呛着。==\n\n==今天，出水换气。==", "caption": "哪天都可以练。今天真不能练。\n游蝶泳都知道不换气十米就得呛水，你连练几天该把头抬出来喘口气了吧？今晚准备出水换气的，点个赞报个道。\n\n#健身 #健身休息日 #历史上的今天 #今天真不能练 #减载"},
-  {"date": "1.13", "title": "乔丹六冠后第二次退役", "body": "1.13\n哪天都能练，但**今天真不能练**。\n\n因为在 **1999年1月13日**，迈克尔·乔丹在拿到第六座总冠军后第二次宣布退役。连全宇宙胜负欲最偏执、训练最变态的“篮球之神”，都懂得**在巅峰状态见好就收、主动按下暂停键**。\n\n乔丹把六个冠军装进兜里都能潇洒放假去打高尔夫，咱们普通人练了几天状态刚好，却死活舍不得走出铁馆==——学会在还想多练两组时潇洒离场，才叫真掌握了主动权。==\n\n今晚向篮球之神致敬，给自己的杠铃放一天体面小长假。\n\n==篮球之神都懂见好就收，咱也懂。==\n\n==今天，巅峰休假。==", "caption": "哪天都可以练。今天真不能练。\n胜负欲最强的乔丹拿到第六冠都懂见好就收潇洒休假，你今晚跟杠铃请一天假不过分吧？准备休假的，点个赞报个道。\n\n#健身 #健身休息日 #历史上的今天 #今天真不能练 #减载"},
-  {"date": "1.14", "title": "海豚队全胜夺冠与休赛期", "body": "1.14\n哪天都能练，但**今天真不能练**。\n\n因为在 **1973年1月14日**，迈阿密海豚队赢下第七届超级碗，创下NFL史上唯一单赛季全胜夺冠神话。但狂欢结束，这支无敌之师照样进入**长达数月的强制休赛期**。\n\n职业体育最科学的地方，就是绝不让人全年无休。哪怕你这周饮食干净、推拉腿全勤，状态堪比冠军队==——也必须划出休赛期，把深层肌腱微创伤修补干净。==\n\n没有休赛期的赛季，下一年只剩满营伤病。\n\n==全胜冠军都有休赛期，别365天硬扛。==\n\n==今天，进入休赛期。==", "caption": "哪天都可以练。今天真不能练。\n创下全胜神话的冠军球队打完照样进休赛期修身养性，你给自己安排减载休赛日了吗？今晚休赛的，点个赞报个道。\n\n#健身 #健身休息日 #历史上的今天 #今天真不能练 #减载"},
-  {"date": "1.15", "festival": "腊八节", "title": "腊八文火慢熬", "body": "1.15（腊八节）\n哪天都能练，但**今天真不能练**。\n\n因为今天是 **1月15日，农历腊月初八**，老话讲“过了腊八就是年”。腊八粥要做得软糯香甜，秘诀绝不是猛火硬烧，而是**十几种食材凑齐后，小火慢慢煨上一整晚**。\n\n塑形跟熬腊八粥完全一个路数。天天进铁馆猛火干烧，最后只会糊锅冒烟，不仅难吃还伤锅==——今天刚好配齐蛋白质和优质碳水，喝碗热腾腾的腊八粥，小火慢煨才出好身材。==\n\n年底将近，别把自己熬成焦炭，温润软糯一点挺好。\n\n==猛火易糊锅，文火才出香。==\n\n==今天，喝粥慢煨。==", "caption": "哪天都可以练。今天真不能练。\n腊八粥都知道猛火硬烧会糊锅，得小火慢慢煨，你今天给自己安排文火休息了吗？今晚准备喝粥歇着的，点个赞报个道。\n\n#健身 #健身休息日 #历史上的今天 #今天真不能练 #减载"},
-  {"date": "1.16", "title": "库里连三场8+三分神迹", "body": "1.16\n哪天都能练，但**今天真不能练**。\n\n因为在 **2019年1月16日**，斯蒂芬·库里成为NBA首位连续三场命中至少8记三分的球员。这手变态准的背后，靠的不是盲目增肌甩蛮力，而是**把核心稳定和神经精细控制练到极致**。\n\n神经疲劳是力量和动作控制的最大天敌。当你连练几天累到拿水杯都微抖，硬去推卧推、做划船，动作全变了形==——今晚彻底歇一晚让神经满血，明天发力感自然像库里三分一样丝滑。==\n\n动作变形时的每一组，都在帮坏习惯加深肌肉记忆。\n\n==神经累了会打铁，歇透才丝滑。==\n\n==今天，校准手感。==", "caption": "哪天都可以练。今天真不能练。\n神经一疲劳不仅库里会打铁，咱们卧推划船也会变形，你今天打算给神经充充电吗？今晚校准手感的，点个赞报个道。\n\n#健身 #健身休息日 #历史上的今天 #今天真不能练 #减载"},
-  {"date": "1.17", "title": "拳王阿里与靠绳摸鱼术", "body": "1.17\n哪天都能练，但**今天真不能练**。\n\n因为在 **1942年1月17日**，传奇拳王穆罕默德·阿里诞生。他最封神的招牌战术叫“靠绳战术”——**主动靠在围绳上放松防守，看着对手猛挥重拳把自己打累**，自己省足体力后反手KO。\n\n连在世界拳王争霸赛的擂台上，阿里都知道先靠边摸鱼省体力，你下班累得灵魂出窍，还非要上去跟哑铃硬碰硬==——战术水平不如拳王的时候，就别硬装铁血硬汉了。==\n\n今晚老实靠在沙发围绳上保存体力，等满血了再KO铁块。\n\n==拳王在擂台都懂摸鱼省体力。==\n\n==今天，靠绳蓄力。==", "caption": "哪天都可以练。今天真不能练。\n拳王阿里在世界争霸赛上都靠“靠绳摸鱼省体力”封神，你今晚还非要硬刚哑铃吗？准备沙发靠绳蓄力的，点个赞报个道。\n\n#健身 #健身休息日 #历史上的今天 #今天真不能练 #减载"},
-  {"date": "1.18", "title": "澳网5小时11分拉锯战", "body": "1.18\n哪天都能练，但**今天真不能练**。\n\n因为在 **1991年1月18日**，网球名将鲍里斯·贝克尔在澳网苦战**整整5小时11分钟**才赢下对手，创下当时赛会最长耗时纪录。打完这场铁人拉锯战，选手双腿像灌了铅，赛后头等大事就是冰浴、按摩和狂睡。\n\n练腿日刚过两天，你下楼梯还像只蹒跚企鹅，就别被焦虑推着去强行加练有氧了==——肌纤维正在酸痛里疯狂重建，这时候再踩上去反复摩擦，只会让恢复期翻倍。==\n\n给双腿放天假，泡泡热水脚，明天走路才能带风。\n\n==腿像灌铅时，泡脚比深蹲管用。==\n\n==今天，双腿放假。==", "caption": "哪天都可以练。今天真不能练。\n网球名将打完5小时拉锯战头等大事是冰浴狂睡，你练完腿下楼像企鹅还硬练吗？今晚准备泡脚歇腿的，点个赞报个道。\n\n#健身 #健身休息日 #历史上的今天 #今天真不能练 #减载"},
-  {"date": "1.19", "title": "东方神鹿王军霞诞生", "body": "1.19\n哪天都能练，但**今天真不能练**。\n\n因为在 **1973年1月19日**，中国长跑名将王军霞诞生，她曾创下女子3000米和10000米世界纪录。跑过长距离的人都明白，起跑就把配速拉爆的选手，**多半在半程就得直接抽筋退赛**。\n\n健身本来就是一场要跑几十年的万米长跑，而不是百米突击考。前两天强度给够了，今天主动把配速降到零、老老实实歇一天==——懂得控速留力的人，才能笑着冲过人生的终点线。==\n\n慢慢来反而最快，细水长流的体态才最耐看。\n\n==长跑最怕起跑拉爆，控速才赢。==\n\n==今天，降速休整。==", "caption": "哪天都可以练。今天真不能练。\n长跑最怕一上来就把配速拉爆半路抽筋，你把健身当万米长跑还是三天突击？今晚老实降速休整的，点个赞报个道。\n\n#健身 #健身休息日 #历史上的今天 #今天真不能练 #减载"},
-  {"date": "1.20", "festival": "大寒", "title": "大寒极冷宜深睡", "body": "1.20（大寒）\n哪天都能练，但**今天真不能练**。\n\n因为今天是 **1月20日，大寒**，二十四节气的压轴大戏，冷空气的年终冲业绩现场。大自然早就贴心地给所有哺乳动物下发了通知：**极寒天气，建议减少外出、多吃多睡**。\n\n连大自然都在劝你别瞎蹦跶，你非要逆天改命去冰冷的器械区证明自己，纯属跟老天爷抬杠==——大寒最顶级的训练动作只有一项：早点钻进被窝，把深度睡眠拉满八小时。==\n\n熬过今天，立春就不远了，咱留着满格体力等开春再秀。\n\n==别跟冷空气抬杠，它真不讲理。==\n\n==今天，被窝深潜。==", "caption": "哪天都可以练。今天真不能练。\n大寒天连大自然都通知哺乳动物少动多睡了，你不会还要跟冷空气抬杠吧？今晚准备被窝深潜八小时的，点个赞报个道。\n\n#健身 #健身休息日 #历史上的今天 #今天真不能练 #减载"},
-  {"date": "1.21", "title": "大梦奥拉朱旺诞生", "body": "1.21\n哪天都能练，但**今天真不能练**。\n\n因为在 **1963年1月21日**，“大梦”奥拉朱旺诞生。他15岁才开始练球，在肌肉丛林的NBA内线却从不靠傻大个式蛮力硬凿，全凭丝滑的“梦幻脚步”**把关节的无谓损耗降到最低**。\n\n健身房里最吃亏的练法，就是重量加得太重、全程靠甩腰借力自我感动。学会像大梦一样聪明发力，第一步就是识别什么时候该彻底收力==——省着点用你的关节，才能多练几十年。==\n\n今天干脆彻底收力，给全身韧带和软骨放一天安稳假。\n\n==别靠甩铁感动自己，省着点用关节。==\n\n==今天，彻底收力。==", "caption": "哪天都可以练。今天真不能练。\n大梦奥拉朱旺打内线都靠技巧省关节不靠蛮力硬凿，你今天打算给关节放天假吗？准备彻底收力歇着的，点个赞报个道。\n\n#健身 #健身休息日 #历史上的今天 #今天真不能练 #减载"},
-  {"date": "1.22", "title": "科比单场81分之夜", "body": "1.22\n哪天都能练，但**今天真不能练**。\n\n因为在 **2006年1月22日**，科比对阵猛龙狂砍**单场81分**缔造神迹。但少有人留意，这样一场燃尽全力的超级爆发后，团队头等大事就是**立刻冰敷、补液和强制深睡**。\n\n很多人刚在铁馆推了个新PR、爽到上头，第二天就想趁热再冲极限。别忘了，81分之夜整个生涯也就那一回==——大爆发后不配大恢复，迎来的不是新纪录，是拉伤。==\n\n享受完突破的爽感，今晚乖乖补营养、睡整觉。\n\n==不可能天天81分，爆发后必配恢复。==\n\n==今天，赛后冰敷。==", "caption": "哪天都可以练。今天真不能练。\n科比砍完81分都得立刻冰敷补液深睡，你刚破完PR还打算明天接着冲极限吗？今晚乖乖赛后恢复的，点个赞报个道。\n\n#健身 #健身休息日 #历史上的今天 #今天真不能练 #减载"},
-  {"date": "1.23", "title": "克莱单节37分提前打卡", "body": "1.23\n哪天都能练，但**今天真不能练**。\n\n因为在 **2015年1月23日**，克莱·汤普森对阵国王**单节13投全中狂砍37分**，刷新NBA单节得分纪录。神迹到手后，教练干脆在第四节让他早早下场休息，提前打卡下班。\n\n真正懂行的教练，绝不会在球员手感爆棚、胜局已定的时候还把他留在场上硬耗。你这周的核心课表早就高质量练到位了==——今晚就像克莱一样，安心坐在替补席挥毛巾看热闹吧。==\n\n把好状态原封不动存进银行，下次上场照样百发百中。\n\n==练到位了，就该提前打卡下班。==\n\n==今天，替补席躺赢。==", "caption": "哪天都可以练。今天真不能练。\n克莱单节砍完37分教练都让他提前下场休息，你这周练到位了还赖在铁馆干嘛？今晚坐替补席躺赢的，点个赞报个道。\n\n#健身 #健身休息日 #历史上的今天 #今天真不能练 #减载"}
-];
-
-    const FIXED_HOOK = '哪天都能练，但**今天真不能练**。';
-    const DEFAULT_FONT_STACK = "'Noto Serif CJK', 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', 'STSong', 'SimSun', 'NSimSun', serif";
-    const JSDELIVR_NOTO_400 = 'https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-sc@5.2.5/400.css';
-    const JSDELIVR_NOTO_700 = 'https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-sc@5.2.5/700.css';
-
-    const THEME = {
-      width: 1080,
-      bg: '#FAF7F2',
-      dateColor: '#3A312C',
-      textColor: '#362F2A',
-      boldColor: '#26201C',
-      redColor: '#C44321',
-      dividerColor: '#DED6CC',
-      fontFamily: DEFAULT_FONT_STACK
-    };
-
-    // 标点排印规则（避头尾 + 连续全角标点视觉挤压）
-    const CJK_CLOSE_PUNCT = /^[。，、；：？！》」』”’）】]$/;
-    const CJK_OPEN_PUNCT = /^[《「『“‘（【]$/;
-    const NO_LINE_START = /^[。，、；：？！》」』”’）】,.!?;:]$/;
-    const NO_LINE_END = /^[《「『“‘（【]$/;
-
-    const canvas = document.getElementById('renderCanvas');
-    const ctx = canvas.getContext('2d');
-    const previewImg = document.getElementById('previewImg');
-    const inputText = document.getElementById('inputText');
-    const captionText = document.getElementById('captionText');
-    const metaInfo = document.getElementById('metaInfo');
-    const fontSizeRange = document.getElementById('fontSizeRange');
-    const fontSizeVal = document.getElementById('fontSizeVal');
-    const daySelect = document.getElementById('daySelect');
-    const dayPills = document.getElementById('dayPills');
-    const warmupRegular = document.getElementById('warmupRegular');
-    const warmupBold = document.getElementById('warmupBold');
-    const uploadFontBtn = document.getElementById('uploadFontBtn');
-    const clearFontBtn = document.getElementById('clearFontBtn');
-    const fontFileInput = document.getElementById('fontFileInput');
-    const toastEl = document.getElementById('toast');
-
-    let currentRatio = '9:16';
-    let baseFontSize = 39;
-    let currentDayIndex = 0;
-    let fontLabelText = '字体：思源宋体（同步中...）';
-    let usingCustomFont = false;
-    let backupCssInjected = false;
-    let toastTimer = null;
-    let textFontTimer = null;
-    let loadingDoneTimer = null;
-    let lastSyncedChars = '';
-
-    function showToast(msg) {
-      toastEl.textContent = msg;
-      toastEl.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
-    }
-
-    function tokenizeText(str) {
-      const tokens = [];
-      const re = /——|[A-Za-z0-9]+(?:[.,%:/-][A-Za-z0-9]+)*|[\s\S]/gu;
-      let m;
-      while ((m = re.exec(str)) !== null) {
-        tokens.push(m[0]);
-      }
-      return tokens;
-    }
-
-    function parseInline(text) {
-      const parts = text.split(/(\*\*[\s\S]+?\*\*|==[\s\S]+?==|\[\[[\s\S]+?\]\])/g);
-      const tokens = [];
-      for (const part of parts) {
-        if (!part) continue;
-        let style = 'normal';
-        let content = part;
-        if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
-          style = 'bold';
-          content = part.slice(2, -2);
-        } else if (part.startsWith('==') && part.endsWith('==') && part.length > 4) {
-          style = 'redBold';
-          content = part.slice(2, -2);
-        } else if (part.startsWith('[[') && part.endsWith(']]') && part.length > 4) {
-          style = 'redNormal';
-          content = part.slice(2, -2);
-        }
-        for (const t of tokenizeText(content)) {
-          tokens.push({ text: t, style });
-        }
-      }
-      return tokens;
-    }
-
-    function applyTokenStyle(style, fontSize) {
-      const isBold = style === 'bold' || style === 'redBold';
-      ctx.font = `${isBold ? 700 : 400} ${fontSize}px ${THEME.fontFamily}`;
-      if (style === 'redBold' || style === 'redNormal') {
-        ctx.fillStyle = THEME.redColor;
-      } else if (style === 'bold') {
-        ctx.fillStyle = THEME.boldColor;
-      } else {
-        ctx.fillStyle = THEME.textColor;
-      }
-    }
-
-    // 字符间距与连续全角标点挤压（消除“，《”等异常空洞）
-    function getCharGap(prevChar, currChar, fontSize, letterSpacing) {
-      if (!prevChar) return 0;
-      const prevClose = CJK_CLOSE_PUNCT.test(prevChar);
-      const prevOpen = CJK_OPEN_PUNCT.test(prevChar);
-      const currClose = CJK_CLOSE_PUNCT.test(currChar);
-      const currOpen = CJK_OPEN_PUNCT.test(currChar);
-
-      if (prevClose && currOpen) return -fontSize * 0.42;
-      if (prevClose && currClose) return -fontSize * 0.32;
-      if (prevOpen && currOpen) return -fontSize * 0.32;
-      if (prevClose && currChar === '—') return -fontSize * 0.25;
-      if (prevClose || prevOpen || currClose || currOpen) return 0;
-      return letterSpacing;
-    }
-
-    function measureTokenWithPrev(tokenText, style, fontSize, letterSpacing, prevChar) {
-      applyTokenStyle(style, fontSize);
-      const chars = Array.from(tokenText);
-      let w = 0;
-      let p = prevChar;
-      for (let i = 0; i < chars.length; i++) {
-        const ch = chars[i];
-        w += getCharGap(p, ch, fontSize, letterSpacing);
-        w += ctx.measureText(ch).width;
-        p = ch;
-      }
-      return { width: w, lastChar: p };
-    }
-
-    function measureLineTokens(lineTokens, fontSize, letterSpacing) {
-      let w = 0;
-      let p = '';
-      for (const tok of lineTokens) {
-        const res = measureTokenWithPrev(tok.text, tok.style, fontSize, letterSpacing, p);
-        w += res.width;
-        p = res.lastChar;
-      }
-      return { width: w, lastChar: p };
-    }
-
-    function drawLineTokens(lineTokens, fontSize, letterSpacing, startX, y) {
-      let x = startX;
-      let prevChar = '';
-      for (const tok of lineTokens) {
-        applyTokenStyle(tok.style, fontSize);
-        const chars = Array.from(tok.text);
-        for (let i = 0; i < chars.length; i++) {
-          const ch = chars[i];
-          x += getCharGap(prevChar, ch, fontSize, letterSpacing);
-          ctx.fillText(ch, x, y);
-          x += ctx.measureText(ch).width;
-          prevChar = ch;
-        }
-      }
-    }
-
-    function wrapParagraph(text, fontSize, letterSpacing, maxWidth) {
-      const tokens = parseInline(text);
-      const lines = [];
-      let currentLine = [];
-      let currentWidth = 0;
-      let lastChar = '';
-
-      for (let i = 0; i < tokens.length; i++) {
-        const tok = tokens[i];
-        const measured = measureTokenWithPrev(tok.text, tok.style, fontSize, letterSpacing, lastChar);
-
-        if (currentLine.length > 0 && currentWidth + measured.width > maxWidth) {
-          if (NO_LINE_START.test(tok.text)) {
-            currentLine.push(tok);
-            lines.push(currentLine);
-            currentLine = [];
-            currentWidth = 0;
-            lastChar = '';
-            continue;
-          }
-
-          // 避免左书名号/左引号孤立留在行尾
-          const tailTok = currentLine[currentLine.length - 1];
-          if (currentLine.length > 1 && NO_LINE_END.test(tailTok.text)) {
-            currentLine.pop();
-            lines.push(currentLine);
-            currentLine = tok.text === ' ' ? [tailTok] : [tailTok, tok];
-            const reMeasured = measureLineTokens(currentLine, fontSize, letterSpacing);
-            currentWidth = reMeasured.width;
-            lastChar = reMeasured.lastChar;
-            continue;
-          }
-
-          lines.push(currentLine);
-          if (tok.text === ' ') {
-            currentLine = [];
-            currentWidth = 0;
-            lastChar = '';
-            continue;
-          }
-          const fresh = measureTokenWithPrev(tok.text, tok.style, fontSize, letterSpacing, '');
-          currentLine = [tok];
-          currentWidth = fresh.width;
-          lastChar = fresh.lastChar;
-        } else {
-          currentLine.push(tok);
-          currentWidth += measured.width;
-          lastChar = measured.lastChar;
-        }
-      }
-
-      if (currentLine.length > 0) {
-        lines.push(currentLine);
-      }
-      return lines;
-    }
-
-    function isFixedHookLine(line) {
-      const plain = line.replace(/\*\*|==|\[\[|\]\]|\s+/g, '');
-      return /^哪天都能练[，,]?但今天真不能练[。.]?$/.test(plain);
-    }
-
-    function parseDocument(raw) {
-      const lines = raw.replace(/\r\n/g, '\n').split('\n').map(l => l.trim()).filter(Boolean);
-      if (lines.length === 0) {
-        return { date: '', hook: '', paragraphs: [] };
-      }
-      const date = lines[0];
-      let rest = lines.slice(1);
-      if (rest.length > 0 && isFixedHookLine(rest[0])) {
-        rest = rest.slice(1);
-      }
-      return {
-        date,
-        hook: FIXED_HOOK,
-        paragraphs: rest
-      };
-    }
-
-    function getUniqueCharsForCurrentDoc() {
-      const doc = parseDocument(inputText.value);
-      const combined = [doc.date, doc.hook, ...doc.paragraphs]
-        .join('')
-        .replace(/\*\*|==|\[\[|\]\]|\s+/g, '');
-      const fallback = '哪天都能练但今天真不能练12.21';
-      return Array.from(new Set(combined || fallback)).join('');
-    }
-
-    function computeLayout(doc, fontSize) {
-      // 方案 B：抖音全避让版（左 100px，右 165px 避开右侧头像/点赞/评论栏）
-      const padLeft = 100;
-      const padRight = 165;
-      const maxWidth = THEME.width - padLeft - padRight;
-      const letterSpacing = Math.max(0.4, fontSize * 0.012);
-      const lineHeight = Math.round(fontSize * 1.64);
-      const paraGap = Math.round(fontSize * 0.46);
-      const closingGap = Math.round(fontSize * 0.24);
-
-      const dateSize = Math.round(fontSize * 1.48);
-      const dateGap = Math.round(fontSize * 1.0);
-
-      const hookSize = Math.round(fontSize * 1.06);
-      const hookLineHeight = Math.round(hookSize * 1.55);
-      const hookLines = doc.hook ? wrapParagraph(doc.hook, hookSize, letterSpacing, maxWidth) : [];
-
-      const dividerGapTop = Math.round(fontSize * 0.65);
-      const dividerGapBottom = Math.round(fontSize * 0.85);
-
-      const bodyBlocks = doc.paragraphs.map(p => wrapParagraph(p, fontSize, letterSpacing, maxWidth));
-      const paraGaps = [];
-
-      let totalHeight = 0;
-      if (doc.date) {
-        totalHeight += dateSize;
-        if (hookLines.length > 0 || bodyBlocks.length > 0) totalHeight += dateGap;
-      }
-      if (hookLines.length > 0) {
-        totalHeight += hookLines.length * hookLineHeight;
-        if (bodyBlocks.length > 0) {
-          totalHeight += dividerGapTop + 2 + dividerGapBottom;
-        }
-      }
-      bodyBlocks.forEach((lines, idx) => {
-        totalHeight += lines.length * lineHeight;
-        if (idx < bodyBlocks.length - 1) {
-          const isClosingPair = (
-            idx === bodyBlocks.length - 2 &&
-            doc.paragraphs[idx].startsWith('==') &&
-            doc.paragraphs[idx + 1].startsWith('==')
-          );
-          const gap = isClosingPair ? closingGap : paraGap;
-          paraGaps.push(gap);
-          totalHeight += gap;
-        }
-      });
-
-      return {
-        padLeft,
-        padRight,
-        maxWidth,
-        fontSize,
-        letterSpacing,
-        lineHeight,
-        paraGaps,
-        dateSize,
-        dateGap,
-        hookSize,
-        hookLineHeight,
-        hookLines,
-        dividerGapTop,
-        dividerGapBottom,
-        bodyBlocks,
-        contentHeight: totalHeight
-      };
-    }
-
-    function render() {
-      try {
-        const doc = parseDocument(inputText.value);
-        let fontSize = baseFontSize;
-        let layout = computeLayout(doc, fontSize);
-
-        let canvasHeight;
-        let startY;
-
-        if (currentRatio === '9:16') {
-          canvasHeight = 1920;
-          // 顶部下移约一个红框距离（142 -> 262px），同时底部保留 520px+ 避开抖音左下文案浮层
-          const minTop = 235;
-          const fixedTop = 262;
-          const minBottom = 520;
-          while (layout.contentHeight > canvasHeight - minTop - minBottom && fontSize > 26) {
-            fontSize -= 1;
-            layout = computeLayout(doc, fontSize);
-          }
-          startY = (fixedTop + layout.contentHeight <= canvasHeight - minBottom) ? fixedTop : minTop;
-        } else if (currentRatio === '3:4') {
-          canvasHeight = 1440;
-          const minTop = 128;
-          const minBottom = 150;
-          while (layout.contentHeight > canvasHeight - minTop - minBottom && fontSize > 26) {
-            fontSize -= 1;
-            layout = computeLayout(doc, fontSize);
-          }
-          const freeSpace = canvasHeight - layout.contentHeight;
-          startY = Math.max(minTop, Math.round(freeSpace * 0.44));
-        } else {
-          const topPad = 196;
-          const bottomPad = 240;
-          canvasHeight = Math.max(600, layout.contentHeight + topPad + bottomPad);
-          startY = topPad;
-        }
-
-        canvas.width = THEME.width;
-        canvas.height = canvasHeight;
-
-        ctx.fillStyle = THEME.bg;
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-        ctx.textBaseline = 'top';
-        let y = startY;
-
-        // 1. 顶部居中日期（支持节假日括号副标，如 12.22（冬至日））
-        if (doc.date) {
-          const festMatch = doc.date.match(/^([0-9.]+)\s*[（(]([^）)]+)[）)]$/);
-          if (festMatch) {
-            const mainDate = festMatch[1];
-            const subLabel = `（${festMatch[2]}）`;
-            const subSize = Math.round(layout.dateSize * 0.72);
-            const kernPull = -Math.round(subSize * 0.24);
-
-            ctx.font = `700 ${layout.dateSize}px ${THEME.fontFamily}`;
-            const mainW = ctx.measureText(mainDate).width;
-            ctx.font = `600 ${subSize}px ${THEME.fontFamily}`;
-            const subW = ctx.measureText(subLabel).width;
-
-            const totalW = mainW + kernPull + subW;
-            const startX = (canvas.width - totalW) / 2;
-
-            ctx.textAlign = 'left';
-            ctx.fillStyle = THEME.dateColor;
-            ctx.font = `700 ${layout.dateSize}px ${THEME.fontFamily}`;
-            ctx.fillText(mainDate, startX, y);
-
-            ctx.fillStyle = '#524740';
-            ctx.font = `600 ${subSize}px ${THEME.fontFamily}`;
-            const subOffsetY = Math.round((layout.dateSize - subSize) * 0.58);
-            ctx.fillText(subLabel, startX + mainW + kernPull, y + subOffsetY);
-          } else {
-            ctx.font = `700 ${layout.dateSize}px ${THEME.fontFamily}`;
-            ctx.fillStyle = THEME.dateColor;
-            ctx.textAlign = 'center';
-            ctx.fillText(doc.date, canvas.width / 2, y);
-            ctx.textAlign = 'left';
-          }
-          y += layout.dateSize + layout.dateGap;
-        }
-
-        // 2. 固定开头句（后半句加粗） + 虚线
-        if (layout.hookLines.length > 0) {
-          for (const line of layout.hookLines) {
-            drawLineTokens(line, layout.hookSize, layout.letterSpacing, layout.padLeft, y);
-            y += layout.hookLineHeight;
-          }
-
-          if (layout.bodyBlocks.length > 0) {
-            y += layout.dividerGapTop;
-            ctx.save();
-            ctx.beginPath();
-            ctx.setLineDash([6, 8]);
-            ctx.strokeStyle = THEME.dividerColor;
-            ctx.lineWidth = 2;
-            ctx.moveTo(layout.padLeft, y);
-            ctx.lineTo(canvas.width - layout.padRight, y);
-            ctx.stroke();
-            ctx.restore();
-            y += 2 + layout.dividerGapBottom;
-          }
-        }
-
-        // 3. 正文段落（末尾两句红字自动收紧间距）
-        layout.bodyBlocks.forEach((lines, idx) => {
-          for (const line of lines) {
-            drawLineTokens(line, layout.fontSize, layout.letterSpacing, layout.padLeft, y);
-            y += layout.lineHeight;
-          }
-          if (idx < layout.paraGaps.length) {
-            y += layout.paraGaps[idx];
-          }
-        });
-
-        previewImg.src = canvas.toDataURL('image/png');
-        const scaleNote = fontSize < baseFontSize ? `（已自动适配字号至 ${fontSize}px）` : '';
-        metaInfo.textContent = `${canvas.width} × ${canvas.height} px ${scaleNote}· ${fontLabelText}`;
-      } catch (err) {
-        metaInfo.textContent = `渲染异常：${err.message}`;
-      }
-    }
-
-    function hasLoadedFont(familyName) {
-      if (!document.fonts) return false;
-      for (const f of document.fonts) {
-        if (f.family.replace(/['"]/g, '') === familyName && f.status === 'loaded') {
-          return true;
-        }
-      }
-      return false;
-    }
-
-    function loadStylesheet(href, timeoutMs) {
-      return new Promise((resolve) => {
-        const link = document.createElement('link');
-        link.rel = 'stylesheet';
-        link.href = href;
-        let done = false;
-        const finish = (ok) => {
-          if (done) return;
-          done = true;
-          clearTimeout(timer);
-          resolve(ok);
-        };
-        const timer = setTimeout(() => finish(false), timeoutMs);
-        link.onload = () => finish(true);
-        link.onerror = () => finish(false);
-        document.head.appendChild(link);
-      });
-    }
-
-    async function loadChunksForFamily(familyName, chars) {
-      warmupRegular.textContent = chars;
-      warmupBold.textContent = chars;
-      await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
-      if (!document.fonts || !document.fonts.load) return;
-
-      const arr = Array.from(chars);
-      const tasks = [];
-      const chunkSize = 24;
-      for (let i = 0; i < arr.length; i += chunkSize) {
-        const slice = arr.slice(i, i + chunkSize).join('');
-        tasks.push(document.fonts.load(`400 39px '${familyName}'`, slice));
-        tasks.push(document.fonts.load(`700 39px '${familyName}'`, slice));
-      }
-      await Promise.allSettled(tasks);
-      if (document.fonts.ready) {
-        await Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 2500))]);
-      }
-    }
-
-    /* 只负责补全思源宋体分片，绝不把 THEME.fontFamily 覆盖成旧字体 */
-    async function ensureSerifReady(force) {
-      if (usingCustomFont) return;
-      const chars = getUniqueCharsForCurrentDoc();
-      if (!force && chars === lastSyncedChars) return;
-
-      await loadChunksForFamily('Noto Serif CJK', chars);
-
-      if (hasLoadedFont('Noto Serif CJK')) {
-        fontLabelText = '字体：思源宋体 ✓';
-        lastSyncedChars = chars;
-        render();
-        return;
-      }
-
-      if (!backupCssInjected) {
-        backupCssInjected = true;
-        await Promise.all([
-          loadStylesheet(JSDELIVR_NOTO_400, 4500),
-          loadStylesheet(JSDELIVR_NOTO_700, 4500)
-        ]);
-      }
-      await loadChunksForFamily('Noto Serif SC', chars);
-
-      if (hasLoadedFont('Noto Serif SC')) {
-        fontLabelText = '字体：思源宋体（备用CDN）✓';
-      } else {
-        fontLabelText = '字体：思源宋体 / 系统宋体';
-      }
-      lastSyncedChars = chars;
-      render();
-    }
-
-    function scheduleTextFontSync(immediate) {
-      clearTimeout(textFontTimer);
-      if (immediate) {
-        ensureSerifReady(false);
-        return;
-      }
-      textFontTimer = setTimeout(() => ensureSerifReady(false), 180);
-    }
-
-    if (document.fonts && document.fonts.addEventListener) {
-      document.fonts.addEventListener('loadingdone', () => {
-        if (!usingCustomFont && hasLoadedFont('Noto Serif CJK')) {
-          fontLabelText = '字体：思源宋体 ✓';
-        }
-        clearTimeout(loadingDoneTimer);
-        loadingDoneTimer = setTimeout(() => render(), 60);
-      });
-    }
-
-    /* 手动导入本地字体（仅当用户主动点击按钮导入时生效） */
-    function openFontDB() {
-      return new Promise((resolve, reject) => {
-        if (!window.indexedDB) return reject(new Error('no idb'));
-        const req = indexedDB.open('fitness_card_font_db', 1);
-        req.onupgradeneeded = () => {
-          if (!req.result.objectStoreNames.contains('fonts')) {
-            req.result.createObjectStore('fonts');
-          }
-        };
-        req.onsuccess = () => resolve(req.result);
-        req.onerror = () => reject(req.error);
-      });
-    }
-
-    async function saveManualFont(name, buffer) {
-      const db = await openFontDB();
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction('fonts', 'readwrite');
-        tx.objectStore('fonts').put({ name, buffer }, 'manual_font_v2');
-        tx.oncomplete = () => resolve();
-        tx.onerror = () => reject(tx.error);
-      });
-    }
-
-    async function loadManualFont() {
-      try {
-        const db = await openFontDB();
-        return await new Promise((resolve, reject) => {
-          const tx = db.transaction('fonts', 'readonly');
-          const req = tx.objectStore('fonts').get('manual_font_v2');
-          req.onsuccess = () => resolve(req.result || null);
-          req.onerror = () => reject(req.error);
-        });
-      } catch (e) {
-        return null;
-      }
-    }
-
-    async function clearManualFont() {
-      try {
-        const db = await openFontDB();
-        return await new Promise((resolve) => {
-          const tx = db.transaction('fonts', 'readwrite');
-          tx.objectStore('fonts').delete('manual_font_v2');
-          tx.oncomplete = () => resolve();
-          tx.onerror = () => resolve();
-        });
-      } catch (e) {}
-    }
-
-    async function applyManualFont(name, buffer) {
-      const face = new FontFace('Manual Serif Font', buffer);
-      const loaded = await face.load();
-      document.fonts.add(loaded);
-      usingCustomFont = true;
-      THEME.fontFamily = `'Manual Serif Font', ${DEFAULT_FONT_STACK}`;
-      fontLabelText = `字体：${name}（手动导入）✓`;
-      clearFontBtn.style.display = 'inline-block';
-      render();
-    }
-
-    /* 日历选择器逻辑 */
-    function buildCalendarUI() {
-      daySelect.innerHTML = '';
-      dayPills.innerHTML = '';
-
-      PRESET_POSTS.forEach((post, idx) => {
-        const dateLabel = post.festival ? `${post.date}（${post.festival}）` : post.date;
-        const opt = document.createElement('option');
-        opt.value = String(idx);
-        opt.textContent = `${dateLabel} · ${post.title}`;
-        daySelect.appendChild(opt);
-
-        const pill = document.createElement('button');
-        pill.type = 'button';
-        pill.className = 'day-pill';
-        pill.dataset.index = String(idx);
-        pill.textContent = post.festival ? `${post.date}·${post.festival}` : post.date;
-        dayPills.appendChild(pill);
-      });
-    }
-
-    function getTodayPresetIndex() {
-      const now = new Date();
-      const todayKey = `${now.getMonth() + 1}.${now.getDate()}`;
-      const found = PRESET_POSTS.findIndex(p => p.date === todayKey);
-      return found >= 0 ? found : 0;
-    }
-
-    function selectDay(index, silent) {
-      const clamped = Math.max(0, Math.min(PRESET_POSTS.length - 1, index));
-      currentDayIndex = clamped;
-      const post = PRESET_POSTS[clamped];
-
-      daySelect.value = String(clamped);
-      const pills = dayPills.querySelectorAll('.day-pill');
-      pills.forEach((el, i) => {
-        const isActive = i === clamped;
-        el.classList.toggle('active', isActive);
-        if (isActive) {
-          el.scrollIntoView({ behavior: silent ? 'auto' : 'smooth', inline: 'center', block: 'nearest' });
-        }
-      });
-
-      inputText.value = post.body;
-      captionText.value = post.caption;
-      try { localStorage.setItem('fitness_selected_date', post.date); } catch (e) {}
-
-      render();
-      scheduleTextFontSync(true);
-      if (!silent) {
-        showToast(`已切换至 ${post.date} · ${post.title}`);
-      }
-    }
-
-    async function copyTextSafe(text) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        try {
-          await navigator.clipboard.writeText(text);
-          return true;
-        } catch (e) {}
-      }
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.setAttribute('readonly', '');
-      ta.style.position = 'fixed';
-      ta.style.top = '-9999px';
-      document.body.appendChild(ta);
-      ta.select();
-      ta.setSelectionRange(0, text.length);
-      let ok = false;
-      try {
-        ok = document.execCommand('copy');
-      } catch (e) {
-        ok = false;
-      }
-      document.body.removeChild(ta);
-      return ok;
-    }
-
-    function wrapSelection(leftMark, rightMark) {
-      const start = inputText.selectionStart;
-      const end = inputText.selectionEnd;
-      const val = inputText.value;
-      const selected = val.slice(start, end) || '重点文字';
-      inputText.value = val.slice(0, start) + leftMark + selected + rightMark + val.slice(end);
-      inputText.focus();
-      inputText.setSelectionRange(start + leftMark.length, start + leftMark.length + selected.length);
-      render();
-      scheduleTextFontSync(true);
-    }
-
-    /* 事件绑定 */
-    uploadFontBtn.addEventListener('click', () => fontFileInput.click());
-
-    fontFileInput.addEventListener('change', async (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      try {
-        const buf = await file.arrayBuffer();
-        await applyManualFont(file.name, buf);
-        await saveManualFont(file.name, buf);
-        showToast(`已切换字体：${file.name}`);
-      } catch (err) {
-        showToast('字体解析失败，请确认是有效的 .ttf / .otf / .woff2 文件');
-      } finally {
-        fontFileInput.value = '';
-      }
-    });
-
-    clearFontBtn.addEventListener('click', async () => {
-      await clearManualFont();
-      usingCustomFont = false;
-      THEME.fontFamily = DEFAULT_FONT_STACK;
-      clearFontBtn.style.display = 'none';
-      lastSyncedChars = '';
-      showToast('已切回默认思源宋体');
-      render();
-      ensureSerifReady(true);
-    });
-
-    daySelect.addEventListener('change', (e) => {
-      selectDay(Number(e.target.value), false);
-    });
-
-    dayPills.addEventListener('click', (e) => {
-      const pill = e.target.closest('.day-pill');
-      if (!pill) return;
-      selectDay(Number(pill.dataset.index), false);
-    });
-
-    document.getElementById('prevDayBtn').addEventListener('click', () => {
-      if (currentDayIndex > 0) selectDay(currentDayIndex - 1, false);
-      else showToast('已经是第一天（12.21）');
-    });
-
-    document.getElementById('nextDayBtn').addEventListener('click', () => {
-      if (currentDayIndex < PRESET_POSTS.length - 1) selectDay(currentDayIndex + 1, false);
-      else showToast('已经是最后一天（1.23）');
-    });
-
-    document.getElementById('todayBtn').addEventListener('click', () => {
-      const idx = getTodayPresetIndex();
-      selectDay(idx, false);
-    });
-
-    document.getElementById('copyCaptionBtn').addEventListener('click', async () => {
-      const text = captionText.value.trim();
-      if (!text) {
-        showToast('发布文案为空');
-        return;
-      }
-      const ok = await copyTextSafe(text);
-      if (ok) {
-        showToast('已复制抖音配套发布文案 ✓');
-      } else {
-        captionText.focus();
-        captionText.select();
-        showToast('请手动点击复制已选中的文案');
-      }
-    });
-
-    document.getElementById('ratioSwitch').addEventListener('click', (e) => {
-      const btn = e.target.closest('.ratio-btn');
-      if (!btn) return;
-      document.querySelectorAll('.ratio-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      currentRatio = btn.dataset.ratio;
-      render();
-      scheduleTextFontSync(true);
-    });
-
-    inputText.addEventListener('input', () => {
-      render();
-      scheduleTextFontSync(false);
-    });
-
-    fontSizeRange.addEventListener('input', (e) => {
-      baseFontSize = Number(e.target.value);
-      fontSizeVal.textContent = `${baseFontSize}px`;
-      render();
-    });
-
-    document.getElementById('wrapBoldBtn').addEventListener('click', () => wrapSelection('**', '**'));
-    document.getElementById('wrapRedBtn').addEventListener('click', () => wrapSelection('==', '=='));
-
-    document.getElementById('resetDayBtn').addEventListener('click', () => {
-      selectDay(currentDayIndex, false);
-    });
-
-    document.getElementById('clearBtn').addEventListener('click', () => {
-      inputText.value = '';
-      render();
-      inputText.focus();
-    });
-
-    document.getElementById('pasteBtn').addEventListener('click', async () => {
-      try {
-        const text = await navigator.clipboard.readText();
-        if (!text.trim()) {
-          showToast('剪贴板是空的');
-          return;
-        }
-        inputText.value = text.trim();
-        render();
-        scheduleTextFontSync(true);
-        showToast('已粘贴并生成卡片');
-      } catch (err) {
-        inputText.focus();
-        showToast('浏览器限制读取剪贴板，请长按下方正文框粘贴');
-      }
-    });
-
-    document.getElementById('saveBtn').addEventListener('click', async () => {
-      await ensureSerifReady(false);
-      const doc = parseDocument(inputText.value);
-      const safeDate = (doc.date || 'card').replace(/[^\w.\-\u4e00-\u9fa5]/g, '');
-      const filename = `健身文案_${safeDate}_${currentRatio.replace(':', 'x')}.png`;
-
-      canvas.toBlob((blob) => {
-        if (!blob) {
-          showToast('导出失败，请直接长按预览图保存');
-          return;
-        }
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = filename;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-        showToast('已开始保存高清原图');
-      }, 'image/png');
-    });
-
-    window.addEventListener('error', (e) => {
-      if (metaInfo) metaInfo.textContent = `脚本报错：${e.message || '未知错误'}`;
-    });
-
-    // 启动：先立即渲染思源宋体，仅在用户手动导入过字体时才切换
-    (async () => {
-      try {
-        buildCalendarUI();
-        const initialIdx = getTodayPresetIndex();
-        selectDay(initialIdx, true);
-        const saved = await loadManualFont();
-        if (saved && saved.buffer) {
-          try {
-            await applyManualFont(saved.name, saved.buffer);
-          } catch (e) {}
-        }
-      } catch (err) {
-        metaInfo.textContent = `初始化异常：${err && err.message ? err.message : err}`;
-      }
-    })();
-  </script>
-</body>
-</html>
+  {"date": "12.25", "festival": "圣诞节", "title": "圣诞节 · 哑铃都要凑一对", "body": "12.25（圣诞节）\n哪天都能练，但**今天真不能练**。\n\n因为今天是 **12月25日，圣诞节**。健身房里**卧推要配保护者，哑铃要凑一对**，就连圣诞老人都知道带群驯鹿出门。\n\n只有你大过节的，打算独自去和冰冷的铁块死磕==——你推得动一百公斤的杠铃，却推不开今晚任何一扇约会的门。==\n\n==别在铁馆假装心无旁骛了，保安都想提前下班。==\n\n==今天，放过自己。==", "caption": "哪天都可以练。今天真不能练。\n卧推要配保护者，哑铃都要凑一对，圣诞节就别去铁馆跟杠铃死磕了，保安都想早点下班。今晚放过自己的，点个赞报个道。\n\n#健身 #健身休息日 #今天真不能练 #减载 #健身房扎心标语"},
+  {"date": "12.26", "title": "器械归位 · ta放下你轻而易举", "body": "12.26\n哪天都能练，但**今天真不能练**。\n\n因为健身房最基本的规矩，是**用完器械要放回原位**。很多人总觉得把几十公斤的哑铃放回架子很难，可 **ta 放下你的时候，却是那么的轻而易举**。\n\n连铁块都知道练完就该松手归位，你却还把早就结束的事天天扛在肩上做负重==——心里那点重量都没放下，今晚再往身上加片，纯属跟自己的腰椎过不去。==\n\n训练讲究张弛有度，不是靠死攥着不放来证明深情。\n\n==哑铃归位了，你也该把自己放回原位了。==\n\n==今天，彻底松手。==", "caption": "哪天都可以练。今天真不能练。\n器械放回原位很难吗？可是 ta 放下你的时候，却是那么的轻而易举。今晚决定把铁和执念一块放下的，点个赞报个道。\n\n#健身 #健身休息日 #今天真不能练 #减载 #健身房扎心标语"},
+  {"date": "12.27", "title": "别盲目上重量 · 就像ta一样", "body": "12.27\n哪天都能练，但**今天真不能练**。\n\n因为器械架上早就写着提醒：**不要盲目使用不属于你的重量**。强行去扛超出能力范围的片子，动作会变形，核心会塌陷，最后只剩一身劳损。\n\n训练和感情的底层逻辑其实惊人一致，很多答案早就印在说明书上==——不属于你，就不属于你，就像 ta 一样。==\n\n状态疲惫时硬撑大重量不算自律，懂得及时退一步减载，才是对自己负责。\n\n==杠铃太重会压垮肩，执念太重会压垮人。==\n\n==今天，老实减载。==", "caption": "哪天都可以练。今天真不能练。\n不要盲目使用不属于你的重量，不属于你就不属于你，就像 ta 一样。今晚打算乖乖减载歇着的，点个赞报个道。\n\n#健身 #健身休息日 #今天真不能练 #减载 #健身房扎心标语"},
+  {"date": "12.28", "title": "肌肉真实生长 · 不像承诺", "body": "12.28\n哪天都能练，但**今天真不能练**。\n\n因为铁馆里有一条最让人安心的铁律：**肌肉会真实生长，不像承诺会凭空消失**。你付出的每一组力竭，身体都会老老实实记账。\n\n但再靠谱的生长，也发生在离开健身房之后的睡眠与修复里==——它不会像某些人一样说走就走，少练这一晚，你辛苦攒下的维度照样稳稳留在身上。==\n\n不必靠每天打卡来换安全感，真正属于你的东西，从不怕留白一天。\n\n==靠谱的东西，经得起歇一天。==\n\n==今天，安心长肉。==", "caption": "哪天都可以练。今天真不能练。\n肌肉会真实生长，不像承诺会凭空消失，少练一晚它也不会跑。今晚准备安心睡觉长肉的，点个赞报个道。\n\n#健身 #健身休息日 #今天真不能练 #减载 #健身房扎心标语"},
+  {"date": "12.29", "title": "拒绝借力代偿 · 别独自硬撑", "body": "12.29\n哪天都能练，但**今天真不能练**。\n\n因为训练课上反复强调：**动作不要借力代偿**。弯举时疯狂甩腰、卧推时屁股离凳，看起来像是把重量举起来了，其实真正该发力的地方根本没参与。\n\n感情里也一样，非要靠你一个人疯狂代偿、委屈自己才能勉强维持的==——不管是一组动作，还是一段关系，最后拉伤的都只有你自己。==\n\n状态发沉时硬去练，十有八九都在无效代偿，不如彻底停一天把发力感养回来。\n\n==硬凑出来的标准动作，和硬凑出来的感情一样假。==\n\n==今天，拒绝代偿。==", "caption": "哪天都可以练。今天真不能练。\n靠你一个人疯狂借力代偿维持的，不管是动作还是关系，最后拉伤的都只有你自己。今晚拒绝硬撑歇着的，点个赞报个道。\n\n#健身 #健身休息日 #今天真不能练 #减载 #健身房扎心标语"},
+  {"date": "12.30", "title": "组间歇太久 · 肌肉会冷", "body": "12.30\n哪天都能练，但**今天真不能练**。\n\n因为训练里讲究控制节奏：**组间休息太久，肌肉就会彻底凉掉**。本来攒好的充血和张力，在漫长的等待里一点点散光，再想重新启动反而容易拉伤。\n\n人与人之间其实也没什么两样，消息一隔就是半天，敷衍一拖就是一周==——凉透了的肌肉接不上力，凉透了的感情也接不上话。==\n\n既然状态已经断了档，今晚就别在器械区硬找手感了，早点回去洗个热水澡。\n\n==凉了就别硬接，明天重新热身。==\n\n==今天，不再干等。==", "caption": "哪天都可以练。今天真不能练。\n组间休息太久肌肉会凉掉，等太久的关系也一样，今晚别再硬找手感了。准备早点歇着的，点个赞报个道。\n\n#健身 #健身休息日 #今天真不能练 #减载 #健身房扎心标语"},
+  {"date": "12.31", "festival": "跨年夜", "title": "跨年夜 · 力竭就该收杠", "body": "12.31（跨年夜）\n哪天都能练，但**今天真不能练**。\n\n因为今天是 **12月31日，跨年夜**。训练里有个词叫**力竭**——明明连最后半程都推不动了，却还想咬着牙硬撑，好像多顶一秒就能改写结局。\n\n这一年你扛过不少大重量，也替不值得的人撑过不少没必要的场子==——既然年底已经力竭，就别把旧年的疲惫和旧人，一起硬扛进明天。==\n\n真正清醒的训练者，懂得在合适的时候体面收杠，而不是等砸在胸口才后悔。\n\n==推不动的重量和留不住的人，都留在今年吧。==\n\n==今天，体面收杠。==", "caption": "哪天都可以练。今天真不能练。\n推不动的重量和留不住的人，跨年夜就都留在今年吧。今晚打算体面收杠、轻装跨年的，点个赞报个道。\n\n#健身 #健身休息日 #今天真不能练 #减载 #健身房扎心标语"},
+  {"date": "1.1", "festival": "元旦", "title": "元旦 · 渐进超负荷", "body": "1.1（元旦）\n哪天都能练，但**今天真不能练**。\n\n因为今天是 **1月1日，元旦**。健身房里最稳的法则叫**渐进超负荷**，从来不是第一天就把全年预算透支干净，然后第二天直接销声匿迹。\n\n可惜很多人谈恋爱和办年卡一样，开头恨不得掏空自己，热情烧完只剩一地敷衍==——能走远的从来不是三分钟热血，而是细水长流的稳定节律。==\n\n新年的第一天，不必急着冲进人挤人的铁馆表决心，先稳住自己的节奏。\n\n==开头用力过猛的，多半熬不过一月。==\n\n==今天，留白开年。==", "caption": "哪天都可以练。今天真不能练。\n不管是办健身卡还是谈恋爱，开头用力过猛透支的，多半熬不过一月。新年第一天先稳住节奏歇着的，点个赞报个道。\n\n#健身 #健身休息日 #今天真不能练 #减载 #健身房扎心标语"},
+  {"date": "1.2", "title": "没有保护者 · 别冲极限", "body": "1.2\n哪天都能练，但**今天真不能练**。\n\n因为铁馆里有一条保命常识：**没有保护者在旁边，就别盲目冲极限重量**。卧推压胸时喊破喉咙，没人伸手托那一把，再硬的骨头也扛不住。\n\n生活其实比深蹲架更现实，不是每个阶段都有人站在你身后给你护杠==——没人替你托底的时候，你更该学会在累了那天自己退半步。==\n\n别拿硬扛证明自己不需要任何人，保全好自己才是成年人的第一顺位。\n\n==没人护杠的时候，更要懂收手。==\n\n==今天，自己托底。==", "caption": "哪天都可以练。今天真不能练。\n没有保护者在旁边就别冲极限，生活里没人给你护杠的时候，更要懂得自己收手。今晚老实歇着的，点个赞报个道。\n\n#健身 #健身休息日 #今天真不能练 #减载 #健身房扎心标语"},
+  {"date": "1.3", "title": "核心收紧 · 内核别散", "body": "1.3\n哪天都能练，但**今天真不能练**。\n\n因为所有复合动作的第一步，都是**先把核心收紧**。核心一旦松垮，哪怕手臂再有力、重量再轻，整个人在杠铃下也会瞬间晃成筛子。\n\n情绪上头的时候其实也是核心散了，别人随便一句敷衍就能把你带偏==——内核不稳时硬去举铁，不过是把心里的乱麻搬到器械上继续折腾。==\n\n今晚别去铁馆和自己较劲，安安静静吃顿饭，把散掉的心气重新收回来。\n\n==先稳住自己的核心，别被谁晃散了。==\n\n==今天，收紧内核。==", "caption": "哪天都可以练。今天真不能练。\n核心一散动作就晃，内核一散谁都能轻易影响你。今晚准备安静收收心气、不碰铁的，点个赞报个道。\n\n#健身 #健身休息日 #今天真不能练 #减载 #健身房扎心标语"},
+  {"date": "1.4", "title": "单边训练 · 最怕失衡", "body": "1.4\n哪天都能练，但**今天真不能练**。\n\n因为做单边划船和箭步蹲时，教练总在提醒：**左右发力必须对等**。如果永远只靠一侧拼命拉、另一侧全程摆烂，练久了脊柱都要往一边偏。\n\n回过头想想那些让你精疲力竭的关系，是不是也像一场失衡的单边训练==——你这边咬着牙拼命拉满重量，对面连热身都没开始。==\n\n单方面的消耗早晚会把身体拉歪，今晚先停下来，把天平重新放平。\n\n==双向奔赴才叫训练，单边硬拉只剩劳损。==\n\n==今天，停止单边消耗。==", "caption": "哪天都可以练。今天真不能练。\n左右不对等的单边训练迟早练歪脊柱，单方面付出的关系也一样。今晚停止消耗、老实歇着的，点个赞报个道。\n\n#健身 #健身休息日 #今天真不能练 #减载 #健身房扎心标语"},
+  {"date": "1.5", "festival": "小寒", "title": "小寒 · 肌肉黏滞防拉伤", "body": "1.5（小寒）\n哪天都能练，但**今天真不能练**。\n\n因为今天是 **1月5日，小寒**。运动生理学讲得很明白：**气温越低，肌肉黏滞性越高**，关节像没化开的冻土，硬去扯开只会换来干脆的拉伤。\n\n天冷的时候本就该少碰冷冰冰的东西，不管是铁馆里冻手的杠铃杆==——还是那些怎么聊都冷冰冰、永远慢半拍才回的聊天框。==\n\n三九天最体面的自律是顺应天时保暖冬藏，没必要和低温硬碰硬。\n\n==天冷了，别去碰任何捂不热的东西。==\n\n==今天，顺应冬藏。==", "caption": "哪天都可以练。今天真不能练。\n小寒天冷肌肉容易拉伤，冻手的杠铃杆和冷冰冰的人今晚都别碰了吧？准备窝在暖处歇着的，点个赞报个道。\n\n#健身 #健身休息日 #今天真不能练 #减载 #健身房扎心标语"},
+  {"date": "1.6", "title": "泵感会退 · 别信一时上头", "body": "1.6\n哪天都能练，但**今天真不能练**。\n\n因为老手都明白一个残酷事实：**训练后的泵感只是暂时充血，半小时就会退回原形**。镜子里那副膨胀的模样很迷人，却不是真正长在身上的肉。\n\n感情里很多让人晕头转向的瞬间，其实也不过是一场短暂充血==——上头时觉得能扛一辈子，等情绪退潮，才看清到底留没留下真东西。==\n\n别为了贪恋一小时的充血感天天透支身体，真维度是靠沉下心睡出来的。\n\n==充血会消，上头会退，只有恢复是真的。==\n\n==今天，冷静退潮。==", "caption": "哪天都可以练。今天真不能练。\n镜子里的泵感半小时就消，感情里的一时上头也一样，真长在身上的肉都是歇出来的。今晚冷静歇着的，点个赞报个道。\n\n#健身 #健身休息日 #今天真不能练 #减载 #健身房扎心标语"},
+  {"date": "1.7", "title": "离心控制 · 放下比举起难", "body": "1.7\n哪天都能练，但**今天真不能练**。\n\n因为懂行的人看水平，从来不看你举得多猛，而看你的**离心控制**——把杠铃稳稳放回底端的过程，往往比发力推上去更撕裂、也更考验定力。\n\n把一个人迎进生活只需要一瞬间的心动，可体面地把人放回人海却难得多==——你总嫌自己放得太慢，其实慢一点不丢人，稳稳落地才不会砸伤自己。==\n\n离心阶段带来的酸痛最深，今晚就老老实实歇着，给身体一点消化时间。\n\n==举起靠冲动，稳稳放下才靠本事。==\n\n==今天，慢放歇息。==", "caption": "哪天都可以练。今天真不能练。\n健身里稳稳放下的离心控制往往比举起更难，把一个人慢慢放回人海也一样。今晚给自己留点恢复时间的，点个赞报个道。\n\n#健身 #健身休息日 #今天真不能练 #减载 #健身房扎心标语"},
+  {"date": "1.8", "title": "平台期 · 越急着加码越废", "body": "1.8\n哪天都能练，但**今天真不能练**。\n\n因为每个训练者都会撞上**平台期**。重量卡在同一档位纹丝不动，新手的第一反应是疯狂加练加组数，结果越加越虚、状态一路往下掉。\n\n走到死胡同的关系也一个德行，明明已经卡死毫无进展，你还拼命往里砸时间==——破局靠的从来不是盲目加码，而是彻底抽身停下来减载。==\n\n先从铁馆和内耗里退出来喘口气，卡死的地方过两天自然就松动了。\n\n==卡死的时候，退一步比硬加码管用。==\n\n==今天，主动停摆。==", "caption": "哪天都可以练。今天真不能练。\n重量卡死和关系卡死一个道理，越急着加码越容易把自己练废，不如彻底停一天减载。今晚准备退一步歇着的，点个赞报个道。\n\n#健身 #健身休息日 #今天真不能练 #减载 #健身房扎心标语"},
+  {"date": "1.9", "title":
