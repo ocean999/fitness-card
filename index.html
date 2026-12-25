@@ -7,570 +7,64 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>健身文案一键出图 · 34天健身扎心标语库</title>
-  <!-- 国内直连公益 CDN：思源宋体（Noto Serif CJK，7字重可变字体，免费商用 OFL-1.1） -->
-  <link rel="stylesheet" href="https://fontsapi.zeoseven.com/285/main/result.css" />
+  <!-- 异步加载思源宋体，不阻塞页面首屏 -->
+  <link rel="stylesheet" href="https://fontsapi.zeoseven.com/285/main/result.css" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fontsapi.zeoseven.com/285/main/result.css" /></noscript>
   <style>
-    :root {
-      --bg: #F3EFE9;
-      --surface: #FFFFFF;
-      --paper: #FAF7F2;
-      --ink: #352D28;
-      --muted: #8C8279;
-      --accent: #C44321;
-      --accent-dark: #A63618;
-      --border: #E5DED4;
-      --card-font: 'Noto Serif CJK', 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', 'STSong', 'SimSun', 'NSimSun', serif;
-    }
-
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    body {
-      margin: 0;
-      padding: 0;
-      background: var(--bg);
-      color: var(--ink);
-      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
-      min-height: 100vh;
-    }
-
-    /* 隐藏字形预热层：驱动浏览器完整拉取当前文案所需的所有思源宋体中文分片 */
-    #fontWarmup {
-      position: fixed;
-      left: -9999px;
-      top: -9999px;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      opacity: 0;
-      pointer-events: none;
-      white-space: nowrap;
-      font-size: 39px;
-      font-family: 'Noto Serif CJK', 'Noto Serif SC', serif;
-    }
-
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(243, 239, 233, 0.94);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-      padding: 10px 14px;
-    }
-
-    .topbar-inner {
-      max-width: 540px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .brand {
-      font-size: 15px;
-      font-weight: 700;
-      letter-spacing: 0.5px;
-      white-space: nowrap;
-    }
-
-    .ratio-switch {
-      display: inline-flex;
-      background: #E7E1D7;
-      padding: 3px;
-      border-radius: 10px;
-      gap: 2px;
-    }
-
-    .ratio-btn {
-      border: none;
-      background: transparent;
-      color: #6B6158;
-      font-size: 13px;
-      font-weight: 600;
-      padding: 6px 12px;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: all 0.18s ease;
-    }
-
-    .ratio-btn.active {
-      background: var(--surface);
-      color: var(--ink);
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
-    }
-
-    .container {
-      max-width: 540px;
-      margin: 0 auto;
-      padding: 14px 14px 40px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .calendar-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 12px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .calendar-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .calendar-title {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--ink);
-    }
-
-    .calendar-nav {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .nav-btn {
-      border: 1px solid var(--border);
-      background: #FAF8F5;
-      color: var(--ink);
-      font-size: 12px;
-      font-weight: 600;
-      padding: 5px 10px;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-
-    .nav-btn.today {
-      color: var(--accent);
-      border-color: rgba(196, 67, 33, 0.3);
-      background: rgba(196, 67, 33, 0.06);
-    }
-
-    .day-select {
-      width: 100%;
-      padding: 9px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #FCFBF9;
-      color: var(--ink);
-      font-size: 14px;
-      font-weight: 600;
-      outline: none;
-    }
-
-    .day-select:focus {
-      border-color: var(--accent);
-    }
-
-    .day-pills {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-      scrollbar-width: thin;
-      -webkit-overflow-scrolling: touch;
-    }
-
-    .day-pill {
-      flex: 0 0 auto;
-      border: 1px solid var(--border);
-      background: #FAF8F5;
-      color: #6B6158;
-      font-size: 12px;
-      font-weight: 600;
-      padding: 6px 11px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .day-pill.active {
-      background: var(--accent);
-      color: #FFFFFF;
-      border-color: var(--accent);
-      box-shadow: 0 2px 8px rgba(196, 67, 33, 0.22);
-    }
-
-    .action-bar {
-      display: grid;
-      grid-template-columns: 1fr 1.25fr;
-      gap: 10px;
-    }
-
-    .btn {
-      border: none;
-      border-radius: 12px;
-      padding: 13px 16px;
-      font-size: 15px;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: transform 0.1s ease, opacity 0.15s ease;
-    }
-
-    .btn:active {
-      transform: scale(0.98);
-    }
-
-    .btn-secondary {
-      background: var(--surface);
-      color: var(--ink);
-      border: 1px solid var(--border);
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #FFFFFF;
-      box-shadow: 0 4px 12px rgba(196, 67, 33, 0.24);
-    }
-
-    .btn-primary:hover {
-      background: var(--accent-dark);
-    }
-
-    .preview-wrap {
-      background: #E8E2D9;
-      border-radius: 16px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-    }
-
-    #previewImg {
-      display: block;
-      width: 100%;
-      max-width: 340px;
-      height: auto;
-      border-radius: 6px;
-      box-shadow: 0 8px 24px rgba(53, 45, 40, 0.12);
-      background: var(--paper);
-      -webkit-touch-callout: default;
-    }
-
-    .preview-meta {
-      font-size: 12px;
-      color: var(--muted);
-      text-align: center;
-      line-height: 1.5;
-    }
-
-    .font-bar {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .font-chip {
-      border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.85);
-      color: var(--ink);
-      font-size: 12px;
-      font-weight: 600;
-      padding: 5px 10px;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-
-    /* 字号实时调节面板（紧贴预览图下方） */
-    .size-panel {
-      width: 100%;
-      background: rgba(255, 255, 255, 0.88);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .size-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .size-label {
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--ink);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .size-badge {
-      background: rgba(196, 67, 33, 0.1);
-      color: var(--accent);
-      font-size: 12px;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 6px;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .size-presets {
-      display: flex;
-      gap: 5px;
-      flex-wrap: wrap;
-    }
-
-    .size-preset-btn {
-      border: 1px solid var(--border);
-      background: #FAF8F5;
-      color: #6B6158;
-      font-size: 11.5px;
-      font-weight: 600;
-      padding: 3px 8px;
-      border-radius: 6px;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .size-preset-btn.active {
-      background: var(--accent);
-      color: #FFFFFF;
-      border-color: var(--accent);
-    }
-
-    .size-controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .size-step-btn {
-      border: 1px solid var(--border);
-      background: #FFFFFF;
-      color: var(--ink);
-      font-size: 13px;
-      font-weight: 700;
-      min-width: 34px;
-      height: 30px;
-      padding: 0 8px;
-      border-radius: 8px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .size-step-btn:active {
-      transform: scale(0.95);
-    }
-
-    .size-controls input[type="range"] {
-      flex: 1;
-      accent-color: var(--accent);
-      cursor: pointer;
-    }
-
-    .caption-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .section-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .section-title {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--ink);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .copy-caption-btn {
-      border: none;
-      background: var(--accent);
-      color: #FFFFFF;
-      font-size: 13px;
-      font-weight: 600;
-      padding: 7px 14px;
-      border-radius: 9px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      box-shadow: 0 2px 8px rgba(196, 67, 33, 0.2);
-    }
-
-    .copy-caption-btn:active {
-      transform: scale(0.97);
-    }
-
-    #captionText {
-      width: 100%;
-      min-height: 118px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 13.5px;
-      line-height: 1.65;
-      color: var(--ink);
-      background: #FCFBF9;
-      resize: vertical;
-      outline: none;
-      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
-    }
-
-    #captionText:focus {
-      border-color: var(--accent);
-      background: #FFFFFF;
-    }
-
-    .editor-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .editor-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .tool-group {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .mini-btn {
-      border: 1px solid var(--border);
-      background: #FAF8F5;
-      color: var(--ink);
-      font-size: 12px;
-      font-weight: 600;
-      padding: 5px 10px;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-
-    .mini-btn.red {
-      color: var(--accent);
-      border-color: rgba(196, 67, 33, 0.25);
-      background: rgba(196, 67, 33, 0.05);
-    }
-
-    #inputText {
-      width: 100%;
-      min-height: 220px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      font-size: 14px;
-      line-height: 1.7;
-      color: var(--ink);
-      background: #FCFBF9;
-      resize: vertical;
-      outline: none;
-      font-family: var(--card-font);
-    }
-
-    #inputText:focus {
-      border-color: var(--accent);
-      background: #FFFFFF;
-    }
-
-    .slider-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      font-size: 13px;
-      color: var(--muted);
-      padding-top: 2px;
-    }
-
-    .slider-row input[type="range"] {
-      flex: 1;
-      accent-color: var(--accent);
-    }
-
-    .syntax-tip {
-      font-size: 12px;
-      color: var(--muted);
-      line-height: 1.6;
-      background: #FAF8F5;
-      padding: 8px 10px;
-      border-radius: 8px;
-    }
-
-    .syntax-tip code {
-      background: #EFE9E0;
-      color: var(--ink);
-      padding: 1px 4px;
-      border-radius: 4px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    }
-
-    .toast {
-      position: fixed;
-      left: 50%;
-      bottom: 28px;
-      transform: translateX(-50%) translateY(20px);
-      background: rgba(38, 32, 28, 0.92);
-      color: #FFFFFF;
-      font-size: 13px;
-      padding: 9px 16px;
-      border-radius: 999px;
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.22s ease;
-      z-index: 50;
-      white-space: nowrap;
-    }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
+    :root{--bg:#F3EFE9;--surface:#FFF;--paper:#FAF7F2;--ink:#352D28;--muted:#8C8279;--accent:#C44321;--accent-dark:#A63618;--border:#E5DED4;--card-font:'Noto Serif CJK','Noto Serif SC','Source Han Serif SC','Songti SC','STSong','SimSun','NSimSun',serif}
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+    body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;min-height:100vh}
+    #fontWarmup{position:fixed;left:-9999px;top:-9999px;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;white-space:nowrap;font-size:39px;font-family:'Noto Serif CJK','Noto Serif SC',serif}
+    .topbar{position:sticky;top:0;z-index:20;background:rgba(243,239,233,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding:10px 14px}
+    .topbar-inner{max-width:540px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .brand{font-size:15px;font-weight:700;letter-spacing:.5px;white-space:nowrap}
+    .ratio-switch{display:inline-flex;background:#E7E1D7;padding:3px;border-radius:10px;gap:2px}
+    .ratio-btn{border:none;background:transparent;color:#6B6158;font-size:13px;font-weight:600;padding:6px 12px;border-radius:8px;cursor:pointer;transition:all .18s ease}
+    .ratio-btn.active{background:var(--surface);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+    .container{max-width:540px;margin:0 auto;padding:14px 14px 40px;display:flex;flex-direction:column;gap:14px}
+    .calendar-card,.caption-card,.editor-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+    .calendar-top,.section-head,.editor-header{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+    .calendar-title{font-size:13px;font-weight:700}
+    .section-title{font-size:14px;font-weight:700;display:flex;align-items:center;gap:6px}
+    .calendar-nav,.tool-group{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+    .nav-btn,.mini-btn{border:1px solid var(--border);background:#FAF8F5;color:var(--ink);font-size:12px;font-weight:600;padding:5px 10px;border-radius:8px;cursor:pointer}
+    .nav-btn.today,.mini-btn.red{color:var(--accent);border-color:rgba(196,67,33,.28);background:rgba(196,67,33,.06)}
+    .day-select{width:100%;padding:9px 12px;border-radius:10px;border:1px solid var(--border);background:#FCFBF9;color:var(--ink);font-size:14px;font-weight:600;outline:none}
+    .day-select:focus,#captionText:focus,#inputText:focus{border-color:var(--accent);background:#FFF}
+    .day-pills{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+    .day-pill{flex:0 0 auto;border:1px solid var(--border);background:#FAF8F5;color:#6B6158;font-size:12px;font-weight:600;padding:6px 11px;border-radius:999px;cursor:pointer;transition:all .15s ease}
+    .day-pill.active{background:var(--accent);color:#FFF;border-color:var(--accent);box-shadow:0 2px 8px rgba(196,67,33,.22)}
+    .action-bar{display:grid;grid-template-columns:1fr 1.25fr;gap:10px}
+    .btn{border:none;border-radius:12px;padding:13px 16px;font-size:15px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:transform .1s ease}
+    .btn:active,.copy-caption-btn:active,.size-step-btn:active{transform:scale(.97)}
+    .btn-secondary{background:var(--surface);color:var(--ink);border:1px solid var(--border)}
+    .btn-primary{background:var(--accent);color:#FFF;box-shadow:0 4px 12px rgba(196,67,33,.24)}
+    .btn-primary:hover{background:var(--accent-dark)}
+    .preview-wrap{background:#E8E2D9;border-radius:16px;padding:14px;display:flex;flex-direction:column;align-items:center;gap:10px}
+    #previewImg{display:block;width:100%;max-width:340px;height:auto;border-radius:6px;box-shadow:0 8px 24px rgba(53,45,40,.12);background:var(--paper);-webkit-touch-callout:default}
+    .preview-meta{font-size:12px;color:var(--muted);text-align:center;line-height:1.5}
+    .font-bar{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+    .font-chip{border:1px solid var(--border);background:rgba(255,255,255,.85);color:var(--ink);font-size:12px;font-weight:600;padding:5px 10px;border-radius:8px;cursor:pointer}
+    .size-panel{width:100%;background:rgba(255,255,255,.88);border:1px solid var(--border);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+    .size-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+    .size-label{font-size:12.5px;font-weight:700;display:inline-flex;align-items:center;gap:6px}
+    .size-badge{background:rgba(196,67,33,.1);color:var(--accent);font-size:12px;font-weight:700;padding:2px 7px;border-radius:6px;font-variant-numeric:tabular-nums}
+    .size-presets{display:flex;gap:5px;flex-wrap:wrap}
+    .size-preset-btn{border:1px solid var(--border);background:#FAF8F5;color:#6B6158;font-size:11.5px;font-weight:600;padding:3px 8px;border-radius:6px;cursor:pointer}
+    .size-preset-btn.active{background:var(--accent);color:#FFF;border-color:var(--accent)}
+    .size-controls{display:flex;align-items:center;gap:8px}
+    .size-step-btn{border:1px solid var(--border);background:#FFF;color:var(--ink);font-size:13px;font-weight:700;min-width:34px;height:30px;padding:0 8px;border-radius:8px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+    .size-controls input[type="range"]{flex:1;accent-color:var(--accent);cursor:pointer}
+    .copy-caption-btn{border:none;background:var(--accent);color:#FFF;font-size:13px;font-weight:600;padding:7px 14px;border-radius:9px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;box-shadow:0 2px 8px rgba(196,67,33,.2)}
+    #captionText{width:100%;min-height:118px;border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-size:13.5px;line-height:1.65;color:var(--ink);background:#FCFBF9;resize:vertical;outline:none;font-family:inherit}
+    #inputText{width:100%;min-height:220px;border:1px solid var(--border);border-radius:12px;padding:12px;font-size:14px;line-height:1.7;color:var(--ink);background:#FCFBF9;resize:vertical;outline:none;font-family:var(--card-font)}
+    .syntax-tip{font-size:12px;color:var(--muted);line-height:1.6;background:#FAF8F5;padding:8px 10px;border-radius:8px}
+    .syntax-tip code{background:#EFE9E0;color:var(--ink);padding:1px 4px;border-radius:4px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+    .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:rgba(38,32,28,.92);color:#FFF;font-size:13px;padding:9px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:all .22s ease;z-index:50;white-space:nowrap}
+    .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
   </style>
 </head>
 <body>
-
-  <!-- 隐藏预热节点：确保浏览器把当前文案用到的全部思源宋体字形分片下完 -->
   <div id="fontWarmup" aria-hidden="true">
     <span id="warmupRegular" style="font-weight:400;"></span>
     <span id="warmupBold" style="font-weight:700;"></span>
@@ -588,7 +82,6 @@
   </header>
 
   <main class="container">
-    <!-- 34天预设文案日历选择器 -->
     <section class="calendar-card">
       <div class="calendar-top">
         <div class="calendar-title">📅 预设日更库（12.21 – 1.23）</div>
@@ -602,18 +95,15 @@
       <div class="day-pills" id="dayPills"></div>
     </section>
 
-    <!-- 核心操作 -->
     <div class="action-bar">
       <button class="btn btn-secondary" id="pasteBtn">📋 粘贴自定义文案</button>
       <button class="btn btn-primary" id="saveBtn">💾 保存高清图</button>
     </div>
 
-    <!-- 实时高清预览图 -->
     <section class="preview-wrap">
       <img id="previewImg" alt="生成的健身文案卡片" />
       <div class="preview-meta" id="metaInfo">字体：思源宋体（加载中...）</div>
 
-      <!-- 实时字号调节面板（边调边看预览） -->
       <div class="size-panel">
         <div class="size-head">
           <div class="size-label">
@@ -628,9 +118,9 @@
           </div>
         </div>
         <div class="size-controls">
-          <button type="button" class="size-step-btn" id="fontDecBtn" aria-label="缩小字号">A-</button>
+          <button type="button" class="size-step-btn" id="fontDecBtn">A-</button>
           <input type="range" id="fontSizeRange" min="28" max="54" step="1" value="39" />
-          <button type="button" class="size-step-btn" id="fontIncBtn" aria-label="放大字号">A+</button>
+          <button type="button" class="size-step-btn" id="fontIncBtn">A+</button>
           <button type="button" class="size-step-btn" id="fontResetBtn" style="font-size:12px;font-weight:600;">重置</button>
         </div>
       </div>
@@ -642,7 +132,6 @@
       </div>
     </section>
 
-    <!-- 抖音配套发布文案区 -->
     <section class="caption-card">
       <div class="section-head">
         <div class="section-title">📝 抖音配套发布文案</div>
@@ -651,7 +140,6 @@
       <textarea id="captionText" spellcheck="false" placeholder="选择日期后自动生成配套发布文案..."></textarea>
     </section>
 
-    <!-- 出图正文微调区 -->
     <section class="editor-card">
       <div class="editor-header">
         <div class="tool-group">
@@ -663,11 +151,9 @@
           <button class="mini-btn" id="clearBtn">清空</button>
         </div>
       </div>
-
       <textarea id="inputText" spellcheck="false" placeholder="第1行写日期，第2行起写正文（固定开头“哪天都能练，但今天真不能练。”已内置）..."></textarea>
-
       <div class="syntax-tip">
-        排版：抖音全避让零遮挡版（顶部下移留白 262px / 左 100px / 右 165px / 底部留足安全区），支持标点视觉挤压与末尾红字收紧。正文支持 <code>**黑字加粗**</code>、<code>==红字加粗==</code>。
+        排版：抖音全避让零遮挡版（顶 262px / 左 100px / 右 165px / 底部安全区），支持标点挤压与末尾红字收紧。正文支持 <code>**黑字加粗**</code>、<code>==红字加粗==</code>。
       </div>
     </section>
   </main>
@@ -675,25 +161,508 @@
   <canvas id="renderCanvas" style="display:none;"></canvas>
   <div class="toast" id="toast"></div>
 
+  <!-- 独立报错捕获：即使下方主脚本粘贴截断也能直接提示行号 -->
   <script>
-    const PRESET_POSTS = [
-  {"date": "12.21", "title": "白雪公主首映", "body": "12.21\n哪天都能练，但**今天真不能练**。\n\n因为在 **1937年12月21日**，《白雪公主》正式首映，成为影史首部动画长片。但在银幕亮起前，团队**放慢节奏打磨了整整三年**，反复推翻重绘。\n\n健身亦是如此。我们总急着靠堆量换变化，怕歇一天就退步，却忘了好状态从不是赶出来的。懂得在紧绷时收手，和顶完最后一组一样考验定力==——真正的雕琢，从不靠透支证明，而在张弛有度的沉淀里。==\n\n不必拿硬熬换心安，一次充分的超量恢复，胜过三次疲惫的打卡。\n\n==急着赶工，出不了经典。==\n\n==今天，停笔一天。==", "caption": "哪天都可以练。今天真不能练。\n《白雪公主》都知道放慢节奏打磨三年，你这周减载了吗？今晚准备老实歇着的，点个赞报个道。\n\n#健身 #健身休息日 #历史上的今天 #今天真不能练 #减载"},
-  {"date": "12.22", "festival": "冬至日", "title": "冬至闭关休沐", "body": "12.22（冬至日）\n哪天都能练，但**今天真不能练**。\n\n因为今天是 **12月22日，冬至**，老祖宗早有明训“冬至大如年”。古代朝廷逢此日都要**闭关停市、放假休沐**，官府都带头歇业，你非要去铁馆加班，多少有点不尊重传统文化。\n\n再说了，今天黑夜全年最长，肌肉本就该在被窝里冬眠。与其顶着寒风硬凑组数，不如老实吃顿饺子或汤圆==——今晚这顿高碳水不叫破戒，叫“过冬战略储备”。==\n\n铁块明天还在，但冬至一年只有一回，没必要在最长的夜里和哑铃死磕。\n\n==天时都在劝退，就别硬扛了。==\n\n==今天，奉旨吃碳水。==", "caption": "哪天都可以练。今天真不能练。\n老祖宗冬至都带头闭关放假了，你不会还真打算去举铁吧？今晚老实吃饺子汤圆歇着的，点个赞报个道。\n\n#健身 #健身休息日 #历史上的今天 #今天真不能练 #减载"},
-  {"date": "12.23", "title": "首例人体器官移植", "body": "12.23\n哪天都能练，但**今天真不能练**。\n\n因为在 **1954年12月23日**，医生在波士顿完成了人类首例成功的肾脏移植手术。医学进步再神，也改变不了一个残酷真相：**人体原装零件最贵，修起来全靠真金白银**。\n\n铁馆里很多人练到肩袖咔咔响、腰椎隐隐酸，还觉得自己是在燃烧青春。拜托，铁片磨坏了老板花两百就能换新的==——你的膝盖和半月板一旦报废，可没有免费售后给你换原厂件。==\n\n今天老实歇着保养原装硬件，比明天排队挂康复科帅多了。\n\n==原厂零件最贵，别当耗材造。==\n\n==今天，原地保养。==", "caption": "哪天都可以练。今天真不能练。\n人体原装零件可没有免费售后，肩肘发紧了还硬往里冲吗？今晚准备老实保养硬件的，点个赞报个道。\n\n#健身 #健身休息日 #历史上的今天 #今天真不能练 #减载"},
-  {"date": "12.24", "festival": "平安夜", "title": "平安夜保住腰椎", "body": "12.24（平安夜）\n哪天都能练，但**今天真不能练**。\n\n因为今天是 **12月24日，平安夜**，满大街都在送苹果求平安。你非要逆着人流冲进冷清的健身房，**扛起大重量和深蹲架硬碰硬**，连圣诞老人路过都要替你的腰椎捏把汗。\n\n健身人最顶级的仪式感，不是大过节在铁馆拍张凄凉的孤勇者自拍，而是顺应节气保住关节平安==——今晚老实吃个苹果、早点睡觉，就是给身体送出最靠谱的平安礼。==\n\n肌肉长得稳不稳，从来不靠平安夜这一晚硬冲。\n\n==平安夜第一KPI：腰膝平安。==\n\n==今天，啃果躺平。==", "caption": "哪天都可以练。今天真不能练。\n平安夜满大街都在求平安，你不会还打算去深蹲架上赌腰椎吧？今晚准备啃个苹果老实歇着的，点个赞报个道。\n\n#健身 #健身休息日 #历史上的今天 #今天真不能练 #减载"},
-  {"date": "12.25", "festival": "圣诞节", "title": "圣诞节 · 哑铃都要凑一对", "body": "12.25（圣诞节）\n哪天都能练，但**今天真不能练**。\n\n因为今天是 **12月25日，圣诞节**。健身房里**卧推要配保护者，哑铃要凑一对**，就连圣诞老人都知道带群驯鹿出门。\n\n只有你大过节的，打算独自去和冰冷的铁块死磕==——你推得动一百公斤的杠铃，却推不开今晚任何一扇约会的门。==\n\n==别在铁馆假装心无旁骛了，保安都想提前下班。==\n\n==今天，放过自己。==", "caption": "哪天都可以练。今天真不能练。\n卧推要配保护者，哑铃都要凑一对，圣诞节就别去铁馆跟杠铃死磕了，保安都想早点下班。今晚放过自己的，点个赞报个道。\n\n#健身 #健身休息日 #今天真不能练 #减载 #健身房扎心标语"},
-  {"date": "12.26", "title": "器械归位 · ta放下你轻而易举", "body": "12.26\n哪天都能练，但**今天真不能练**。\n\n因为健身房最基本的规矩，是**用完器械要放回原位**。很多人总觉得把几十公斤的哑铃放回架子很难，可 **ta 放下你的时候，却是那么的轻而易举**。\n\n连铁块都知道练完就该松手归位，你却还把早就结束的事天天扛在肩上做负重==——心里那点重量都没放下，今晚再往身上加片，纯属跟自己的腰椎过不去。==\n\n训练讲究张弛有度，不是靠死攥着不放来证明深情。\n\n==哑铃归位了，你也该把自己放回原位了。==\n\n==今天，彻底松手。==", "caption": "哪天都可以练。今天真不能练。\n器械放回原位很难吗？可是 ta 放下你的时候，却是那么的轻而易举。今晚决定把铁和执念一块放下的，点个赞报个道。\n\n#健身 #健身休息日 #今天真不能练 #减载 #健身房扎心标语"},
-  {"date": "12.27", "title": "别盲目上重量 · 就像ta一样", "body": "12.27\n哪天都能练，但**今天真不能练**。\n\n因为器械架上早就写着提醒：**不要盲目使用不属于你的重量**。强行去扛超出能力范围的片子，动作会变形，核心会塌陷，最后只剩一身劳损。\n\n训练和感情的底层逻辑其实惊人一致，很多答案早就印在说明书上==——不属于你，就不属于你，就像 ta 一样。==\n\n状态疲惫时硬撑大重量不算自律，懂得及时退一步减载，才是对自己负责。\n\n==杠铃太重会压垮肩，执念太重会压垮人。==\n\n==今天，老实减载。==", "caption": "哪天都可以练。今天真不能练。\n不要盲目使用不属于你的重量，不属于你就不属于你，就像 ta 一样。今晚打算乖乖减载歇着的，点个赞报个道。\n\n#健身 #健身休息日 #今天真不能练 #减载 #健身房扎心标语"},
-  {"date": "12.28", "title": "肌肉真实生长 · 不像承诺", "body": "12.28\n哪天都能练，但**今天真不能练**。\n\n因为铁馆里有一条最让人安心的铁律：**肌肉会真实生长，不像承诺会凭空消失**。你付出的每一组力竭，身体都会老老实实记账。\n\n但再靠谱的生长，也发生在离开健身房之后的睡眠与修复里==——它不会像某些人一样说走就走，少练这一晚，你辛苦攒下的维度照样稳稳留在身上。==\n\n不必靠每天打卡来换安全感，真正属于你的东西，从不怕留白一天。\n\n==靠谱的东西，经得起歇一天。==\n\n==今天，安心长肉。==", "caption": "哪天都可以练。今天真不能练。\n肌肉会真实生长，不像承诺会凭空消失，少练一晚它也不会跑。今晚准备安心睡觉长肉的，点个赞报个道。\n\n#健身 #健身休息日 #今天真不能练 #减载 #健身房扎心标语"},
-  {"date": "12.29", "title": "拒绝借力代偿 · 别独自硬撑", "body": "12.29\n哪天都能练，但**今天真不能练**。\n\n因为训练课上反复强调：**动作不要借力代偿**。弯举时疯狂甩腰、卧推时屁股离凳，看起来像是把重量举起来了，其实真正该发力的地方根本没参与。\n\n感情里也一样，非要靠你一个人疯狂代偿、委屈自己才能勉强维持的==——不管是一组动作，还是一段关系，最后拉伤的都只有你自己。==\n\n状态发沉时硬去练，十有八九都在无效代偿，不如彻底停一天把发力感养回来。\n\n==硬凑出来的标准动作，和硬凑出来的感情一样假。==\n\n==今天，拒绝代偿。==", "caption": "哪天都可以练。今天真不能练。\n靠你一个人疯狂借力代偿维持的，不管是动作还是关系，最后拉伤的都只有你自己。今晚拒绝硬撑歇着的，点个赞报个道。\n\n#健身 #健身休息日 #今天真不能练 #减载 #健身房扎心标语"},
-  {"date": "12.30", "title": "组间歇太久 · 肌肉会冷", "body": "12.30\n哪天都能练，但**今天真不能练**。\n\n因为训练里讲究控制节奏：**组间休息太久，肌肉就会彻底凉掉**。本来攒好的充血和张力，在漫长的等待里一点点散光，再想重新启动反而容易拉伤。\n\n人与人之间其实也没什么两样，消息一隔就是半天，敷衍一拖就是一周==——凉透了的肌肉接不上力，凉透了的感情也接不上话。==\n\n既然状态已经断了档，今晚就别在器械区硬找手感了，早点回去洗个热水澡。\n\n==凉了就别硬接，明天重新热身。==\n\n==今天，不再干等。==", "caption": "哪天都可以练。今天真不能练。\n组间休息太久肌肉会凉掉，等太久的关系也一样，今晚别再硬找手感了。准备早点歇着的，点个赞报个道。\n\n#健身 #健身休息日 #今天真不能练 #减载 #健身房扎心标语"},
-  {"date": "12.31", "festival": "跨年夜", "title": "跨年夜 · 力竭就该收杠", "body": "12.31（跨年夜）\n哪天都能练，但**今天真不能练**。\n\n因为今天是 **12月31日，跨年夜**。训练里有个词叫**力竭**——明明连最后半程都推不动了，却还想咬着牙硬撑，好像多顶一秒就能改写结局。\n\n这一年你扛过不少大重量，也替不值得的人撑过不少没必要的场子==——既然年底已经力竭，就别把旧年的疲惫和旧人，一起硬扛进明天。==\n\n真正清醒的训练者，懂得在合适的时候体面收杠，而不是等砸在胸口才后悔。\n\n==推不动的重量和留不住的人，都留在今年吧。==\n\n==今天，体面收杠。==", "caption": "哪天都可以练。今天真不能练。\n推不动的重量和留不住的人，跨年夜就都留在今年吧。今晚打算体面收杠、轻装跨年的，点个赞报个道。\n\n#健身 #健身休息日 #今天真不能练 #减载 #健身房扎心标语"},
-  {"date": "1.1", "festival": "元旦", "title": "元旦 · 渐进超负荷", "body": "1.1（元旦）\n哪天都能练，但**今天真不能练**。\n\n因为今天是 **1月1日，元旦**。健身房里最稳的法则叫**渐进超负荷**，从来不是第一天就把全年预算透支干净，然后第二天直接销声匿迹。\n\n可惜很多人谈恋爱和办年卡一样，开头恨不得掏空自己，热情烧完只剩一地敷衍==——能走远的从来不是三分钟热血，而是细水长流的稳定节律。==\n\n新年的第一天，不必急着冲进人挤人的铁馆表决心，先稳住自己的节奏。\n\n==开头用力过猛的，多半熬不过一月。==\n\n==今天，留白开年。==", "caption": "哪天都可以练。今天真不能练。\n不管是办健身卡还是谈恋爱，开头用力过猛透支的，多半熬不过一月。新年第一天先稳住节奏歇着的，点个赞报个道。\n\n#健身 #健身休息日 #今天真不能练 #减载 #健身房扎心标语"},
-  {"date": "1.2", "title": "没有保护者 · 别冲极限", "body": "1.2\n哪天都能练，但**今天真不能练**。\n\n因为铁馆里有一条保命常识：**没有保护者在旁边，就别盲目冲极限重量**。卧推压胸时喊破喉咙，没人伸手托那一把，再硬的骨头也扛不住。\n\n生活其实比深蹲架更现实，不是每个阶段都有人站在你身后给你护杠==——没人替你托底的时候，你更该学会在累了那天自己退半步。==\n\n别拿硬扛证明自己不需要任何人，保全好自己才是成年人的第一顺位。\n\n==没人护杠的时候，更要懂收手。==\n\n==今天，自己托底。==", "caption": "哪天都可以练。今天真不能练。\n没有保护者在旁边就别冲极限，生活里没人给你护杠的时候，更要懂得自己收手。今晚老实歇着的，点个赞报个道。\n\n#健身 #健身休息日 #今天真不能练 #减载 #健身房扎心标语"},
-  {"date": "1.3", "title": "核心收紧 · 内核别散", "body": "1.3\n哪天都能练，但**今天真不能练**。\n\n因为所有复合动作的第一步，都是**先把核心收紧**。核心一旦松垮，哪怕手臂再有力、重量再轻，整个人在杠铃下也会瞬间晃成筛子。\n\n情绪上头的时候其实也是核心散了，别人随便一句敷衍就能把你带偏==——内核不稳时硬去举铁，不过是把心里的乱麻搬到器械上继续折腾。==\n\n今晚别去铁馆和自己较劲，安安静静吃顿饭，把散掉的心气重新收回来。\n\n==先稳住自己的核心，别被谁晃散了。==\n\n==今天，收紧内核。==", "caption": "哪天都可以练。今天真不能练。\n核心一散动作就晃，内核一散谁都能轻易影响你。今晚准备安静收收心气、不碰铁的，点个赞报个道。\n\n#健身 #健身休息日 #今天真不能练 #减载 #健身房扎心标语"},
-  {"date": "1.4", "title": "单边训练 · 最怕失衡", "body": "1.4\n哪天都能练，但**今天真不能练**。\n\n因为做单边划船和箭步蹲时，教练总在提醒：**左右发力必须对等**。如果永远只靠一侧拼命拉、另一侧全程摆烂，练久了脊柱都要往一边偏。\n\n回过头想想那些让你精疲力竭的关系，是不是也像一场失衡的单边训练==——你这边咬着牙拼命拉满重量，对面连热身都没开始。==\n\n单方面的消耗早晚会把身体拉歪，今晚先停下来，把天平重新放平。\n\n==双向奔赴才叫训练，单边硬拉只剩劳损。==\n\n==今天，停止单边消耗。==", "caption": "哪天都可以练。今天真不能练。\n左右不对等的单边训练迟早练歪脊柱，单方面付出的关系也一样。今晚停止消耗、老实歇着的，点个赞报个道。\n\n#健身 #健身休息日 #今天真不能练 #减载 #健身房扎心标语"},
-  {"date": "1.5", "festival": "小寒", "title": "小寒 · 肌肉黏滞防拉伤", "body": "1.5（小寒）\n哪天都能练，但**今天真不能练**。\n\n因为今天是 **1月5日，小寒**。运动生理学讲得很明白：**气温越低，肌肉黏滞性越高**，关节像没化开的冻土，硬去扯开只会换来干脆的拉伤。\n\n天冷的时候本就该少碰冷冰冰的东西，不管是铁馆里冻手的杠铃杆==——还是那些怎么聊都冷冰冰、永远慢半拍才回的聊天框。==\n\n三九天最体面的自律是顺应天时保暖冬藏，没必要和低温硬碰硬。\n\n==天冷了，别去碰任何捂不热的东西。==\n\n==今天，顺应冬藏。==", "caption": "哪天都可以练。今天真不能练。\n小寒天冷肌肉容易拉伤，冻手的杠铃杆和冷冰冰的人今晚都别碰了吧？准备窝在暖处歇着的，点个赞报个道。\n\n#健身 #健身休息日 #今天真不能练 #减载 #健身房扎心标语"},
-  {"date": "1.6", "title": "泵感会退 · 别信一时上头", "body": "1.6\n哪天都能练，但**今天真不能练**。\n\n因为老手都明白一个残酷事实：**训练后的泵感只是暂时充血，半小时就会退回原形**。镜子里那副膨胀的模样很迷人，却不是真正长在身上的肉。\n\n感情里很多让人晕头转向的瞬间，其实也不过是一场短暂充血==——上头时觉得能扛一辈子，等情绪退潮，才看清到底留没留下真东西。==\n\n别为了贪恋一小时的充血感天天透支身体，真维度是靠沉下心睡出来的。\n\n==充血会消，上头会退，只有恢复是真的。==\n\n==今天，冷静退潮。==", "caption": "哪天都可以练。今天真不能练。\n镜子里的泵感半小时就消，感情里的一时上头也一样，真长在身上的肉都是歇出来的。今晚冷静歇着的，点个赞报个道。\n\n#健身 #健身休息日 #今天真不能练 #减载 #健身房扎心标语"},
-  {"date": "1.7", "title": "离心控制 · 放下比举起难", "body": "1.7\n哪天都能练，但**今天真不能练**。\n\n因为懂行的人看水平，从来不看你举得多猛，而看你的**离心控制**——把杠铃稳稳放回底端的过程，往往比发力推上去更撕裂、也更考验定力。\n\n把一个人迎进生活只需要一瞬间的心动，可体面地把人放回人海却难得多==——你总嫌自己放得太慢，其实慢一点不丢人，稳稳落地才不会砸伤自己。==\n\n离心阶段带来的酸痛最深，今晚就老老实实歇着，给身体一点消化时间。\n\n==举起靠冲动，稳稳放下才靠本事。==\n\n==今天，慢放歇息。==", "caption": "哪天都可以练。今天真不能练。\n健身里稳稳放下的离心控制往往比举起更难，把一个人慢慢放回人海也一样。今晚给自己留点恢复时间的，点个赞报个道。\n\n#健身 #健身休息日 #今天真不能练 #减载 #健身房扎心标语"},
-  {"date": "1.8", "title": "平台期 · 越急着加码越废", "body": "1.8\n哪天都能练，但**今天真不能练**。\n\n因为每个训练者都会撞上**平台期**。重量卡在同一档位纹丝不动，新手的第一反应是疯狂加练加组数，结果越加越虚、状态一路往下掉。\n\n走到死胡同的关系也一个德行，明明已经卡死毫无进展，你还拼命往里砸时间==——破局靠的从来不是盲目加码，而是彻底抽身停下来减载。==\n\n先从铁馆和内耗里退出来喘口气，卡死的地方过两天自然就松动了。\n\n==卡死的时候，退一步比硬加码管用。==\n\n==今天，主动停摆。==", "caption": "哪天都可以练。今天真不能练。\n重量卡死和关系卡死一个道理，越急着加码越容易把自己练废，不如彻底停一天减载。今晚准备退一步歇着的，点个赞报个道。\n\n#健身 #健身休息日 #今天真不能练 #减载 #健身房扎心标语"},
-  {"date": "1.9", "title":
+    window.addEventListener('error', function (e) {
+      var el = document.getElementById('metaInfo');
+      if (el) {
+        el.style.color = '#C44321';
+        el.textContent = '❌ 脚本报错(L' + (e.lineno || '?') + ')：' + (e.message || '请确认代码已完整复制到底部 </html>');
+      }
+    });
+  </script>
+
+  <script>
+    const FIXED_HOOK = '哪天都能练，但**今天真不能练**。';
+    const CAP_HEAD = '哪天都可以练。今天真不能练。\n';
+    const TAGS = [
+      '\n\n#健身 #健身休息日 #历史上的今天 #今天真不能练 #减载',
+      '\n\n#健身 #健身休息日 #今天真不能练 #减载 #健身房扎心标语'
+    ];
+
+    const RAW_POSTS = [
+      ["12.21","","白雪公主首映","因为在 **1937年12月21日**，《白雪公主》正式首映，成为影史首部动画长片。但在银幕亮起前，团队**放慢节奏打磨了整整三年**，反复推翻重绘。\n\n健身亦是如此。我们总急着靠堆量换变化，怕歇一天就退步，却忘了好状态从不是赶出来的。懂得在紧绷时收手，和顶完最后一组一样考验定力==——真正的雕琢，从不靠透支证明，而在张弛有度的沉淀里。==\n\n不必拿硬熬换心安，一次充分的超量恢复，胜过三次疲惫的打卡。\n\n==急着赶工，出不了经典。==\n\n==今天，停笔一天。==","《白雪公主》都知道放慢节奏打磨三年，你这周减载了吗？今晚准备老实歇着的，点个赞报个道。",0],
+      ["12.22","冬至日","冬至闭关休沐","因为今天是 **12月22日，冬至**，老祖宗早有明训“冬至大如年”。古代朝廷逢此日都要**闭关停市、放假休沐**，官府都带头歇业，你非要去铁馆加班，多少有点不尊重传统文化。\n\n再说了，今天黑夜全年最长，肌肉本就该在被窝里冬眠。与其顶着寒风硬凑组数，不如老实吃顿饺子或汤圆==——今晚这顿高碳水不叫破戒，叫“过冬战略储备”。==\n\n铁块明天还在，但冬至一年只有一回，没必要在最长的夜里和哑铃死磕。\n\n==天时都在劝退，就别硬扛了。==\n\n==今天，奉旨吃碳水。==","老祖宗冬至都带头闭关放假了，你不会还真打算去举铁吧？今晚老实吃饺子汤圆歇着的，点个赞报个道。",0],
+      ["12.23","","首例人体器官移植","因为在 **1954年12月23日**，医生在波士顿完成了人类首例成功的肾脏移植手术。医学进步再神，也改变不了一个残酷真相：**人体原装零件最贵，修起来全靠真金白银**。\n\n铁馆里很多人练到肩袖咔咔响、腰椎隐隐酸，还觉得自己是在燃烧青春。拜托，铁片磨坏了老板花两百就能换新的==——你的膝盖和半月板一旦报废，可没有免费售后给你换原厂件。==\n\n今天老实歇着保养原装硬件，比明天排队挂康复科帅多了。\n\n==原厂零件最贵，别当耗材造。==\n\n==今天，原地保养。==","人体原装零件可没有免费售后，肩肘发紧了还硬往里冲吗？今晚准备老实保养硬件的，点个赞报个道。",0],
+      ["12.24","平安夜","平安夜保住腰椎","因为今天是 **12月24日，平安夜**，满大街都在送苹果求平安。你非要逆着人流冲进冷清的健身房，**扛起大重量和深蹲架硬碰硬**，连圣诞老人路过都要替你的腰椎捏把汗。\n\n健身人最顶级的仪式感，不是大过节在铁馆拍张凄凉的孤勇者自拍，而是顺应节气保住关节平安==——今晚老实吃个苹果、早点睡觉，就是给身体送出最靠谱的平安礼。==\n\n肌肉长得稳不稳，从来不靠平安夜这一晚硬冲。\n\n==平安夜第一KPI：腰膝平安。==\n\n==今天，啃果躺平。==","平安夜满大街都在求平安，你不会还打算去深蹲架上赌腰椎吧？今晚准备啃个苹果老实歇着的，点个赞报个道。",0],
+      ["12.25","圣诞节","圣诞节 · 哑铃都要凑一对","因为今天是 **12月25日，圣诞节**。健身房里**卧推要配保护者，哑铃要凑一对**，就连圣诞老人都知道带群驯鹿出门。\n\n只有你大过节的，打算独自去和冰冷的铁块死磕==——你推得动一百公斤的杠铃，却推不开今晚任何一扇约会的门。==\n\n==别在铁馆假装心无旁骛了，保安都想提前下班。==\n\n==今天，放过自己。==","卧推要配保护者，哑铃都要凑一对，圣诞节就别去铁馆跟杠铃死磕了，保安都想早点下班。今晚放过自己的，点个赞报个道。",1],
+      ["12.26","","器械归位 · ta放下你轻而易举","因为健身房最基本的规矩，是**用完器械要放回原位**。很多人总觉得把几十公斤的哑铃放回架子很难，可 **ta 放下你的时候，却是那么的轻而易举**。\n\n连铁块都知道练完就该松手归位，你却还把早就结束的事天天扛在肩上做负重==——心里那点重量都没放下，今晚再往身上加片，纯属跟自己的腰椎过不去。==\n\n训练讲究张弛有度，不是靠死攥着不放来证明深情。\n\n==哑铃归位了，你也该把自己放回原位了。==\n\n==今天，彻底松手。==","器械放回原位很难吗？可是 ta 放下你的时候，却是那么的轻而易举。今晚决定把铁和执念一块放下的，点个赞报个道。",1],
+      ["12.27","","别盲目上重量 · 就像ta一样","因为器械架上早就写着提醒：**不要盲目使用不属于你的重量**。强行去扛超出能力范围的片子，动作会变形，核心会塌陷，最后只剩一身劳损。\n\n训练和感情的底层逻辑其实惊人一致，很多答案早就印在说明书上==——不属于你，就不属于你，就像 ta 一样。==\n\n状态疲惫时硬撑大重量不算自律，懂得及时退一步减载，才是对自己负责。\n\n==杠铃太重会压垮肩，执念太重会压垮人。==\n\n==今天，老实减载。==","不要盲目使用不属于你的重量，不属于你就不属于你，就像 ta 一样。今晚打算乖乖减载歇着的，点个赞报个道。",1],
+      ["12.28","","肌肉真实生长 · 不像承诺","因为铁馆里有一条最让人安心的铁律：**肌肉会真实生长，不像承诺会凭空消失**。你付出的每一组力竭，身体都会老老实实记账。\n\n但再靠谱的生长，也发生在离开健身房之后的睡眠与修复里==——它不会像某些人一样说走就走，少练这一晚，你辛苦攒下的维度照样稳稳留在身上。==\n\n不必靠每天打卡来换安全感，真正属于你的东西，从不怕留白一天。\n\n==靠谱的东西，经得起歇一天。==\n\n==今天，安心长肉。==","肌肉会真实生长，不像承诺会凭空消失，少练一晚它也不会跑。今晚准备安心睡觉长肉的，点个赞报个道。",1],
+      ["12.29","","拒绝借力代偿 · 别独自硬撑","因为训练课上反复强调：**动作不要借力代偿**。弯举时疯狂甩腰、卧推时屁股离凳，看起来像是把重量举起来了，其实真正该发力的地方根本没参与。\n\n感情里也一样，非要靠你一个人疯狂代偿、委屈自己才能勉强维持的==——不管是一组动作，还是一段关系，最后拉伤的都只有你自己。==\n\n状态发沉时硬去练，十有八九都在无效代偿，不如彻底停一天把发力感养回来。\n\n==硬凑出来的标准动作，和硬凑出来的感情一样假。==\n\n==今天，拒绝代偿。==","靠你一个人疯狂借力代偿维持的，不管是动作还是关系，最后拉伤的都只有你自己。今晚拒绝硬撑歇着的，点个赞报个道。",1],
+      ["12.30","","组间歇太久 · 肌肉会冷","因为训练里讲究控制节奏：**组间休息太久，肌肉就会彻底凉掉**。本来攒好的充血和张力，在漫长的等待里一点点散光，再想重新启动反而容易拉伤。\n\n人与人之间其实也没什么两样，消息一隔就是半天，敷衍一拖就是一周==——凉透了的肌肉接不上力，凉透了的感情也接不上话。==\n\n既然状态已经断了档，今晚就别在器械区硬找手感了，早点回去洗个热水澡。\n\n==凉了就别硬接，明天重新热身。==\n\n==今天，不再干等。==","组间休息太久肌肉会凉掉，等太久的关系也一样，今晚别再硬找手感了。准备早点歇着的，点个赞报个道。",1],
+      ["12.31","跨年夜","跨年夜 · 力竭就该收杠","因为今天是 **12月31日，跨年夜**。训练里有个词叫**力竭**——明明连最后半程都推不动了，却还想咬着牙硬撑，好像多顶一秒就能改写结局。\n\n这一年你扛过不少大重量，也替不值得的人撑过不少没必要的场子==——既然年底已经力竭，就别把旧年的疲惫和旧人，一起硬扛进明天。==\n\n真正清醒的训练者，懂得在合适的时候体面收杠，而不是等砸在胸口才后悔。\n\n==推不动的重量和留不住的人，都留在今年吧。==\n\n==今天，体面收杠。==","推不动的重量和留不住的人，跨年夜就都留在今年吧。今晚打算体面收杠、轻装跨年的，点个赞报个道。",1],
+      ["1.1","元旦","元旦 · 渐进超负荷","因为今天是 **1月1日，元旦**。健身房里最稳的法则叫**渐进超负荷**，从来不是第一天就把全年预算透支干净，然后第二天直接销声匿迹。\n\n可惜很多人谈恋爱和办年卡一样，开头恨不得掏空自己，热情烧完只剩一地敷衍==——能走远的从来不是三分钟热血，而是细水长流的稳定节律。==\n\n新年的第一天，不必急着冲进人挤人的铁馆表决心，先稳住自己的节奏。\n\n==开头用力过猛的，多半熬不过一月。==\n\n==今天，留白开年。==","不管是办健身卡还是谈恋爱，开头用力过猛透支的，多半熬不过一月。新年第一天先稳住节奏歇着的，点个赞报个道。",1],
+      ["1.2","","没有保护者 · 别冲极限","因为铁馆里有一条保命常识：**没有保护者在旁边，就别盲目冲极限重量**。卧推压胸时喊破喉咙，没人伸手托那一把，再硬的骨头也扛不住。\n\n生活其实比深蹲架更现实，不是每个阶段都有人站在你身后给你护杠==——没人替你托底的时候，你更该学会在累了那天自己退半步。==\n\n别拿硬扛证明自己不需要任何人，保全好自己才是成年人的第一顺位。\n\n==没人护杠的时候，更要懂收手。==\n\n==今天，自己托底。==","没有保护者在旁边就别冲极限，生活里没人给你护杠的时候，更要懂得自己收手。今晚老实歇着的，点个赞报个道。",1],
+      ["1.3","","核心收紧 · 内核别散","因为所有复合动作的第一步，都是**先把核心收紧**。核心一旦松垮，哪怕手臂再有力、重量再轻，整个人在杠铃下也会瞬间晃成筛子。\n\n情绪上头的时候其实也是核心散了，别人随便一句敷衍就能把你带偏==——内核不稳时硬去举铁，不过是把心里的乱麻搬到器械上继续折腾。==\n\n今晚别去铁馆和自己较劲，安安静静吃顿饭，把散掉的心气重新收回来。\n\n==先稳住自己的核心，别被谁晃散了。==\n\n==今天，收紧内核。==","核心一散动作就晃，内核一散谁都能轻易影响你。今晚准备安静收收心气、不碰铁的，点个赞报个道。",1],
+      ["1.4","","单边训练 · 最怕失衡","因为做单边划船和箭步蹲时，教练总在提醒：**左右发力必须对等**。如果永远只靠一侧拼命拉、另一侧全程摆烂，练久了脊柱都要往一边偏。\n\n回过头想想那些让你精疲力竭的关系，是不是也像一场失衡的单边训练==——你这边咬着牙拼命拉满重量，对面连热身都没开始。==\n\n单方面的消耗早晚会把身体拉歪，今晚先停下来，把天平重新放平。\n\n==双向奔赴才叫训练，单边硬拉只剩劳损。==\n\n==今天，停止单边消耗。==","左右不对等的单边训练迟早练歪脊柱，单方面付出的关系也一样。今晚停止消耗、老实歇着的，点个赞报个道。",1],
+      ["1.5","小寒","小寒 · 肌肉黏滞防拉伤","因为今天是 **1月5日，小寒**。运动生理学讲得很明白：**气温越低，肌肉黏滞性越高**，关节像没化开的冻土，硬去扯开只会换来干脆的拉伤。\n\n天冷的时候本就该少碰冷冰冰的东西，不管是铁馆里冻手的杠铃杆==——还是那些怎么聊都冷冰冰、永远慢半拍才回的聊天框。==\n\n三九天最体面的自律是顺应天时保暖冬藏，没必要和低温硬碰硬。\n\n==天冷了，别去碰任何捂不热的东西。==\n\n==今天，顺应冬藏。==","小寒天冷肌肉容易拉伤，冻手的杠铃杆和冷冰冰的人今晚都别碰了吧？准备窝在暖处歇着的，点个赞报个道。",1],
+      ["1.6","","泵感会退 · 别信一时上头","因为老手都明白一个残酷事实：**训练后的泵感只是暂时充血，半小时就会退回原形**。镜子里那副膨胀的模样很迷人，却不是真正长在身上的肉。\n\n感情里很多让人晕头转向的瞬间，其实也不过是一场短暂充血==——上头时觉得能扛一辈子，等情绪退潮，才看清到底留没留下真东西。==\n\n别为了贪恋一小时的充血感天天透支身体，真维度是靠沉下心睡出来的。\n\n==充血会消，上头会退，只有恢复是真的。==\n\n==今天，冷静退潮。==","镜子里的泵感半小时就消，感情里的一时上头也一样，真长在身上的肉都是歇出来的。今晚冷静歇着的，点个赞报个道。",1],
+      ["1.7","","离心控制 · 放下比举起难","因为懂行的人看水平，从来不看你举得多猛，而看你的**离心控制**——把杠铃稳稳放回底端的过程，往往比发力推上去更撕裂、也更考验定力。\n\n把一个人迎进生活只需要一瞬间的心动，可体面地把人放回人海却难得多==——你总嫌自己放得太慢，其实慢一点不丢人，稳稳落地才不会砸伤自己。==\n\n离心阶段带来的酸痛最深，今晚就老老实实歇着，给身体一点消化时间。\n\n==举起靠冲动，稳稳放下才靠本事。==\n\n==今天，慢放歇息。==","健身里稳稳放下的离心控制往往比举起更难，把一个人慢慢放回人海也一样。今晚给自己留点恢复时间的，点个赞报个道。",1],
+      ["1.8","","平台期 · 越急着加码越废","因为每个训练者都会撞上**平台期**。重量卡在同一档位纹丝不动，新手的第一反应是疯狂加练加组数，结果越加越虚、状态一路往下掉。\n\n走到死胡同的关系也一个德行，明明已经卡死毫无进展，你还拼命往里砸时间==——破局靠的从来不是盲目加码，而是彻底抽身停下来减载。==\n\n先从铁馆和内耗里退出来喘口气，卡死的地方过两天自然就松动了。\n\n==卡死的时候，退一步比硬加码管用。==\n\n==今天，主动停摆。==","重量卡死和关系卡死一个道理，越急着加码越容易把自己练废，不如彻底停一天减载。今晚准备退一步歇着的，点个赞报个道。",1],
+      ["1.9","","别蹭半程 · 结束就该松手","因为动作做到彻底推不动时，最忌讳的就是**硬蹭那几下借力半程**。幅度缩水、关节错位，看着还在坚持，其实早已脱离了原本的轨道。\n\n很多早就该画句号的故事，也常常败在舍不得收手、非要再蹭几句客套==——最后那点不体面的拉扯，除了磨损自己的体面，没有任何增量。==\n\n这周该练的有效组已经够了，今晚干脆利落收工，绝不拖泥带水。\n\n==结束了就干脆放手，别硬蹭最后半程。==\n\n==今天，干脆收工。==","力竭了还硬蹭借力半程只会磨损关节，结束的关系硬蹭拉扯也只剩耗损。今晚干脆收工早睡的，点个赞报个道。",1],
+      ["1.10","","握力先崩 · 抓太死会磨手","因为练硬拉和引体时常会遇到尴尬：背还没怎么酸，**两只手的握力先撑不住了**。掌心磨出老茧、前臂发紧发僵，越想死死攥紧，杆子越容易滑脱。\n\n抓得太死反而留不住，这话放在健身房和感情里都一样扎心==——你把全部力气都拿去紧握不放，最后背没练宽，手心倒先磨烂了。==\n\n今晚把护具和执念一块摘下来，摊开双手，让前臂和心情都透透气。\n\n==抓得越死，滑得越快。==\n\n==今天，摊手放空。==","练背时最怕背还没酸握力先磨烂，抓得太死的东西往往滑得最快。今晚摊开双手透透气的，点个赞报个道。",1],
+      ["1.11","","顶峰收缩 · 必须彻底还原","因为标准动作的闭环，是**顶峰收缩一秒后，必须彻底舒展还原**。如果一直憋着一口气紧绷不松，肌肉不仅长不大，很快就会僵硬抽筋。\n\n人也一样，总想把某段最好的时光死死定格在顶峰，不肯接受它已经落幕==——懂得在收紧之后允许一切归位，才算真正练通了节奏。==\n\n连续紧绷了好几天，今晚什么也别攥着，把自己彻底舒展开睡一觉。\n\n==只懂收紧不懂还原，迟早抽筋。==\n\n==今天，彻底舒展。==","标准动作讲究顶峰收缩后彻底还原，一直紧绷不松迟早抽筋。今晚把自己彻底舒展开歇着的，点个赞报个道。",1],
+      ["1.12","","垃圾容量 · 别搞自我感动","因为训练学里有个很扎心的词叫**垃圾容量**——疲劳之后硬凑的那些组数，既不能刺激增肌，还会拉长恢复期，唯一的作用就是换来一点廉价的自我感动。\n\n熬夜刷对方动态、反复琢磨一句客套话，其实全都是情绪里的垃圾容量==——你以为自己在深情付出，在身体眼里纯属毫无产出的白白耗电。==\n\n高级的训练者从不堆砌无用功，今晚直接清零容量，把精力留给正事。\n\n==少做无效感动，多留有效精力。==\n\n==今天，清空垃圾容量。==","疲劳后硬凑的组数和熬夜内耗的情绪，全都是不长肉的垃圾容量。今晚直接清零早睡的，点个赞报个道。",1],
+      ["1.13","","深蹲重心 · 先踩稳脚底","因为练深蹲最怕重心前倾或后倒，教练反复抠的细节只有一个：**把重心稳稳踩回自己的足底三角**。脚下没根，扛多轻的杆子都会晃。\n\n你把生活重心全压在另一个人身上的时候，其实跟深蹲重心跑偏一模一样==——对方稍微抽身挪半步，摔得人仰马翻的就只剩你自己。==\n\n今天不去铁馆扛杠铃，先安安静静把重心移回自己身上，吃好睡好。\n\n==重心在自己脚下，才不怕谁抽身。==\n\n==今天，站稳自己。==","深蹲重心跑偏会摔，把生活重心全压在别人身上也一样。今晚把注意力稳稳踩回自己脚下的，点个赞报个道。",1],
+      ["1.14","","别追别人的PR · 各有配速","因为铁馆里最容易出事的瞬间，就是看着旁边人的杠铃片，**忍不住想拿别人的极限当自己的热身**。各人的骨架、周期和恢复力不同，硬追只会拉伤。\n\n其实每个人走出来的时间也不同，人家无缝衔接奔赴下一程，是人家的配速==——不必因为别人走得太快，就逼着满身疲惫的自己强行提速。==\n\n按自己的训练节奏走，今天该休就休，慢一点不代表落后。\n\n==别人的节奏与你无关，护好自己的步调。==\n\n==今天，按自己来。==","铁馆里别拿别人的极限当热身，生活里也别被别人的速度带乱节拍。今晚按自己节奏老实歇着的，点个赞报个道。",1],
+      ["1.15","腊八节","腊八节 · 超量恢复靠慢熬","因为今天是 **1月15日，腊八节**。腊八粥要熬出软糯绵密的香气，靠的从不是猛火干烧，而是**配齐食材后，耐着性子文火慢煨**。\n\n增肌里的超量恢复和熬粥一个道理，真正长出厚实线条的从来不是急躁的猛冲==——急着要结果的人，不仅容易把粥熬糊，也容易把好不容易攒下的状态练散。==\n\n今晚喝碗热乎腊八粥，把碳水和心情都补足，剩下的交给时间慢慢煨。\n\n==好身材和好缘分，都急不来。==\n\n==今天，文火慢熬。==","腊八粥猛火干烧只会糊锅，超量恢复和好状态一样都得文火慢熬。今晚喝碗热粥老实歇着的，点个赞报个道。",1],
+      ["1.16","","护具只保底 · 靠不住外力","因为老手都知道：**护腕、腰带和助力带只是辅助，永远替不了你自己的核心力量**。真遇到超负荷的压力，全指望几块布料兜底，早晚连人带护具一起塌。\n\n嘴上那些好听的安慰和随口许下的承诺，说白了也就跟廉价护具差不多==——顺风时看着很安心，真到你扛不住那天，能稳稳托住你的只有自己的底盘。==\n\n今晚别靠咖啡和硬撑续命了，老实早睡，把自己的底盘养结实。\n\n==外物都只是护具，自己硬才是真底盘。==\n\n==今天，养稳底盘。==","护具和嘴上的安慰都只能保底，真扛事还得靠自己的底盘。今晚不靠硬撑、早睡养底盘的，点个赞报个道。",1],
+      ["1.17","","关节弹响 · 别装作没听见","因为每一次严重的肩袖或膝盖拉伤，事前都不是毫无征兆——往往早就发出过**细微的关节弹响和隐隐发紧**，只是你觉得“忍忍就过去了”。\n\n感情里那些悄无声息的冷淡和敷衍其实也一样，信号早就摆在明面上==——你选择装作没听见继续硬扛，最后买单的只能是满身伤病的自己。==\n\n身体今天已经给了提醒，就别再拿意志力掩耳盗铃，老实停训一天。\n\n==别等彻底拉伤，才承认早有征兆。==\n\n==今天，听劝停训。==","关节弹响和人心变冷其实都早有征兆，装作没听见继续硬扛只会伤得更重。今晚听劝停训的，点个赞报个道。",1],
+      ["1.18","","神经疲劳 · 内耗最刷电","因为铁馆里最容易被忽略的，是**中枢神经疲劳**。有时候肌肉明明不酸，可抓起杠铃却重得像灌了铅，其实是你的神经电量早被刷空了。\n\n白天应付工作、晚上应付情绪内耗，反复翻看一句没营养的话==——你以为自己今天没干重活，其实大脑早就替你跑完了一场全马。==\n\n神经见底时硬推大重量效率极低，今晚彻底断网放空，把电量充回满格。\n\n==肌肉没酸，不代表神经没累垮。==\n\n==今天，断网回血。==","有时候肌肉不酸却浑身发沉，是因为情绪内耗把中枢神经刷爆了。今晚断网放空给神经回血的，点个赞报个道。",1],
+      ["1.19","","练背先沉肩 · 别总端着","因为练背的第一条要领，不是拼命往后拉，而是**先学会沉肩下压**。肩膀一直死死耸着、浑身端着防备，拉到手臂抽筋也找不到背阔肌的发力感。\n\n吃过几次亏以后，人很容易把防备端在肩上，假装自己刀枪不入==——一直端着不肯松下来，不仅练不通背，连好好喘口气都费劲。==\n\n今晚把肩膀放下来、把防备也卸下来，做个不那么紧绷的普通人。\n\n==松不下来的人，连背都练不通。==\n\n==今天，沉肩放松。==","练背前得先学会沉肩，一直耸肩端着防备不仅练不通背，活着也太累了。今晚沉肩放松歇着的，点个赞报个道。",1],
+      ["1.20","大寒","大寒 · 被窝比铁馆诚实","因为今天是 **1月20日，大寒**，一年里冷空气最不讲道理的日子。低温下血管收缩、关节发僵，身体本能地发出信号：**今天只适合保存热量，不适合四处折腾**。\n\n天寒地冻的时候最容易看清什么是靠谱的，冷冰冰的铁块和忽冷忽热的人都不算==——唯有热乎的晚餐和暖烘烘的被窝，永远给你最诚实的温度。==\n\n大寒不必证明自己多抗冻，早点钻进被窝深睡八小时，开春再见真章。\n\n==天太冷，别去考验关节，也别考验人心。==\n\n==今天，被窝冬藏。==","大寒天太冷，别拿僵硬的关节去考验铁块，也别去考验忽冷忽热的人心。今晚老实钻被窝冬藏的，点个赞报个道。",1],
+      ["1.21","","坐姿划船 · 把力拉回自己","因为坐姿划船有个核心发力逻辑：**不是人往前扑着去够把手，而是稳住上身，把重量拉向自己**。一旦身体失控往前扑，整组动作立刻垮掉。\n\n追着别人满世界跑的时候，姿势其实和划船前扑一样难看==——把注意力从别人身上撤回来、稳稳拉回自己这里，才是真正高级的发力。==\n\n今晚别往外耗神了，老老实实歇着，把所有精气神都收归己用。\n\n==别往前扑，把重心和力气拉回自己。==\n\n==今天，向内收力。==","划船最忌往前扑着去够，把重心和注意力稳稳拉回自己身上才叫发力。今晚向内收力歇着的，点个赞报个道。",1],
+      ["1.22","","减载周 · 休息不算摆烂","因为高阶训练计划里，从来都有专门的**减载日**。很多人把歇一天当成罪过，好像停下来不流汗，就会立刻被时间甩在后面。\n\n连机器连续运转都要按时停机冷却，你却总把短暂的停顿当成失败==——无论是练肌肉还是过日子，敢理直气壮地歇着，比咬牙焦虑更有底气。==\n\n允许自己今天什么打卡都不做，吃饱睡足，明天照样稳步向前。\n\n==懂得停下来的人，才不怕走不远。==\n\n==今天，安心减载。==","高阶课表里从来都有专门的减载日，允许自己理直气壮停一天不算摆烂。今晚准备安心减载歇着的，点个赞报个道。",1],
+      ["1.23","","深蹲安全销 · 永远留条退路","因为每个深蹲架两侧，都焊着两根不起眼的**安全销**。它存在的意义不是诅咒你失败，而是提前替你留好底线：真蹲不起来的时候，可以体面把杆子放上去。\n\n成年人不管是举铁还是爱人，最不能省掉的都是那两根安全销==——满腔孤勇固然动人，但懂得给自己留条退路，才不会输得一败涂地。==\n\n今天就把疲惫稳稳搁在安全销上，好好歇一晚，换个轻盈的明天。\n\n==留好安全销，推不动也能体面退场。==\n\n==今天，搁杆休整。==","深蹲架上的安全销不是用来认输的，是提醒你扛不住时可以体面放下。今晚把疲惫搁在安全销上歇着的，点个赞报个道。",1]
+    ];
+
+    const PRESET_POSTS = RAW_POSTS.map(r => ({
+      date: r[0],
+      festival: r[1],
+      title: r[2],
+      body: (r[1] ? r[0] + '（' + r[1] + '）' : r[0]) + '\n' + FIXED_HOOK + '\n\n' + r[3],
+      caption: CAP_HEAD + r[4] + TAGS[r[5]]
+    }));
+
+    const DEFAULT_FONT_STACK = "'Noto Serif CJK','Noto Serif SC','Source Han Serif SC','Songti SC','STSong','SimSun','NSimSun',serif";
+    const JSDELIVR_400 = 'https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-sc@5.2.5/400.css';
+    const JSDELIVR_700 = 'https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-sc@5.2.5/700.css';
+    const THEME = { width: 1080, bg: '#FAF7F2', dateColor: '#3A312C', textColor: '#362F2A', boldColor: '#26201C', redColor: '#C44321', dividerColor: '#DED6CC', fontFamily: DEFAULT_FONT_STACK };
+    const CJK_CLOSE = /^[。，、；：？！》」』”’）】]$/;
+    const CJK_OPEN = /^[《「『“‘（【]$/;
+    const NO_START = /^[。，、；：？！》」』”’）】,.!?;:]$/;
+    const NO_END = /^[《「『“‘（【]$/;
+    const DEFAULT_FONT_SIZE = 39;
+
+    const $ = id => document.getElementById(id);
+    const canvas = $('renderCanvas'), ctx = canvas.getContext('2d');
+    const previewImg = $('previewImg'), inputText = $('inputText'), captionText = $('captionText'), metaInfo = $('metaInfo');
+    const fontSizeRange = $('fontSizeRange'), fontSizeVal = $('fontSizeVal'), sizePresets = $('sizePresets');
+    const daySelect = $('daySelect'), dayPills = $('dayPills');
+    const warmupRegular = $('warmupRegular'), warmupBold = $('warmupBold');
+    const clearFontBtn = $('clearFontBtn'), fontFileInput = $('fontFileInput'), toastEl = $('toast');
+
+    let currentRatio = '9:16', baseFontSize = DEFAULT_FONT_SIZE, currentDayIndex = 0;
+    let fontLabelText = '字体：思源宋体（同步中...）', usingCustomFont = false, backupCssInjected = false;
+    let toastTimer = null, textFontTimer = null, loadingDoneTimer = null, lastSyncedChars = '';
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+    }
+
+    function tokenizeText(str) {
+      const tokens = [], re = /——|[A-Za-z0-9]+(?:[.,%:/-][A-Za-z0-9]+)*|[\s\S]/gu;
+      let m;
+      while ((m = re.exec(str)) !== null) tokens.push(m[0]);
+      return tokens;
+    }
+
+    function parseInline(text) {
+      const parts = text.split(/(\*\*[\s\S]+?\*\*|==[\s\S]+?==|\[\[[\s\S]+?\]\])/g), tokens = [];
+      for (const part of parts) {
+        if (!part) continue;
+        let style = 'normal', content = part;
+        if (part.startsWith('**') && part.endsWith('**') && part.length > 4) { style = 'bold'; content = part.slice(2, -2); }
+        else if (part.startsWith('==') && part.endsWith('==') && part.length > 4) { style = 'redBold'; content = part.slice(2, -2); }
+        else if (part.startsWith('[[') && part.endsWith(']]') && part.length > 4) { style = 'redNormal'; content = part.slice(2, -2); }
+        for (const t of tokenizeText(content)) tokens.push({ text: t, style });
+      }
+      return tokens;
+    }
+
+    function applyStyle(style, size) {
+      ctx.font = `${(style === 'bold' || style === 'redBold') ? 700 : 400} ${size}px ${THEME.fontFamily}`;
+      ctx.fillStyle = (style === 'redBold' || style === 'redNormal') ? THEME.redColor : (style === 'bold' ? THEME.boldColor : THEME.textColor);
+    }
+
+    function charGap(prev, curr, size, ls) {
+      if (!prev) return 0;
+      const pc = CJK_CLOSE.test(prev), po = CJK_OPEN.test(prev), cc = CJK_CLOSE.test(curr), co = CJK_OPEN.test(curr);
+      if (pc && co) return -size * 0.42;
+      if ((pc && cc) || (po && co)) return -size * 0.32;
+      if (pc && curr === '—') return -size * 0.25;
+      return (pc || po || cc || co) ? 0 : ls;
+    }
+
+    function measureTok(text, style, size, ls, prev) {
+      applyStyle(style, size);
+      let w = 0, p = prev;
+      for (const ch of Array.from(text)) { w += charGap(p, ch, size, ls) + ctx.measureText(ch).width; p = ch; }
+      return { width: w, lastChar: p };
+    }
+
+    function measureLine(line, size, ls) {
+      let w = 0, p = '';
+      for (const t of line) { const r = measureTok(t.text, t.style, size, ls, p); w += r.width; p = r.lastChar; }
+      return { width: w, lastChar: p };
+    }
+
+    function drawLine(line, size, ls, startX, y) {
+      let x = startX, p = '';
+      for (const t of line) {
+        applyStyle(t.style, size);
+        for (const ch of Array.from(t.text)) { x += charGap(p, ch, size, ls); ctx.fillText(ch, x, y); x += ctx.measureText(ch).width; p = ch; }
+      }
+    }
+
+    function wrapParagraph(text, size, ls, maxWidth) {
+      const tokens = parseInline(text), lines = [];
+      let cur = [], curW = 0, last = '';
+      for (const tok of tokens) {
+        const m = measureTok(tok.text, tok.style, size, ls, last);
+        if (cur.length > 0 && curW + m.width > maxWidth) {
+          if (NO_START.test(tok.text)) { cur.push(tok); lines.push(cur); cur = []; curW = 0; last = ''; continue; }
+          const tail = cur[cur.length - 1];
+          if (cur.length > 1 && NO_END.test(tail.text)) {
+            cur.pop(); lines.push(cur);
+            cur = tok.text === ' ' ? [tail] : [tail, tok];
+            const rm = measureLine(cur, size, ls); curW = rm.width; last = rm.lastChar; continue;
+          }
+          lines.push(cur);
+          if (tok.text === ' ') { cur = []; curW = 0; last = ''; continue; }
+          const f = measureTok(tok.text, tok.style, size, ls, '');
+          cur = [tok]; curW = f.width; last = f.lastChar;
+        } else { cur.push(tok); curW += m.width; last = m.lastChar; }
+      }
+      if (cur.length > 0) lines.push(cur);
+      return lines;
+    }
+
+    function parseDocument(raw) {
+      const lines = raw.replace(/\r\n/g, '\n').split('\n').map(l => l.trim()).filter(Boolean);
+      if (!lines.length) return { date: '', hook: '', paragraphs: [] };
+      const date = lines[0];
+      let rest = lines.slice(1);
+      if (rest.length > 0) {
+        const plain = rest[0].replace(/\*\*|==|\[\[|\]\]|\s+/g, '');
+        if (/^哪天都能练[，,]?但今天真不能练[。.]?$/.test(plain)) rest = rest.slice(1);
+      }
+      return { date, hook: FIXED_HOOK, paragraphs: rest };
+    }
+
+    function parseTitleParts(str) {
+      const i1 = str.indexOf('（'), i2 = str.indexOf('('), idx = i1 >= 0 ? i1 : i2;
+      if (idx > 0) {
+        const end = str.indexOf(idx === i1 ? '）' : ')', idx + 1);
+        if (end > idx + 1) return { main: str.slice(0, idx).trim(), sub: '（' + str.slice(idx + 1, end).trim() + '）' };
+      }
+      return null;
+    }
+
+    function getUniqueChars() {
+      const d = parseDocument(inputText.value);
+      const s = [d.date, d.hook, ...d.paragraphs].join('').replace(/\*\*|==|\[\[|\]\]|\s+/g, '');
+      return Array.from(new Set(s || '哪天都能练但今天真不能练12.25')).join('');
+    }
+
+    function computeLayout(doc, fontSize) {
+      const padLeft = 100, padRight = 165, maxWidth = THEME.width - padLeft - padRight;
+      const ls = Math.max(0.4, fontSize * 0.012), lineHeight = Math.round(fontSize * 1.64);
+      const paraGap = Math.round(fontSize * 0.46), closingGap = Math.round(fontSize * 0.24);
+      const dateSize = Math.round(fontSize * 1.48), dateGap = Math.round(fontSize * 1.0);
+      const hookSize = Math.round(fontSize * 1.06), hookLineHeight = Math.round(hookSize * 1.55);
+      const hookLines = doc.hook ? wrapParagraph(doc.hook, hookSize, ls, maxWidth) : [];
+      const dividerGapTop = Math.round(fontSize * 0.65), dividerGapBottom = Math.round(fontSize * 0.85);
+      const bodyBlocks = doc.paragraphs.map(p => wrapParagraph(p, fontSize, ls, maxWidth)), paraGaps = [];
+      let totalHeight = 0;
+      if (doc.date) { totalHeight += dateSize; if (hookLines.length || bodyBlocks.length) totalHeight += dateGap; }
+      if (hookLines.length) {
+        totalHeight += hookLines.length * hookLineHeight;
+        if (bodyBlocks.length) totalHeight += dividerGapTop + 2 + dividerGapBottom;
+      }
+      bodyBlocks.forEach((lines, idx) => {
+        totalHeight += lines.length * lineHeight;
+        if (idx < bodyBlocks.length - 1) {
+          const isPair = idx === bodyBlocks.length - 2 && doc.paragraphs[idx].startsWith('==') && doc.paragraphs[idx + 1].startsWith('==');
+          const gap = isPair ? closingGap : paraGap;
+          paraGaps.push(gap); totalHeight += gap;
+        }
+      });
+      return { padLeft, padRight, fontSize, ls, lineHeight, paraGaps, dateSize, dateGap, hookSize, hookLineHeight, hookLines, dividerGapTop, dividerGapBottom, bodyBlocks, contentHeight: totalHeight };
+    }
+
+    function render() {
+      try {
+        const doc = parseDocument(inputText.value);
+        let fontSize = baseFontSize, layout = computeLayout(doc, fontSize);
+        let canvasHeight, startY, safeNote = '';
+
+        if (currentRatio === '9:16') {
+          canvasHeight = 1920;
+          while (layout.contentHeight > canvasHeight - 230 && fontSize > 24) { fontSize -= 1; layout = computeLayout(doc, fontSize); }
+          startY = (262 + layout.contentHeight <= 1400)
+            ? 262
+            : Math.min(Math.max(150, 1400 - layout.contentHeight), Math.max(120, canvasHeight - 110 - layout.contentHeight));
+          safeNote = (startY + layout.contentHeight <= 1420) ? ' · 抖音零遮挡 ✓' : ' · ⚠️ 字号偏大，抖音底部可能轻压末行';
+        } else if (currentRatio === '3:4') {
+          canvasHeight = 1440;
+          while (layout.contentHeight > canvasHeight - 184 && fontSize > 24) { fontSize -= 1; layout = computeLayout(doc, fontSize); }
+          startY = Math.max(88, Math.round((canvasHeight - layout.contentHeight) * 0.44));
+        } else {
+          canvasHeight = Math.max(600, layout.contentHeight + 436);
+          startY = 196;
+        }
+
+        canvas.width = THEME.width; canvas.height = canvasHeight;
+        ctx.fillStyle = THEME.bg; ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.textBaseline = 'top';
+        let y = startY;
+
+        if (doc.date) {
+          const parts = parseTitleParts(doc.date);
+          if (parts) {
+            const subSize = Math.round(layout.dateSize * 0.72), pull = -Math.round(subSize * 0.24);
+            ctx.font = `700 ${layout.dateSize}px ${THEME.fontFamily}`; const mw = ctx.measureText(parts.main).width;
+            ctx.font = `600 ${subSize}px ${THEME.fontFamily}`; const sw = ctx.measureText(parts.sub).width;
+            const sx = (canvas.width - (mw + pull + sw)) / 2;
+            ctx.textAlign = 'left';
+            ctx.fillStyle = THEME.dateColor; ctx.font = `700 ${layout.dateSize}px ${THEME.fontFamily}`; ctx.fillText(parts.main, sx, y);
+            ctx.fillStyle = '#524740'; ctx.font = `600 ${subSize}px ${THEME.fontFamily}`;
+            ctx.fillText(parts.sub, sx + mw + pull, y + Math.round((layout.dateSize - subSize) * 0.58));
+          } else {
+            ctx.font = `700 ${layout.dateSize}px ${THEME.fontFamily}`; ctx.fillStyle = THEME.dateColor;
+            ctx.textAlign = 'center'; ctx.fillText(doc.date, canvas.width / 2, y); ctx.textAlign = 'left';
+          }
+          y += layout.dateSize + layout.dateGap;
+        }
+
+        if (layout.hookLines.length) {
+          for (const line of layout.hookLines) { drawLine(line, layout.hookSize, layout.ls, layout.padLeft, y); y += layout.hookLineHeight; }
+          if (layout.bodyBlocks.length) {
+            y += layout.dividerGapTop;
+            ctx.save(); ctx.beginPath(); ctx.setLineDash([6, 8]); ctx.strokeStyle = THEME.dividerColor; ctx.lineWidth = 2;
+            ctx.moveTo(layout.padLeft, y); ctx.lineTo(canvas.width - layout.padRight, y); ctx.stroke(); ctx.restore();
+            y += 2 + layout.dividerGapBottom;
+          }
+        }
+
+        layout.bodyBlocks.forEach((lines, idx) => {
+          for (const line of lines) { drawLine(line, layout.fontSize, layout.ls, layout.padLeft, y); y += layout.lineHeight; }
+          if (idx < layout.paraGaps.length) y += layout.paraGaps[idx];
+        });
+
+        previewImg.src = canvas.toDataURL('image/png');
+        metaInfo.style.color = '';
+        const scaleNote = fontSize < baseFontSize ? `（超长已适配至 ${fontSize}px）` : '';
+        metaInfo.textContent = `${canvas.width} × ${canvas.height} px${scaleNote}${safeNote} · ${fontLabelText}`;
+      } catch (err) {
+        metaInfo.style.color = '#C44321';
+        metaInfo.textContent = `渲染异常：${err.message}`;
+      }
+    }
+
+    function hasLoadedFont(name) {
+      if (!document.fonts) return false;
+      for (const f of document.fonts) if (f.family.replace(/['"]/g, '') === name && f.status === 'loaded') return true;
+      return false;
+    }
+
+    function loadCSS(href, ms) {
+      return new Promise(resolve => {
+        const link = document.createElement('link'); link.rel = 'stylesheet'; link.href = href;
+        let done = false; const fin = ok => { if (!done) { done = true; clearTimeout(t); resolve(ok); } };
+        const t = setTimeout(() => fin(false), ms);
+        link.onload = () => fin(true); link.onerror = () => fin(false);
+        document.head.appendChild(link);
+      });
+    }
+
+    async function loadChunks(family, chars) {
+      warmupRegular.textContent = chars; warmupBold.textContent = chars;
+      await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+      if (!document.fonts || !document.fonts.load) return;
+      const arr = Array.from(chars), tasks = [];
+      for (let i = 0; i < arr.length; i += 24) {
+        const s = arr.slice(i, i + 24).join('');
+        tasks.push(document.fonts.load(`400 39px '${family}'`, s), document.fonts.load(`700 39px '${family}'`, s));
+      }
+      await Promise.allSettled(tasks);
+      if (document.fonts.ready) await Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 2500))]);
+    }
+
+    async function ensureSerifReady(force) {
+      if (usingCustomFont) return;
+      const chars = getUniqueChars();
+      if (!force && chars === lastSyncedChars) return;
+      await loadChunks('Noto Serif CJK', chars);
+      if (hasLoadedFont('Noto Serif CJK')) { fontLabelText = '字体：思源宋体 ✓'; lastSyncedChars = chars; render(); return; }
+      if (!backupCssInjected) { backupCssInjected = true; await Promise.all([loadCSS(JSDELIVR_400, 4500), loadCSS(JSDELIVR_700, 4500)]); }
+      await loadChunks('Noto Serif SC', chars);
+      fontLabelText = hasLoadedFont('Noto Serif SC') ? '字体：思源宋体（备用CDN）✓' : '字体：思源宋体 / 系统宋体';
+      lastSyncedChars = chars; render();
+    }
+
+    function scheduleFontSync(imm) {
+      clearTimeout(textFontTimer);
+      if (imm) ensureSerifReady(false);
+      else textFontTimer = setTimeout(() => ensureSerifReady(false), 180);
+    }
+
+    if (document.fonts && document.fonts.addEventListener) {
+      document.fonts.addEventListener('loadingdone', () => {
+        if (!usingCustomFont && hasLoadedFont('Noto Serif CJK')) fontLabelText = '字体：思源宋体 ✓';
+        clearTimeout(loadingDoneTimer); loadingDoneTimer = setTimeout(() => render(), 60);
+      });
+    }
+
+    function openFontDB() {
+      return new Promise((res, rej) => {
+        if (!window.indexedDB) return rej(new Error('no idb'));
+        const req = indexedDB.open('fitness_card_font_db', 1);
+        req.onupgradeneeded = () => { if (!req.result.objectStoreNames.contains('fonts')) req.result.createObjectStore('fonts'); };
+        req.onsuccess = () => res(req.result); req.onerror = () => rej(req.error);
+      });
+    }
+    async function saveManualFont(name, buffer) {
+      const db = await openFontDB();
+      return new Promise((res, rej) => { const tx = db.transaction('fonts', 'readwrite'); tx.objectStore('fonts').put({ name, buffer }, 'manual_font_v2'); tx.oncomplete = () => res(); tx.onerror = () => rej(tx.error); });
+    }
+    async function loadManualFont() {
+      try { const db = await openFontDB(); return await new Promise((res, rej) => { const req = db.transaction('fonts', 'readonly').objectStore('fonts').get('manual_font_v2'); req.onsuccess = () => res(req.result || null); req.onerror = () => rej(req.error); }); } catch (e) { return null; }
+    }
+    async function clearManualFont() {
+      try { const db = await openFontDB(); return await new Promise(res => { const tx = db.transaction('fonts', 'readwrite'); tx.objectStore('fonts').delete('manual_font_v2'); tx.oncomplete = tx.onerror = () => res(); }); } catch (e) {}
+    }
+    async function applyManualFont(name, buffer) {
+      const loaded = await (new FontFace('Manual Serif Font', buffer)).load();
+      document.fonts.add(loaded); usingCustomFont = true;
+      THEME.fontFamily = `'Manual Serif Font', ${DEFAULT_FONT_STACK}`;
+      fontLabelText = `字体：${name}（手动导入）✓`; clearFontBtn.style.display = 'inline-block'; render();
+    }
+
+    function buildCalendarUI() {
+      daySelect.innerHTML = ''; dayPills.innerHTML = '';
+      PRESET_POSTS.forEach((p, i) => {
+        const opt = document.createElement('option');
+        opt.value = String(i);
+        opt.textContent = (p.festival ? `${p.date}（${p.festival}）` : p.date) + ' · ' + p.title;
+        daySelect.appendChild(opt);
+        const pill = document.createElement('button');
+        pill.type = 'button'; pill.className = 'day-pill'; pill.dataset.index = String(i);
+        pill.textContent = p.festival ? `${p.date}·${p.festival}` : p.date;
+        dayPills.appendChild(pill);
+      });
+    }
+
+    function getTodayIdx() {
+      const d = new Date(), key = `${d.getMonth() + 1}.${d.getDate()}`;
+      const i = PRESET_POSTS.findIndex(p => p.date === key);
+      return i >= 0 ? i : 0;
+    }
+
+    function selectDay(idx, silent) {
+      currentDayIndex = Math.max(0, Math.min(PRESET_POSTS.length - 1, idx));
+      const post = PRESET_POSTS[currentDayIndex];
+      daySelect.value = String(currentDayIndex);
+      dayPills.querySelectorAll('.day-pill').forEach((el, i) => {
+        const active = i === currentDayIndex;
+        el.classList.toggle('active', active);
+        if (active) el.scrollIntoView({ behavior: silent ? 'auto' : 'smooth', inline: 'center', block: 'nearest' });
+      });
+      inputText.value = post.body; captionText.value = post.caption;
+      try { localStorage.setItem('fitness_selected_date', post.date); } catch (e) {}
+      render(); scheduleFontSync(true);
+      if (!silent) showToast(`已切换至 ${post.date} · ${post.title}`);
+    }
+
+    function syncFontSizeUI() {
+      fontSizeRange.value = String(baseFontSize);
+      fontSizeVal.textContent = `${baseFontSize}px`;
+      sizePresets.querySelectorAll('.size-preset-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.size) === baseFontSize));
+    }
+
+    function setBaseFontSize(next, persist) {
+      baseFontSize = Math.max(28, Math.min(54, Math.round(Number(next) || DEFAULT_FONT_SIZE)));
+      syncFontSizeUI();
+      if (persist) { try { localStorage.setItem('fitness_card_font_size', String(baseFontSize)); } catch (e) {} }
+      render();
+    }
+
+    async function copyTextSafe(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) { try { await navigator.clipboard.writeText(text); return true; } catch (e) {} }
+      const ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;top:-9999px'; document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+      let ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta); return ok;
+    }
+
+    function wrapSel(l, r) {
+      const s = inputText.selectionStart, e = inputText.selectionEnd, v = inputText.value;
+      const sel = v.slice(s, e) || '重点文字';
+      inputText.value = v.slice(0, s) + l + sel + r + v.slice(e);
+      inputText.focus(); inputText.setSelectionRange(s + l.length, s + l.length + sel.length);
+      render(); scheduleFontSync(true);
+    }
+
+    $('uploadFontBtn').addEventListener('click', () => fontFileInput.click());
+    fontFileInput.addEventListener('change', async e => {
+      const file = e.target.files && e.target.files[0]; if (!file) return;
+      try { const buf = await file.arrayBuffer(); await applyManualFont(file.name, buf); await saveManualFont(file.name, buf); showToast(`已切换字体：${file.name}`); }
+      catch (err) { showToast('字体解析失败，请确认是有效的 .ttf / .otf / .woff2 文件'); }
+      finally { fontFileInput.value = ''; }
+    });
+    clearFontBtn.addEventListener('click', async () => {
+      await clearManualFont(); usingCustomFont = false; THEME.fontFamily = DEFAULT_FONT_STACK;
+      clearFontBtn.style.display = 'none'; lastSyncedChars = ''; showToast('已切回默认思源宋体'); render(); ensureSerifReady(true);
+    });
+    daySelect.addEventListener('change', e => selectDay(Number(e.target.value), false));
+    dayPills.addEventListener('click', e => { const p = e.target.closest('.day-pill'); if (p) selectDay(Number(p.dataset.index), false); });
+    $('prevDayBtn').addEventListener('click', () => currentDayIndex > 0 ? selectDay(currentDayIndex - 1, false) : showToast('已经是第一天（12.21）'));
+    $('nextDayBtn').addEventListener('click', () => currentDayIndex < PRESET_POSTS.length - 1 ? selectDay(currentDayIndex + 1, false) : showToast('已经是最后一天（1.23）'));
+    $('todayBtn').addEventListener('click', () => selectDay(getTodayIdx(), false));
+    $('copyCaptionBtn').addEventListener('click', async () => {
+      const t = captionText.value.trim(); if (!t) return showToast('发布文案为空');
+      if (await copyTextSafe(t)) showToast('已复制抖音配套发布文案 ✓');
+      else { captionText.focus(); captionText.select(); showToast('请手动点击复制已选中的文案'); }
+    });
+    $('ratioSwitch').addEventListener('click', e => {
+      const b = e.target.closest('.ratio-btn'); if (!b) return;
+      document.querySelectorAll('.ratio-btn').forEach(x => x.classList.remove('active'));
+      b.classList.add('active'); currentRatio = b.dataset.ratio; render(); scheduleFontSync(true);
+    });
+    inputText.addEventListener('input', () => { render(); scheduleFontSync(false); });
+    fontSizeRange.addEventListener('input', e => setBaseFontSize(e.target.value, true));
+    $('fontDecBtn').addEventListener('click', () => setBaseFontSize(baseFontSize - 1, true));
+    $('fontIncBtn').addEventListener('click', () => setBaseFontSize(baseFontSize + 1, true));
+    $('fontResetBtn').addEventListener('click', () => { setBaseFontSize(DEFAULT_FONT_SIZE, true); showToast(`已恢复默认字号 ${DEFAULT_FONT_SIZE}px`); });
+    sizePresets.addEventListener('click', e => { const b = e.target.closest('.size-preset-btn'); if (b) setBaseFontSize(Number(b.dataset.size), true); });
+    $('wrapBoldBtn').addEventListener('click', () => wrapSel('**', '**'));
+    $('wrapRedBtn').addEventListener('click', () => wrapSel('==', '=='));
+    $('resetDayBtn').addEventListener('click', () => selectDay(currentDayIndex, false));
+    $('clearBtn').addEventListener('click', () => { inputText.value = ''; render(); inputText.focus(); });
+    $('pasteBtn').addEventListener('click', async () => {
+      try {
+        const t = await navigator.clipboard.readText(); if (!t.trim()) return showToast('剪贴板是空的');
+        inputText.value = t.trim(); render(); scheduleFontSync(true); showToast('已粘贴并生成卡片');
+      } catch (err) { inputText.focus(); showToast('浏览器限制读取剪贴板，请长按下方正文框粘贴'); }
+    });
+    $('saveBtn').addEventListener('click', async () => {
+      await ensureSerifReady(false);
+      const safe = (parseDocument(inputText.value).date || 'card').replace(/[^\w.\-\u4e00-\u9fa5]/g, '');
+      const filename = `健身文案_${safe}_${currentRatio.replace(':', 'x')}.png`;
+      canvas.toBlob(blob => {
+        if (!blob) return showToast('导出失败，请直接长按预览图保存');
+        const url = URL.createObjectURL(blob), a = document.createElement('a');
+        a.href = url; a.download = filename; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000); showToast('已开始保存高清原图');
+      }, 'image/png');
+    });
+
+    (async () => {
+      try {
+        try { const s = Number(localStorage.getItem('fitness_card_font_size')); if (s >= 28 && s <= 54) baseFontSize = s; } catch (e) {}
+        syncFontSizeUI(); buildCalendarUI(); selectDay(getTodayIdx(), true);
+        const saved = await loadManualFont();
+        if (saved && saved.buffer) { try { await applyManualFont(saved.name, saved.buffer); } catch (e) {} }
+      } catch (err) {
+        metaInfo.style.color = '#C44321';
+        metaInfo.textContent = `初始化异常：${err && err.message ? err.message : err}`;
+      }
+    })();
+  </script>
+</body>
+</html>
